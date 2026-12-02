@@ -103,5 +103,19 @@
       "/people/alumni/wang-xiaoqian/index.html",
       "/people/alumni/yang-yangzhuoran-fin/index.html"
     ]
+  },
+  {
+    "listing": "/data/index.html",
+    "items": [
+      "/data/afl.html",
+      "/data/air-quality.html",
+      "/data/auflights.html",
+      "/data/tourism.html",
+      "/data/bushfires.html",
+      "/data/cricket.html",
+      "/data/pedestrian.html",
+      "/data/ala-occurrence.html",
+      "/data/hottest100.html"
+    ]
   }
 ]

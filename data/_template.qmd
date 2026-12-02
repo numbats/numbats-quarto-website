@@ -1,0 +1,74 @@
+---
+# Copy this file to data/<short-name>.qmd and fill in every section.
+# Files starting with "_" are not rendered, so this template won't appear on the site.
+title: "Data set name"
+description: "One sentence on what the data is, shown in the listing table."
+# Use a few categories from: sport, environment, ecology, transport, tourism,
+# music, health, economics, time series, spatial, text, R package, API, download
+categories: [time series, R package]
+access: "R package / API / download / by request"
+# Thumbnail for the listing table, e.g. a package hex logo or a small plot of the data.
+# Put the file in data/images/. Leave out to use the placeholder.
+image: images/my-data.png
+date-modified: 2026-01-01
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [Organisation name](https://example.org)     |
+| **Access**          | R package `pkg` / API / CSV download         |
+| **Licence**         | e.g. CC BY 4.0                               |
+| **Time coverage**   | e.g. 2009–present, hourly                    |
+| **Spatial coverage**| e.g. Melbourne CBD, 80+ sensor locations     |
+| **Update frequency**| e.g. daily / annual / static                 |
+| **Size**            | e.g. ~1M rows per year                       |
+| **Fresh?**          | How students can get a newer version         |
+| **Local?**          | Why it is relevant to an Australian audience |
+
+:::
+
+## Overview
+
+A short paragraph: what the data records, who collects it and why, and what makes
+it interesting for teaching.
+
+## Getting the data
+
+```r
+# install.packages("pkg")
+library(pkg)
+dat <- get_data(...)
+```
+
+Notes on API keys, rate limits, registration, or how to take a smaller sample.
+
+## Data dictionary
+
+### `dat`
+
+| variable  | class     | description                    |
+|-----------|-----------|--------------------------------|
+| `var_one` | character | What this variable records.    |
+| `var_two` | double    | Units and how it was measured. |
+
+## Teaching ideas
+
+- Exercise idea, and the skill it practises (e.g. wrangling, visualisation, modelling).
+- ...
+
+## Things to watch out for
+
+Missing values, changes in definitions over time, known errors, ethical and
+diversity considerations (e.g. binary gender coding), and anything students
+commonly trip over.
+
+## Used in
+
+- Units, assignments or workshops that use this data (e.g. ETC5512).
+
+## References
+
+- Links to the data provider, package documentation, and how to cite the data.

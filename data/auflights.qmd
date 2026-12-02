@@ -1,0 +1,58 @@
+---
+title: "Australian flights"
+description: "Information about airline travel in Australia."
+categories: [transport, R package]
+access: "R package"
+image: images/auflights.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [auflights](https://tinarj.github.io/auflights/) |
+| **Access**          | R package |
+| **Licence**         | TODO |
+| **Time coverage**   | TODO |
+| **Spatial coverage**| TODO |
+| **Update frequency**| TODO |
+| **Size**            | TODO |
+| **Fresh?**          | TODO |
+| **Local?**          | TODO |
+
+:::
+
+## Overview
+
+Information about airline travel in Australia. It is available in the R package [auflights](https://tinarj.github.io/auflights/).
+
+## Getting the data
+
+```r
+library(auflights)
+```
+
+## Data dictionary
+
+| variable | class | description |
+|----------|-------|-------------|
+| TODO     |       |             |
+
+## Teaching ideas
+
+- TODO
+
+## Things to watch out for
+
+- TODO
+
+## Used in
+
+- TODO
+
+## References
+
+- TODO
+

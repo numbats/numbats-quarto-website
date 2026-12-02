@@ -22,11 +22,16 @@ website:
         text: Workshops
       - href: courses.qmd
         text: Courses
-      - href: about.qmd
-        text: About
-      - contact.qmd
-      - href: roster/roster.qmd
-        text: "Open Source Roster"
+      - href: data/index.qmd
+        text: Data
+  page-footer:
+    background: light
+    left: |
+      {{< fa solid dove >}} Bluesky [\@numbats_rise_up](https://bsky.app/profile/numbats-rise-up.bsky.social)
+    center: |
+      {{< fa location-dot >}} Monash University, Clayton Campus, Wellington Rd, Melbourne, 3800
+    right: |
+      {{< fa solid compass >}} Education Building, level 3, east side ([map](https://www.openstreetmap.org/?mlat=-37.91414&mlon=145.13434#map=17/-37.91413/145.13434))
 
 date-format: "D MMMM YYYY"
 

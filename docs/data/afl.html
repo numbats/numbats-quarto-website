@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="AFLW and AFL player and match statistics.">
+
+<title>AFL player and team statistics (women and men) – Monash NUMBATs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-89a76d68e78f9b599bf4c7c172cd8b86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Monash NUMBATs</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../people/index.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../hacky-hour/index.html"> 
+<span class="menu-text">Hacky Hour</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../events.html"> 
+<span class="menu-text">Events</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../workshops/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../courses.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data/index.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#match-and-team" id="toc-match-and-team" class="nav-link" data-scroll-target="#match-and-team">Match and team</a></li>
+  <li><a href="#player" id="toc-player" class="nav-link" data-scroll-target="#player">Player</a></li>
+  <li><a href="#match-statistics" id="toc-match-statistics" class="nav-link" data-scroll-target="#match-statistics">Match statistics</a></li>
+  <li><a href="#extended-statistics-afl-mens-only" id="toc-extended-statistics-afl-mens-only" class="nav-link" data-scroll-target="#extended-statistics-afl-mens-only">Extended statistics (AFL men’s only)</a></li>
+  <li><a href="#always-missing" id="toc-always-missing" class="nav-link" data-scroll-target="#always-missing">Always missing</a></li>
+  </ul></li>
+  <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
+  <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">AFL player and team statistics (women and men)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">sport</div>
+    <div class="quarto-category">R package</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    AFLW and AFL player and match statistics.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">3 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Source</strong></td>
+<td><a href="https://jimmyday12.github.io/fitzRoy/">fitzRoy</a></td>
+</tr>
+<tr class="even">
+<td><strong>Access</strong></td>
+<td>R package</td>
+</tr>
+<tr class="odd">
+<td><strong>Licence</strong></td>
+<td>fitzRoy is MIT licensed; the statistics come from AFL.com.au (Champion Data) with no open data licence, so use them for teaching and research rather than redistribution</td>
+</tr>
+<tr class="even">
+<td><strong>Time coverage</strong></td>
+<td>AFLW 2017–present, AFL men’s 2012–present (from the default <code>"AFL"</code> source); one row per player per match</td>
+</tr>
+<tr class="odd">
+<td><strong>Spatial coverage</strong></td>
+<td>AFL and AFLW matches around Australia, mostly in Victoria</td>
+</tr>
+<tr class="even">
+<td><strong>Update frequency</strong></td>
+<td>Within days of each match during the season (AFL men’s March–September, AFLW August–November)</td>
+</tr>
+<tr class="odd">
+<td><strong>Size</strong></td>
+<td>One season is about 5,000 rows for AFLW (4,918 in 2025, 70 columns) and about 10,000 rows for AFL men’s (95 columns)</td>
+</tr>
+<tr class="even">
+<td><strong>Fresh?</strong></td>
+<td>Yes: change <code>season</code> (and <code>round_number</code>) to get the current season, even part-way through</td>
+</tr>
+<tr class="odd">
+<td><strong>Local?</strong></td>
+<td>Australian rules football is a local game and most clubs are based in Melbourne; the AFLW data lets students work with women’s sport</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The <a href="https://jimmyday12.github.io/fitzRoy/">fitzRoy</a> package allows samples of AFL player and team statistics to be created, for both the women’s (AFLW) and men’s competitions.</p>
+</section>
+<section id="getting-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fitzRoy)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>aflw <span class="ot">&lt;-</span> <span class="fu">fetch_player_stats</span>(<span class="at">season =</span> <span class="dv">2025</span>, <span class="at">comp =</span> <span class="st">"AFLW"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>afl  <span class="ot">&lt;-</span> <span class="fu">fetch_player_stats</span>(<span class="at">season =</span> <span class="dv">2025</span>, <span class="at">comp =</span> <span class="st">"AFLM"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<p>One row per player per match. The 2025 AFLW season gives 4,918 rows and 70 columns; the AFL (men’s) data has 95 columns because it also includes the <code>extendedStats.*</code> variables. Checked with fitzRoy 1.8.0 (December 2026), using the default <code>source = "AFL"</code>.</p>
+<section id="match-and-team" class="level3">
+<h3 class="anchored" data-anchor-id="match-and-team">Match and team</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>providerId</code></td>
+<td>character</td>
+<td>Match identifier, e.g.&nbsp;<code>CD_M20252640101</code>.</td>
+</tr>
+<tr class="even">
+<td><code>utcStartTime</code></td>
+<td>character</td>
+<td>Match start time in UTC, ISO 8601 text (e.g.&nbsp;<code>2025-08-14T09:15:00.000+0000</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>status</code></td>
+<td>character</td>
+<td>Match status, e.g.&nbsp;<code>CONCLUDED</code>.</td>
+</tr>
+<tr class="even">
+<td><code>compSeason.shortName</code></td>
+<td>character</td>
+<td>Competition and season, e.g.&nbsp;<code>2025 AFL Womens</code>, <code>Premiership</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>round.name</code></td>
+<td>character</td>
+<td>Round name, e.g.&nbsp;<code>Round 1</code>, <code>Semi Finals</code>, <code>Grand Final</code>.</td>
+</tr>
+<tr class="even">
+<td><code>round.roundNumber</code></td>
+<td>integer</td>
+<td>Round number; finals continue the numbering after the home-and-away rounds.</td>
+</tr>
+<tr class="odd">
+<td><code>venue.name</code></td>
+<td>character</td>
+<td>Ground name, e.g.&nbsp;<code>MCG</code>.</td>
+</tr>
+<tr class="even">
+<td><code>home.team.name</code>, <code>away.team.name</code></td>
+<td>character</td>
+<td>Home and away team names.</td>
+</tr>
+<tr class="odd">
+<td><code>home.team.club.name</code>, <code>away.team.club.name</code></td>
+<td>character</td>
+<td>Club names (the same as the team names in 2025).</td>
+</tr>
+<tr class="even">
+<td><code>teamId</code></td>
+<td>character</td>
+<td>Identifier of the player’s team, e.g.&nbsp;<code>CD_T120</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>team.name</code></td>
+<td>character</td>
+<td>Name of the player’s team.</td>
+</tr>
+<tr class="even">
+<td><code>teamStatus</code></td>
+<td>character</td>
+<td>Whether the player’s team was <code>home</code> or <code>away</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="player" class="level3">
+<h3 class="anchored" data-anchor-id="player">Player</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>player.playerId</code></td>
+<td>character</td>
+<td>Player identifier, e.g.&nbsp;<code>CD_I1028525</code>; use this to join across matches and seasons.</td>
+</tr>
+<tr class="even">
+<td><code>player.givenName</code>, <code>player.surname</code></td>
+<td>character</td>
+<td>Player’s first name and surname.</td>
+</tr>
+<tr class="odd">
+<td><code>player.jumperNumber</code></td>
+<td>integer</td>
+<td>Jumper number worn in the match.</td>
+</tr>
+<tr class="even">
+<td><code>player.photoURL</code></td>
+<td>character</td>
+<td>URL of the player’s headshot.</td>
+</tr>
+<tr class="odd">
+<td><code>player.player.position</code></td>
+<td>character</td>
+<td>Named position for the match: <code>FB</code>, <code>BPL</code>, <code>BPR</code>, <code>CHB</code>, <code>HBFL</code>, <code>HBFR</code>, <code>C</code>, <code>WL</code>, <code>WR</code>, <code>CHF</code>, <code>HFFL</code>, <code>HFFR</code>, <code>FF</code>, <code>FPL</code>, <code>FPR</code>, <code>RK</code> (ruck), <code>R</code> (rover), <code>RR</code> (ruck rover), <code>INT</code> (interchange), <code>SUB</code> (substitute).</td>
+</tr>
+<tr class="even">
+<td><code>player.captain</code></td>
+<td>logical</td>
+<td>Whether the player was captain.</td>
+</tr>
+<tr class="odd">
+<td><code>player.playerJumperNumber</code></td>
+<td>integer</td>
+<td>Duplicate of <code>player.jumperNumber</code>.</td>
+</tr>
+<tr class="even">
+<td><code>player.player.player.*</code></td>
+<td></td>
+<td>Duplicates of <code>player.playerId</code>, <code>player.captain</code>, <code>player.playerJumperNumber</code>, <code>player.givenName</code>, <code>player.surname</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="match-statistics" class="level3">
+<h3 class="anchored" data-anchor-id="match-statistics">Match statistics</h3>
+<p>All counts are for the player in that match.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>timeOnGroundPercentage</code></td>
+<td>numeric</td>
+<td>Percentage of the match the player spent on the ground.</td>
+</tr>
+<tr class="even">
+<td><code>goals</code>, <code>behinds</code></td>
+<td>numeric</td>
+<td>Goals (6 points) and behinds (1 point) kicked.</td>
+</tr>
+<tr class="odd">
+<td><code>shotsAtGoal</code></td>
+<td>numeric</td>
+<td>Shots at goal.</td>
+</tr>
+<tr class="even">
+<td><code>goalAccuracy</code></td>
+<td>numeric</td>
+<td>Goals as a percentage of shots at goal.</td>
+</tr>
+<tr class="odd">
+<td><code>goalAssists</code></td>
+<td>numeric</td>
+<td>Disposals that led directly to a goal.</td>
+</tr>
+<tr class="even">
+<td><code>kicks</code>, <code>handballs</code></td>
+<td>numeric</td>
+<td>Kicks and handballs.</td>
+</tr>
+<tr class="odd">
+<td><code>disposals</code></td>
+<td>numeric</td>
+<td>Kicks + handballs.</td>
+</tr>
+<tr class="even">
+<td><code>disposalEfficiency</code></td>
+<td>numeric</td>
+<td>Percentage of disposals that were effective (0–100).</td>
+</tr>
+<tr class="odd">
+<td><code>contestedPossessions</code>, <code>uncontestedPossessions</code></td>
+<td>numeric</td>
+<td>Possessions won in a contest / not under pressure.</td>
+</tr>
+<tr class="even">
+<td><code>totalPossessions</code></td>
+<td>numeric</td>
+<td>Contested + uncontested possessions.</td>
+</tr>
+<tr class="odd">
+<td><code>marks</code></td>
+<td>numeric</td>
+<td>Marks taken.</td>
+</tr>
+<tr class="even">
+<td><code>contestedMarks</code></td>
+<td>numeric</td>
+<td>Marks taken under physical pressure.</td>
+</tr>
+<tr class="odd">
+<td><code>marksInside50</code></td>
+<td>numeric</td>
+<td>Marks taken inside the forward 50.</td>
+</tr>
+<tr class="even">
+<td><code>bounces</code></td>
+<td>numeric</td>
+<td>Bounces while running with the ball.</td>
+</tr>
+<tr class="odd">
+<td><code>tackles</code></td>
+<td>numeric</td>
+<td>Tackles laid.</td>
+</tr>
+<tr class="even">
+<td><code>tacklesInside50</code></td>
+<td>numeric</td>
+<td>Tackles laid inside the forward 50.</td>
+</tr>
+<tr class="odd">
+<td><code>hitouts</code></td>
+<td>numeric</td>
+<td>Ruck hitouts (mainly ruck players).</td>
+</tr>
+<tr class="even">
+<td><code>onePercenters</code></td>
+<td>numeric</td>
+<td>Spoils, smothers, shepherds and similar defensive acts.</td>
+</tr>
+<tr class="odd">
+<td><code>inside50s</code></td>
+<td>numeric</td>
+<td>Times the player moved the ball into the forward 50.</td>
+</tr>
+<tr class="even">
+<td><code>rebound50s</code></td>
+<td>numeric</td>
+<td>Times the player moved the ball out of the defensive 50.</td>
+</tr>
+<tr class="odd">
+<td><code>clearances.centreClearances</code>, <code>clearances.stoppageClearances</code></td>
+<td>numeric</td>
+<td>Clearances from centre bounces and from other stoppages.</td>
+</tr>
+<tr class="even">
+<td><code>clearances.totalClearances</code></td>
+<td>numeric</td>
+<td>Centre + stoppage clearances.</td>
+</tr>
+<tr class="odd">
+<td><code>intercepts</code></td>
+<td>numeric</td>
+<td>Possessions won from an opposition disposal.</td>
+</tr>
+<tr class="even">
+<td><code>metresGained</code></td>
+<td>numeric</td>
+<td>Net metres the ball was moved towards goal (can be negative).</td>
+</tr>
+<tr class="odd">
+<td><code>scoreInvolvements</code></td>
+<td>numeric</td>
+<td>Number of scoring chains the player was involved in.</td>
+</tr>
+<tr class="even">
+<td><code>turnovers</code></td>
+<td>numeric</td>
+<td>Disposals that gave possession to the opposition.</td>
+</tr>
+<tr class="odd">
+<td><code>clangers</code></td>
+<td>numeric</td>
+<td>Errors (e.g.&nbsp;free kicks conceded, ineffective disposals).</td>
+</tr>
+<tr class="even">
+<td><code>freesFor</code>, <code>freesAgainst</code></td>
+<td>numeric</td>
+<td>Free kicks awarded to and against the player.</td>
+</tr>
+<tr class="odd">
+<td><code>dreamTeamPoints</code></td>
+<td>numeric</td>
+<td>AFL Fantasy score calculated from the player’s statistics.</td>
+</tr>
+<tr class="even">
+<td><code>ratingPoints</code></td>
+<td>numeric</td>
+<td>Champion Data player rating. <strong>Missing for AFLW.</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="extended-statistics-afl-mens-only" class="level3">
+<h3 class="anchored" data-anchor-id="extended-statistics-afl-mens-only">Extended statistics (AFL men’s only)</h3>
+<p>In the AFLW data, <code>extendedStats</code> is a single column of <code>NA</code>s.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>extendedStats.centreBounceAttendances</code></td>
+<td>numeric</td>
+<td>Centre bounces the player attended.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.contestDefOneOnOnes</code>, <code>extendedStats.contestDefLosses</code>, <code>extendedStats.contestDefLossPercentage</code></td>
+<td>numeric</td>
+<td>One-on-one contests as the defender, how many were lost, and the loss percentage.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.contestOffOneOnOnes</code>, <code>extendedStats.contestOffWins</code>, <code>extendedStats.contestOffWinsPercentage</code></td>
+<td>numeric</td>
+<td>One-on-one contests as the attacker, how many were won, and the win percentage.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.contestedPossessionRate</code></td>
+<td>numeric</td>
+<td>Contested possessions as a percentage of total possessions.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.effectiveDisposals</code>, <code>extendedStats.effectiveKicks</code></td>
+<td>numeric</td>
+<td>Disposals / kicks that reached the intended target.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.kickEfficiency</code></td>
+<td>numeric</td>
+<td>Effective kicks as a percentage of kicks.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.kickToHandballRatio</code></td>
+<td>numeric</td>
+<td>Kicks divided by handballs.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.groundBallGets</code>, <code>extendedStats.f50GroundBallGets</code></td>
+<td>numeric</td>
+<td>Loose-ball gathers at ground level, overall and in the forward 50.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.interceptMarks</code></td>
+<td>numeric</td>
+<td>Marks taken from an opposition disposal.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.marksOnLead</code></td>
+<td>numeric</td>
+<td>Marks taken while leading at the ball.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.hitoutsToAdvantage</code>, <code>extendedStats.hitoutToAdvantageRate</code></td>
+<td>numeric</td>
+<td>Hitouts that reached a teammate, as a count and as a percentage of hitouts.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.hitoutWinPercentage</code></td>
+<td>numeric</td>
+<td>Percentage of ruck contests won.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.ruckContests</code></td>
+<td>numeric</td>
+<td>Ruck contests attended.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.kickins</code>, <code>extendedStats.kickinsPlayon</code></td>
+<td>numeric</td>
+<td>Kick-ins after an opposition behind, and how many were played on.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.pressureActs</code>, <code>extendedStats.defHalfPressureActs</code></td>
+<td>numeric</td>
+<td>Acts that pressured an opponent, overall and in the defensive half.</td>
+</tr>
+<tr class="even">
+<td><code>extendedStats.scoreLaunches</code></td>
+<td>numeric</td>
+<td>Chains that started with the player and ended in a score.</td>
+</tr>
+<tr class="odd">
+<td><code>extendedStats.spoils</code></td>
+<td>numeric</td>
+<td>Spoils (punching the ball away to stop a mark).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="always-missing" class="level3">
+<h3 class="anchored" data-anchor-id="always-missing">Always missing</h3>
+<p><code>gamesPlayed</code>, <code>superGoals</code>, <code>ranking</code>, <code>goalEfficiency</code>, <code>interchangeCounts</code>, <code>lastUpdated</code> and <code>shotEfficiency</code> were all <code>NA</code> in the 2025 AFL and AFLW data and can be dropped.</p>
+</section>
+</section>
+<section id="teaching-ideas" class="level2">
+<h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
+<ul>
+<li><strong>Wrangling:</strong> sum <code>goals * 6 + behinds</code> by <code>providerId</code> and <code>teamStatus</code> to rebuild each match score, then pivot to one row per match with the home and away scores and the margin.</li>
+<li><strong>Dates and time zones:</strong> convert <code>utcStartTime</code> to Melbourne local time and compare day and night matches, or the fixtures in different states.</li>
+<li><strong>Visualisation:</strong> compare the distributions of disposals, tackles or metres gained across positions (<code>player.player.position</code>). Grouping the named positions into backs, midfield, forwards, ruck and interchange is a useful exercise in itself.</li>
+<li><strong>Fair comparisons:</strong> rescale counts by <code>timeOnGroundPercentage</code> before ranking players, and discuss why raw totals favour players who spent longer on the ground.</li>
+<li><strong>AFLW vs AFL:</strong> compare per-player statistics between the competitions. AFLW quarters are shorter, so this leads to a discussion of rates versus totals.</li>
+<li><strong>Modelling:</strong> predict the match margin from team totals of inside 50s, contested possessions and clearances, or cluster players into roles using their statistical profiles.</li>
+<li><strong>Data quality:</strong> find the all-<code>NA</code> and duplicate columns (see the data dictionary) and decide what to drop.</li>
+</ul>
+</section>
+<section id="used-in" class="level2">
+<h2 class="anchored" data-anchor-id="used-in">Used in</h2>
+<ul>
+<li>Cook, D. and Laa, U. <em>Interactively exploring high-dimensional data and models in R</em>, <a href="https://dicook.github.io/mulgar_book/4-pca.html">Chapter 4: Principal component analysis</a>. The <a href="https://dicook.github.io/mulgar_book/4-pca.html#example-aflw">AFLW example</a> uses a tour and PCA on 29 standardised player statistics. It finds that four components summarise field play, offence versus defence, time on ground and clearances, and errors, and identifies the exceptional players. The chapter’s exercises build “skill” variables and transform the skewed statistics. It uses the <code>aflw</code> data from the <a href="https://dicook.github.io/mulgar/">mulgar</a> package: each of the 381 players’ average statistics over the 2021 AFLW season, built from fitzRoy data with shorter variable names (e.g.&nbsp;<code>time_pct</code>, <code>frees_for</code>). Averaging the match-level output of <code>fetch_player_stats()</code> by <code>player.playerId</code> gives a fresh version for any season.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Day, J., Nguyen, R. and Lane, O. (2026). fitzRoy: Easily Scrape and Process AFL Data. R package version 1.8.0. <a href="https://doi.org/10.32614/CRAN.package.fitzRoy">doi:10.32614/CRAN.package.fitzRoy</a></li>
+<li>Cook, D. and Laa, U. <em>Interactively exploring high-dimensional data and models in R</em>. <a href="https://dicook.github.io/mulgar_book/" class="uri">https://dicook.github.io/mulgar_book/</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><i class="fa-solid fa-dove" aria-label="dove"></i> Bluesky <a href="https://bsky.app/profile/numbats-rise-up.bsky.social">@numbats_rise_up</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><i class="fa-solid fa-location-dot" aria-label="location-dot"></i> Monash University, Clayton Campus, Wellington Rd, Melbourne, 3800</p>
+</div>
+    <div class="nav-footer-right">
+<p><i class="fa-solid fa-compass" aria-label="compass"></i> Education Building, level 3, east side (<a href="https://www.openstreetmap.org/?mlat=-37.91414&amp;mlon=145.13434#map=17/-37.91413/145.13434">map</a>)</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

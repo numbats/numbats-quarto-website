@@ -1,0 +1,59 @@
+---
+title: "Cricket (women and men)"
+description: "Player and team scores from international and domestic cricket."
+categories: [sport, R package]
+access: "R package"
+image: images/cricket.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [cricketdata](http://pkg.robjhyndman.com/cricketdata/) |
+| **Access**          | R package |
+| **Licence**         | TODO |
+| **Time coverage**   | TODO |
+| **Spatial coverage**| TODO |
+| **Update frequency**| TODO |
+| **Size**            | TODO |
+| **Fresh?**          | TODO |
+| **Local?**          | TODO |
+
+:::
+
+## Overview
+
+The [cricketdata](http://pkg.robjhyndman.com/cricketdata/) package allows samples of player and team scores for different types of matches, for both women and men.
+
+## Getting the data
+
+```r
+library(cricketdata)
+# TODO: e.g. fetch_cricinfo("T20", "Women", "Batting")
+```
+
+## Data dictionary
+
+| variable | class | description |
+|----------|-------|-------------|
+| TODO     |       |             |
+
+## Teaching ideas
+
+- TODO
+
+## Things to watch out for
+
+- TODO
+
+## Used in
+
+- TODO
+
+## References
+
+- TODO
+

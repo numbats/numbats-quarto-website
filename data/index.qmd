@@ -1,0 +1,33 @@
+---
+title: Fresh and local data sets for teaching
+aliases:
+  - ../data.html
+resources:
+  - images/placeholder.png
+listing:
+  contents:
+    - "*.qmd"
+    - "!index.qmd"
+  type: table
+  fields: [image, title, description, categories, access]
+  image-height: 60px
+  image-placeholder: images/placeholder.png
+  field-display-names:
+    access: Access
+  sort: title
+  categories: true
+  filter-ui: true
+  sort-ui: [title]
+---
+
+We have a teaching philosophy to use **fresh and local** data, as described in [these slides](https://wcd.numbat.space/week1/#/flavours-of-open-data). Fresh data is current and can be updated, so each student cohort works with new numbers. Local data relates to Australia, and often to Melbourne, so students already have some context for it.
+
+Each data set has its own page in the same format: an at-a-glance summary, how to get the data, a data dictionary, teaching ideas, and things to watch out for.
+
+**Data philosophy**: Be conscious of diversity, e.g. avoid data with binary gender/sex. Break boundaries, e.g. for a sports example use women's statistics.
+
+## Contributing a data set
+
+Copy [`_template.qmd`](https://github.com/numbats/numbats-quarto-website/blob/main/data/_template.qmd) in the `data/` folder to a new file named after the data set (e.g. `data/my-data.qmd`), fill in each section, and it will appear in the table below automatically.
+
+## Data sets

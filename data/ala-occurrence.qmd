@@ -1,0 +1,60 @@
+---
+title: "Occurrence data from Atlas of Living Australia"
+description: "Species occurrence records from the Atlas of Living Australia."
+categories: [ecology, spatial, R package, API]
+access: "R package / API"
+image: images/ala-occurrence.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [Atlas of Living Australia](https://www.ala.org.au), via [galah](https://galah.ala.org.au) |
+| **Access**          | R package / API |
+| **Licence**         | TODO |
+| **Time coverage**   | TODO |
+| **Spatial coverage**| TODO |
+| **Update frequency**| TODO |
+| **Size**            | TODO |
+| **Fresh?**          | TODO |
+| **Local?**          | TODO |
+
+:::
+
+## Overview
+
+The [galah](https://galah.ala.org.au) package provides occurrence data from the [Atlas of Living Australia](https://www.ala.org.au).
+
+## Getting the data
+
+```r
+library(galah)
+galah_config(email = "your-email@example.com")
+# TODO: e.g. galah_call() |> identify("Myrmecobius fasciatus") |> atlas_occurrences()
+```
+
+## Data dictionary
+
+| variable | class | description |
+|----------|-------|-------------|
+| TODO     |       |             |
+
+## Teaching ideas
+
+- TODO
+
+## Things to watch out for
+
+- TODO
+
+## Used in
+
+- TODO
+
+## References
+
+- TODO
+

@@ -1,0 +1,68 @@
+---
+title: "Australian tourism"
+description: "Quarterly domestic overnight trips to Australian regions, by purpose of travel."
+categories: [tourism, time series, R package, by request]
+access: "R package / by request"
+image: images/tourism.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [Tourism Research Australia](https://www.tra.gov.au/en/about-tra/services) |
+| **Access**          | Full database available to educational institutions; sample in tsibble (`tsibble::tourism`) |
+| **Licence**         | TODO                                         |
+| **Time coverage**   | `tsibble::tourism`: 1998 Q1 onwards, quarterly |
+| **Spatial coverage**| Australian tourism regions and states        |
+| **Update frequency**| TODO                                         |
+| **Size**            | `tsibble::tourism`: 24,320 rows, 304 series  |
+| **Fresh?**          | Newer quarters available from TRA            |
+| **Local?**          | Yes, all Australian regions                  |
+
+:::
+
+## Overview
+
+The Australian tourism database is available to educational institutions. The data has quarterly information on domestic overnight trips to regional locations, categorised by purpose of travel. The hierarchical structure (region within state, crossed with purpose) makes it a good example for grouped and hierarchical time series.
+
+## Getting the data
+
+```r
+library(tsibble)
+tourism
+```
+
+## Data dictionary
+
+### `tsibble::tourism`
+
+| variable  | class     | description                                               |
+|-----------|-----------|-----------------------------------------------------------|
+| `Quarter` | yearquarter | Year and quarter (index)                                |
+| `Region`  | character | Tourism region (key)                                      |
+| `State`   | character | State or territory containing the region (key)           |
+| `Purpose` | character | Purpose of travel: Business, Holiday, Visiting, Other (key) |
+| `Trips`   | double    | Overnight trips, in thousands                             |
+
+## Teaching ideas
+
+- Subset in time.
+- Make plots of quarterly counts.
+- Compare quarterly counts for different regions, and for different travel purposes.
+- Aggregate to state or national level and compare seasonal patterns.
+
+## Things to watch out for
+
+- TODO
+
+## Used in
+
+- TODO: e.g. ETC5500
+
+## References
+
+- Tourism Research Australia: <https://www.tra.gov.au/>
+- tsibble: <https://tsibble.tidyverts.org/>

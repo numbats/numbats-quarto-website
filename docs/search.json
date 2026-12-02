@@ -732,7 +732,7 @@
     "href": "index.html",
     "title": "Non-Uniform Monash Business Analytics Team",
     "section": "",
-    "text": "Latest News\n\n\nCongratulations to newly credentialed Dr Jayani P. Gamage and Dr Harriet Mason! Wishing them all the best in their new positions at Curtin University and University of Queensland, respectively.\nWOMBAT is scheduled for Nov 30-Dec 1 2026. See details at wombat2026.numbat.space.\nMonash Master of Business Analytics: Strap on an explorer’s backpack and a skeptics hat and learn how to analyse data. Find out more.\nThe real numbats could use your help. If you would like to help with numbat conservation take a look at Project Numbat. You can buy numbat souvenirs or make donations to help with numbat conservation. Go to Project Numbat."
+    "text": "NUMBATs is the name for our research group, Non-Uniform Monash Business Analytics Team, in the Econometrics and Business Statistics Department. We meet regularly to openly exchange and discuss research ideas and activity in an actively supportive and creative environment. People outside the group are welcome to attend, and can sign up to receive notifications about topics for each meeting, or check the calendar on the web site.\nOur mission is to advance methodology for making data analysis easier. We develop new techniques for statistical modeling and visualisation, and work hard to make these available to the general public by distributing open source software, mostly using R.\nIt is also our goal to raise awareness of Australian fauna and flora, particularly many of the beautiful endangered species. For example, in reality, numbats are insectivores, mostly found in Western Australia, and we encourage you to contribute to the conservation efforts by donating or purchasing products from Project Numbat.\n\nLatest News\n\n\nCongratulations to newly credentialed Dr Jayani P. Gamage and Dr Harriet Mason! Wishing them all the best in their new positions at Curtin University and University of Queensland, respectively.\nWOMBAT is scheduled for Nov 30-Dec 1 2026. See details at wombat2026.numbat.space.\nMonash Master of Business Analytics: Strap on an explorer’s backpack and a skeptics hat and learn how to analyse data. Find out more."
   },
   {
     "objectID": "events.html",
@@ -740,6 +740,279 @@
     "title": "Events",
     "section": "",
     "text": "We hold regular seminars during the semester period (March-June, August-Nov). And there are numerous other events organised or related to NUMBAT.\nYou can add the events to your calendar via iCal or Google calendar."
+  },
+  {
+    "objectID": "data/pedestrian.html",
+    "href": "data/pedestrian.html",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nCity of Melbourne Pedestrian Counting System\n\n\nAccess\nR package rwalkr; sample in tsibble (tsibble::pedestrian)\n\n\nLicence\nTODO: check City of Melbourne open data licence\n\n\nTime coverage\nSome sensors since July 2009, hourly\n\n\nSpatial coverage\nMelbourne CBD, sensors at fixed locations\n\n\nUpdate frequency\nTODO\n\n\nSize\ntsibble::pedestrian: 66,037 rows, 4 sensors, 2015–2016\n\n\nFresh?\nYes, new counts are added continuously\n\n\nLocal?\nYes, Melbourne CBD"
+  },
+  {
+    "objectID": "data/pedestrian.html#overview",
+    "href": "data/pedestrian.html#overview",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Overview",
+    "text": "Overview\nThe Melbourne pedestrian sensor data provide hourly counts of pedestrians walking past sensors in downtown Melbourne. Some sensors have been installed since July 2009. This data is useful for studying temporal trends at multiple sites. Some locations have strong daily and weekday patterns, and some have none."
+  },
+  {
+    "objectID": "data/pedestrian.html#getting-the-data",
+    "href": "data/pedestrian.html#getting-the-data",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Getting the data",
+    "text": "Getting the data\nA small sample ships with tsibble:\nlibrary(tsibble)\npedestrian\nFresh data can be downloaded with rwalkr:\n# remotes::install_github(\"earowang/rwalkr\")\nlibrary(rwalkr)\nwalk &lt;- melb_walk(from = as.Date(\"2025-01-01\"), to = as.Date(\"2025-01-31\"))"
+  },
+  {
+    "objectID": "data/pedestrian.html#data-dictionary",
+    "href": "data/pedestrian.html#data-dictionary",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\ntsibble::pedestrian\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nSensor\ncharacter\nSensor location name (key)\n\n\nDate_Time\nPOSIXct\nDate and time of the hourly count (index)\n\n\nDate\nDate\nDate of the count\n\n\nTime\ninteger\nHour of the day, 0–23\n\n\nCount\ninteger\nNumber of pedestrians counted in that hour"
+  },
+  {
+    "objectID": "data/pedestrian.html#teaching-ideas",
+    "href": "data/pedestrian.html#teaching-ideas",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nSubset in time.\nMake plots of series at a sensor to study daily, weekly, or longer term trends.\nCompare patterns at different sensors using plots.\nExplore missing value patterns.\nExamine approaches to imputing missing values.\nForecast counts a few hours, days or months ahead.\nCombine with weather data to examine the relationship between pedestrian counts and temperature or precipitation."
+  },
+  {
+    "objectID": "data/pedestrian.html#things-to-watch-out-for",
+    "href": "data/pedestrian.html#things-to-watch-out-for",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nSensors have gaps (implicit missing values); use tsibble::has_gaps() and fill_gaps() to make them explicit.\nSensors are added, moved and removed over time, so the set of locations changes.\nCOVID-19 lockdowns (2020–2021) produce large structural breaks."
+  },
+  {
+    "objectID": "data/pedestrian.html#used-in",
+    "href": "data/pedestrian.html#used-in",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "Used in",
+    "text": "Used in\n\nTODO: e.g. ETC5512, ETC5521, ETC5500"
+  },
+  {
+    "objectID": "data/pedestrian.html#references",
+    "href": "data/pedestrian.html#references",
+    "title": "Melbourne pedestrian sensor data",
+    "section": "References",
+    "text": "References\n\nCity of Melbourne Pedestrian Counting System: https://www.pedestrian.melbourne.vic.gov.au/\nWang, E. rwalkr: https://github.com/earowang/rwalkr"
+  },
+  {
+    "objectID": "data/hottest100.html",
+    "href": "data/hottest100.html",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTriple J, via hottest100\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#overview",
+    "href": "data/hottest100.html#overview",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Overview",
+    "text": "Overview\nThis data is scraped from Triple J’s 2025 survey and is made available in the R package hottest100."
+  },
+  {
+    "objectID": "data/hottest100.html#getting-the-data",
+    "href": "data/hottest100.html#getting-the-data",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Getting the data",
+    "text": "Getting the data\n# remotes::install_github(\"katerobsau/hottest100\")\nlibrary(hottest100)"
+  },
+  {
+    "objectID": "data/hottest100.html#data-dictionary",
+    "href": "data/hottest100.html#data-dictionary",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#teaching-ideas",
+    "href": "data/hottest100.html#teaching-ideas",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#things-to-watch-out-for",
+    "href": "data/hottest100.html#things-to-watch-out-for",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#used-in",
+    "href": "data/hottest100.html#used-in",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#references",
+    "href": "data/hottest100.html#references",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html",
+    "href": "data/bushfires.html",
+    "title": "Bushfires",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTODO\n\n\nAccess\nTODO\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#overview",
+    "href": "data/bushfires.html#overview",
+    "title": "Bushfires",
+    "section": "Overview",
+    "text": "Overview\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#getting-the-data",
+    "href": "data/bushfires.html#getting-the-data",
+    "title": "Bushfires",
+    "section": "Getting the data",
+    "text": "Getting the data\n# TODO"
+  },
+  {
+    "objectID": "data/bushfires.html#data-dictionary",
+    "href": "data/bushfires.html#data-dictionary",
+    "title": "Bushfires",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#teaching-ideas",
+    "href": "data/bushfires.html#teaching-ideas",
+    "title": "Bushfires",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#things-to-watch-out-for",
+    "href": "data/bushfires.html#things-to-watch-out-for",
+    "title": "Bushfires",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#used-in",
+    "href": "data/bushfires.html#used-in",
+    "title": "Bushfires",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/bushfires.html#references",
+    "href": "data/bushfires.html#references",
+    "title": "Bushfires",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html",
+    "href": "data/ala-occurrence.html",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nAtlas of Living Australia, via galah\n\n\nAccess\nR package / API\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#overview",
+    "href": "data/ala-occurrence.html#overview",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Overview",
+    "text": "Overview\nThe galah package provides occurrence data from the Atlas of Living Australia."
+  },
+  {
+    "objectID": "data/ala-occurrence.html#getting-the-data",
+    "href": "data/ala-occurrence.html#getting-the-data",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Getting the data",
+    "text": "Getting the data\nlibrary(galah)\ngalah_config(email = \"your-email@example.com\")\n# TODO: e.g. galah_call() |&gt; identify(\"Myrmecobius fasciatus\") |&gt; atlas_occurrences()"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#data-dictionary",
+    "href": "data/ala-occurrence.html#data-dictionary",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#teaching-ideas",
+    "href": "data/ala-occurrence.html#teaching-ideas",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#things-to-watch-out-for",
+    "href": "data/ala-occurrence.html#things-to-watch-out-for",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#used-in",
+    "href": "data/ala-occurrence.html#used-in",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/ala-occurrence.html#references",
+    "href": "data/ala-occurrence.html#references",
+    "title": "Occurrence data from Atlas of Living Australia",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/afl.html",
+    "href": "data/afl.html",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nfitzRoy\n\n\nAccess\nR package\n\n\nLicence\nfitzRoy is MIT licensed; the statistics come from AFL.com.au (Champion Data) with no open data licence, so use them for teaching and research rather than redistribution\n\n\nTime coverage\nAFLW 2017–present, AFL men’s 2012–present (from the default \"AFL\" source); one row per player per match\n\n\nSpatial coverage\nAFL and AFLW matches around Australia, mostly in Victoria\n\n\nUpdate frequency\nWithin days of each match during the season (AFL men’s March–September, AFLW August–November)\n\n\nSize\nOne season is about 5,000 rows for AFLW (4,918 in 2025, 70 columns) and about 10,000 rows for AFL men’s (95 columns)\n\n\nFresh?\nYes: change season (and round_number) to get the current season, even part-way through\n\n\nLocal?\nAustralian rules football is a local game and most clubs are based in Melbourne; the AFLW data lets students work with women’s sport"
+  },
+  {
+    "objectID": "data/afl.html#overview",
+    "href": "data/afl.html#overview",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "Overview",
+    "text": "Overview\nThe fitzRoy package allows samples of AFL player and team statistics to be created, for both the women’s (AFLW) and men’s competitions."
+  },
+  {
+    "objectID": "data/afl.html#getting-the-data",
+    "href": "data/afl.html#getting-the-data",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "Getting the data",
+    "text": "Getting the data\nlibrary(fitzRoy)\naflw &lt;- fetch_player_stats(season = 2025, comp = \"AFLW\")\nafl  &lt;- fetch_player_stats(season = 2025, comp = \"AFLM\")"
+  },
+  {
+    "objectID": "data/afl.html#data-dictionary",
+    "href": "data/afl.html#data-dictionary",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "Data dictionary",
+    "text": "Data dictionary\nOne row per player per match. The 2025 AFLW season gives 4,918 rows and 70 columns; the AFL (men’s) data has 95 columns because it also includes the extendedStats.* variables. Checked with fitzRoy 1.8.0 (December 2026), using the default source = \"AFL\".\n\nMatch and team\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nproviderId\ncharacter\nMatch identifier, e.g. CD_M20252640101.\n\n\nutcStartTime\ncharacter\nMatch start time in UTC, ISO 8601 text (e.g. 2025-08-14T09:15:00.000+0000).\n\n\nstatus\ncharacter\nMatch status, e.g. CONCLUDED.\n\n\ncompSeason.shortName\ncharacter\nCompetition and season, e.g. 2025 AFL Womens, Premiership.\n\n\nround.name\ncharacter\nRound name, e.g. Round 1, Semi Finals, Grand Final.\n\n\nround.roundNumber\ninteger\nRound number; finals continue the numbering after the home-and-away rounds.\n\n\nvenue.name\ncharacter\nGround name, e.g. MCG.\n\n\nhome.team.name, away.team.name\ncharacter\nHome and away team names.\n\n\nhome.team.club.name, away.team.club.name\ncharacter\nClub names (the same as the team names in 2025).\n\n\nteamId\ncharacter\nIdentifier of the player’s team, e.g. CD_T120.\n\n\nteam.name\ncharacter\nName of the player’s team.\n\n\nteamStatus\ncharacter\nWhether the player’s team was home or away.\n\n\n\n\n\nPlayer\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nplayer.playerId\ncharacter\nPlayer identifier, e.g. CD_I1028525; use this to join across matches and seasons.\n\n\nplayer.givenName, player.surname\ncharacter\nPlayer’s first name and surname.\n\n\nplayer.jumperNumber\ninteger\nJumper number worn in the match.\n\n\nplayer.photoURL\ncharacter\nURL of the player’s headshot.\n\n\nplayer.player.position\ncharacter\nNamed position for the match: FB, BPL, BPR, CHB, HBFL, HBFR, C, WL, WR, CHF, HFFL, HFFR, FF, FPL, FPR, RK (ruck), R (rover), RR (ruck rover), INT (interchange), SUB (substitute).\n\n\nplayer.captain\nlogical\nWhether the player was captain.\n\n\nplayer.playerJumperNumber\ninteger\nDuplicate of player.jumperNumber.\n\n\nplayer.player.player.*\n\nDuplicates of player.playerId, player.captain, player.playerJumperNumber, player.givenName, player.surname.\n\n\n\n\n\nMatch statistics\nAll counts are for the player in that match.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\ntimeOnGroundPercentage\nnumeric\nPercentage of the match the player spent on the ground.\n\n\ngoals, behinds\nnumeric\nGoals (6 points) and behinds (1 point) kicked.\n\n\nshotsAtGoal\nnumeric\nShots at goal.\n\n\ngoalAccuracy\nnumeric\nGoals as a percentage of shots at goal.\n\n\ngoalAssists\nnumeric\nDisposals that led directly to a goal.\n\n\nkicks, handballs\nnumeric\nKicks and handballs.\n\n\ndisposals\nnumeric\nKicks + handballs.\n\n\ndisposalEfficiency\nnumeric\nPercentage of disposals that were effective (0–100).\n\n\ncontestedPossessions, uncontestedPossessions\nnumeric\nPossessions won in a contest / not under pressure.\n\n\ntotalPossessions\nnumeric\nContested + uncontested possessions.\n\n\nmarks\nnumeric\nMarks taken.\n\n\ncontestedMarks\nnumeric\nMarks taken under physical pressure.\n\n\nmarksInside50\nnumeric\nMarks taken inside the forward 50.\n\n\nbounces\nnumeric\nBounces while running with the ball.\n\n\ntackles\nnumeric\nTackles laid.\n\n\ntacklesInside50\nnumeric\nTackles laid inside the forward 50.\n\n\nhitouts\nnumeric\nRuck hitouts (mainly ruck players).\n\n\nonePercenters\nnumeric\nSpoils, smothers, shepherds and similar defensive acts.\n\n\ninside50s\nnumeric\nTimes the player moved the ball into the forward 50.\n\n\nrebound50s\nnumeric\nTimes the player moved the ball out of the defensive 50.\n\n\nclearances.centreClearances, clearances.stoppageClearances\nnumeric\nClearances from centre bounces and from other stoppages.\n\n\nclearances.totalClearances\nnumeric\nCentre + stoppage clearances.\n\n\nintercepts\nnumeric\nPossessions won from an opposition disposal.\n\n\nmetresGained\nnumeric\nNet metres the ball was moved towards goal (can be negative).\n\n\nscoreInvolvements\nnumeric\nNumber of scoring chains the player was involved in.\n\n\nturnovers\nnumeric\nDisposals that gave possession to the opposition.\n\n\nclangers\nnumeric\nErrors (e.g. free kicks conceded, ineffective disposals).\n\n\nfreesFor, freesAgainst\nnumeric\nFree kicks awarded to and against the player.\n\n\ndreamTeamPoints\nnumeric\nAFL Fantasy score calculated from the player’s statistics.\n\n\nratingPoints\nnumeric\nChampion Data player rating. Missing for AFLW.\n\n\n\n\n\nExtended statistics (AFL men’s only)\nIn the AFLW data, extendedStats is a single column of NAs.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nextendedStats.centreBounceAttendances\nnumeric\nCentre bounces the player attended.\n\n\nextendedStats.contestDefOneOnOnes, extendedStats.contestDefLosses, extendedStats.contestDefLossPercentage\nnumeric\nOne-on-one contests as the defender, how many were lost, and the loss percentage.\n\n\nextendedStats.contestOffOneOnOnes, extendedStats.contestOffWins, extendedStats.contestOffWinsPercentage\nnumeric\nOne-on-one contests as the attacker, how many were won, and the win percentage.\n\n\nextendedStats.contestedPossessionRate\nnumeric\nContested possessions as a percentage of total possessions.\n\n\nextendedStats.effectiveDisposals, extendedStats.effectiveKicks\nnumeric\nDisposals / kicks that reached the intended target.\n\n\nextendedStats.kickEfficiency\nnumeric\nEffective kicks as a percentage of kicks.\n\n\nextendedStats.kickToHandballRatio\nnumeric\nKicks divided by handballs.\n\n\nextendedStats.groundBallGets, extendedStats.f50GroundBallGets\nnumeric\nLoose-ball gathers at ground level, overall and in the forward 50.\n\n\nextendedStats.interceptMarks\nnumeric\nMarks taken from an opposition disposal.\n\n\nextendedStats.marksOnLead\nnumeric\nMarks taken while leading at the ball.\n\n\nextendedStats.hitoutsToAdvantage, extendedStats.hitoutToAdvantageRate\nnumeric\nHitouts that reached a teammate, as a count and as a percentage of hitouts.\n\n\nextendedStats.hitoutWinPercentage\nnumeric\nPercentage of ruck contests won.\n\n\nextendedStats.ruckContests\nnumeric\nRuck contests attended.\n\n\nextendedStats.kickins, extendedStats.kickinsPlayon\nnumeric\nKick-ins after an opposition behind, and how many were played on.\n\n\nextendedStats.pressureActs, extendedStats.defHalfPressureActs\nnumeric\nActs that pressured an opponent, overall and in the defensive half.\n\n\nextendedStats.scoreLaunches\nnumeric\nChains that started with the player and ended in a score.\n\n\nextendedStats.spoils\nnumeric\nSpoils (punching the ball away to stop a mark).\n\n\n\n\n\nAlways missing\ngamesPlayed, superGoals, ranking, goalEfficiency, interchangeCounts, lastUpdated and shotEfficiency were all NA in the 2025 AFL and AFLW data and can be dropped."
+  },
+  {
+    "objectID": "data/afl.html#teaching-ideas",
+    "href": "data/afl.html#teaching-ideas",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nWrangling: sum goals * 6 + behinds by providerId and teamStatus to rebuild each match score, then pivot to one row per match with the home and away scores and the margin.\nDates and time zones: convert utcStartTime to Melbourne local time and compare day and night matches, or the fixtures in different states.\nVisualisation: compare the distributions of disposals, tackles or metres gained across positions (player.player.position). Grouping the named positions into backs, midfield, forwards, ruck and interchange is a useful exercise in itself.\nFair comparisons: rescale counts by timeOnGroundPercentage before ranking players, and discuss why raw totals favour players who spent longer on the ground.\nAFLW vs AFL: compare per-player statistics between the competitions. AFLW quarters are shorter, so this leads to a discussion of rates versus totals.\nModelling: predict the match margin from team totals of inside 50s, contested possessions and clearances, or cluster players into roles using their statistical profiles.\nData quality: find the all-NA and duplicate columns (see the data dictionary) and decide what to drop."
+  },
+  {
+    "objectID": "data/afl.html#used-in",
+    "href": "data/afl.html#used-in",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "Used in",
+    "text": "Used in\n\nCook, D. and Laa, U. Interactively exploring high-dimensional data and models in R, Chapter 4: Principal component analysis. The AFLW example uses a tour and PCA on 29 standardised player statistics. It finds that four components summarise field play, offence versus defence, time on ground and clearances, and errors, and identifies the exceptional players. The chapter’s exercises build “skill” variables and transform the skewed statistics. It uses the aflw data from the mulgar package: each of the 381 players’ average statistics over the 2021 AFLW season, built from fitzRoy data with shorter variable names (e.g. time_pct, frees_for). Averaging the match-level output of fetch_player_stats() by player.playerId gives a fresh version for any season."
+  },
+  {
+    "objectID": "data/afl.html#references",
+    "href": "data/afl.html#references",
+    "title": "AFL player and team statistics (women and men)",
+    "section": "References",
+    "text": "References\n\nDay, J., Nguyen, R. and Lane, O. (2026). fitzRoy: Easily Scrape and Process AFL Data. R package version 1.8.0. doi:10.32614/CRAN.package.fitzRoy\nCook, D. and Laa, U. Interactively exploring high-dimensional data and models in R. https://dicook.github.io/mulgar_book/"
   },
   {
     "objectID": "courses.html",
@@ -777,32 +1050,249 @@
     "text": "Creating a kaggle competition\n\nInstructions and past data examples"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Monash NUMBATs",
+    "objectID": "data/air-quality.html",
+    "href": "data/air-quality.html",
+    "title": "Air quality",
     "section": "",
-    "text": "NUMBATs is the name for our research group, Non-Uniform Monash Business Analytics Team, in the Econometrics and Business Statistics Department. We meet regularly to openly exchange and discuss research ideas and activity in an actively supportive and creative environment. People outside the group are welcome to attend, and can sign up to receive notifications about topics for each meeting, or check the calendar on the web site.\nOur mission is to advance methodology for making data analysis easier. We develop new techniques for statistical modeling and visualisation, and work hard to make these available to the general public by distributing open source software, mostly using R.\nIt is also our goal to raise awareness of Australian fauna and flora, particularly many of the beautiful endangered species. For example, in reality, numbats are insectivores, mostly found in Western Australia, and we encourage you to contribute to the conservation efforts by donating or purchasing products from Project Numbat."
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nOpenAQ\n\n\nAccess\nAPI\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
   },
   {
-    "objectID": "contact.html",
-    "href": "contact.html",
-    "title": "Contact",
-    "section": "",
-    "text": "bluesky @numbats_rise_up\n Enter Education Building, we are located primarily on level 3, and to the east\n Monash University, Clayton Campus, Wellington Rd, Melbourne, 3800\n\n\nView Larger Map"
+    "objectID": "data/air-quality.html#overview",
+    "href": "data/air-quality.html#overview",
+    "title": "Air quality",
+    "section": "Overview",
+    "text": "Overview\nAir quality is sourced from https://openaq.org."
   },
   {
-    "objectID": "data.html",
-    "href": "data.html",
+    "objectID": "data/air-quality.html#getting-the-data",
+    "href": "data/air-quality.html#getting-the-data",
+    "title": "Air quality",
+    "section": "Getting the data",
+    "text": "Getting the data\n# TODO"
+  },
+  {
+    "objectID": "data/air-quality.html#data-dictionary",
+    "href": "data/air-quality.html#data-dictionary",
+    "title": "Air quality",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/air-quality.html#teaching-ideas",
+    "href": "data/air-quality.html#teaching-ideas",
+    "title": "Air quality",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/air-quality.html#things-to-watch-out-for",
+    "href": "data/air-quality.html#things-to-watch-out-for",
+    "title": "Air quality",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/air-quality.html#used-in",
+    "href": "data/air-quality.html#used-in",
+    "title": "Air quality",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/air-quality.html#references",
+    "href": "data/air-quality.html#references",
+    "title": "Air quality",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html",
+    "href": "data/auflights.html",
+    "title": "Australian flights",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nauflights\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html#overview",
+    "href": "data/auflights.html#overview",
+    "title": "Australian flights",
+    "section": "Overview",
+    "text": "Overview\nInformation about airline travel in Australia. It is available in the R package auflights."
+  },
+  {
+    "objectID": "data/auflights.html#getting-the-data",
+    "href": "data/auflights.html#getting-the-data",
+    "title": "Australian flights",
+    "section": "Getting the data",
+    "text": "Getting the data\nlibrary(auflights)"
+  },
+  {
+    "objectID": "data/auflights.html#data-dictionary",
+    "href": "data/auflights.html#data-dictionary",
+    "title": "Australian flights",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html#teaching-ideas",
+    "href": "data/auflights.html#teaching-ideas",
+    "title": "Australian flights",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html#things-to-watch-out-for",
+    "href": "data/auflights.html#things-to-watch-out-for",
+    "title": "Australian flights",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html#used-in",
+    "href": "data/auflights.html#used-in",
+    "title": "Australian flights",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/auflights.html#references",
+    "href": "data/auflights.html#references",
+    "title": "Australian flights",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html",
+    "href": "data/cricket.html",
+    "title": "Cricket (women and men)",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\ncricketdata\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html#overview",
+    "href": "data/cricket.html#overview",
+    "title": "Cricket (women and men)",
+    "section": "Overview",
+    "text": "Overview\nThe cricketdata package allows samples of player and team scores for different types of matches, for both women and men."
+  },
+  {
+    "objectID": "data/cricket.html#getting-the-data",
+    "href": "data/cricket.html#getting-the-data",
+    "title": "Cricket (women and men)",
+    "section": "Getting the data",
+    "text": "Getting the data\nlibrary(cricketdata)\n# TODO: e.g. fetch_cricinfo(\"T20\", \"Women\", \"Batting\")"
+  },
+  {
+    "objectID": "data/cricket.html#data-dictionary",
+    "href": "data/cricket.html#data-dictionary",
+    "title": "Cricket (women and men)",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html#teaching-ideas",
+    "href": "data/cricket.html#teaching-ideas",
+    "title": "Cricket (women and men)",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html#things-to-watch-out-for",
+    "href": "data/cricket.html#things-to-watch-out-for",
+    "title": "Cricket (women and men)",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html#used-in",
+    "href": "data/cricket.html#used-in",
+    "title": "Cricket (women and men)",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/cricket.html#references",
+    "href": "data/cricket.html#references",
+    "title": "Cricket (women and men)",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/index.html",
+    "href": "data/index.html",
     "title": "Fresh and local data sets for teaching",
     "section": "",
-    "text": "The fitzRoy package allows samples of AFL player and team statistics to be created."
+    "text": "We have a teaching philosophy to use fresh and local data, as described in these slides. Fresh data is current and can be updated, so each student cohort works with new numbers. Local data relates to Australia, and often to Melbourne, so students already have some context for it.\nEach data set has its own page in the same format: an at-a-glance summary, how to get the data, a data dictionary, teaching ideas, and things to watch out for.\nData philosophy: Be conscious of diversity, e.g. avoid data with binary gender/sex. Break boundaries, e.g. for a sports example use women’s statistics."
   },
   {
-    "objectID": "data.html#notes",
-    "href": "data.html#notes",
+    "objectID": "data/index.html#contributing-a-data-set",
+    "href": "data/index.html#contributing-a-data-set",
     "title": "Fresh and local data sets for teaching",
-    "section": "Notes",
-    "text": "Notes\nData philosophy: Be conscious of diversity e.g. avoid data with binary gender/sex; Break boundaries e.g. for a sports example use women’s statistics."
+    "section": "Contributing a data set",
+    "text": "Contributing a data set\nCopy _template.qmd in the data/ folder to a new file named after the data set (e.g. data/my-data.qmd), fill in each section, and it will appear in the table below automatically."
+  },
+  {
+    "objectID": "data/index.html#data-sets",
+    "href": "data/index.html#data-sets",
+    "title": "Fresh and local data sets for teaching",
+    "section": "Data sets",
+    "text": "Data sets"
+  },
+  {
+    "objectID": "data/tourism.html",
+    "href": "data/tourism.html",
+    "title": "Australian tourism",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTourism Research Australia\n\n\nAccess\nFull database available to educational institutions; sample in tsibble (tsibble::tourism)\n\n\nLicence\nTODO\n\n\nTime coverage\ntsibble::tourism: 1998 Q1 onwards, quarterly\n\n\nSpatial coverage\nAustralian tourism regions and states\n\n\nUpdate frequency\nTODO\n\n\nSize\ntsibble::tourism: 24,320 rows, 304 series\n\n\nFresh?\nNewer quarters available from TRA\n\n\nLocal?\nYes, all Australian regions"
+  },
+  {
+    "objectID": "data/tourism.html#overview",
+    "href": "data/tourism.html#overview",
+    "title": "Australian tourism",
+    "section": "Overview",
+    "text": "Overview\nThe Australian tourism database is available to educational institutions. The data has quarterly information on domestic overnight trips to regional locations, categorised by purpose of travel. The hierarchical structure (region within state, crossed with purpose) makes it a good example for grouped and hierarchical time series."
+  },
+  {
+    "objectID": "data/tourism.html#getting-the-data",
+    "href": "data/tourism.html#getting-the-data",
+    "title": "Australian tourism",
+    "section": "Getting the data",
+    "text": "Getting the data\nlibrary(tsibble)\ntourism"
+  },
+  {
+    "objectID": "data/tourism.html#data-dictionary",
+    "href": "data/tourism.html#data-dictionary",
+    "title": "Australian tourism",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\ntsibble::tourism\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nQuarter\nyearquarter\nYear and quarter (index)\n\n\nRegion\ncharacter\nTourism region (key)\n\n\nState\ncharacter\nState or territory containing the region (key)\n\n\nPurpose\ncharacter\nPurpose of travel: Business, Holiday, Visiting, Other (key)\n\n\nTrips\ndouble\nOvernight trips, in thousands"
+  },
+  {
+    "objectID": "data/tourism.html#teaching-ideas",
+    "href": "data/tourism.html#teaching-ideas",
+    "title": "Australian tourism",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nSubset in time.\nMake plots of quarterly counts.\nCompare quarterly counts for different regions, and for different travel purposes.\nAggregate to state or national level and compare seasonal patterns."
+  },
+  {
+    "objectID": "data/tourism.html#things-to-watch-out-for",
+    "href": "data/tourism.html#things-to-watch-out-for",
+    "title": "Australian tourism",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/tourism.html#used-in",
+    "href": "data/tourism.html#used-in",
+    "title": "Australian tourism",
+    "section": "Used in",
+    "text": "Used in\n\nTODO: e.g. ETC5500"
+  },
+  {
+    "objectID": "data/tourism.html#references",
+    "href": "data/tourism.html#references",
+    "title": "Australian tourism",
+    "section": "References",
+    "text": "References\n\nTourism Research Australia: https://www.tra.gov.au/\ntsibble: https://tsibble.tidyverts.org/"
   },
   {
     "objectID": "hacky-hour/index.html",

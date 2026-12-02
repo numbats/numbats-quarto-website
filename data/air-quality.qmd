@@ -1,0 +1,58 @@
+---
+title: "Air quality"
+description: "Air quality measurements from OpenAQ."
+categories: [environment, spatial, API]
+access: "API"
+image: images/air-quality.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [OpenAQ](https://openaq.org) |
+| **Access**          | API |
+| **Licence**         | TODO |
+| **Time coverage**   | TODO |
+| **Spatial coverage**| TODO |
+| **Update frequency**| TODO |
+| **Size**            | TODO |
+| **Fresh?**          | TODO |
+| **Local?**          | TODO |
+
+:::
+
+## Overview
+
+Air quality is sourced from <https://openaq.org>.
+
+## Getting the data
+
+```r
+# TODO
+```
+
+## Data dictionary
+
+| variable | class | description |
+|----------|-------|-------------|
+| TODO     |       |             |
+
+## Teaching ideas
+
+- TODO
+
+## Things to watch out for
+
+- TODO
+
+## Used in
+
+- TODO
+
+## References
+
+- TODO
+
