@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Results of Triple J’s 2025 Hottest 100 of Australian songs.">
+<meta name="description" content="Every Triple J Hottest 100 countdown since 1989: tracks, artists and polls, including the special all-time lists.">
 
-<title>Triple J’s Hottest 100 Australian songs – Monash NUMBATs</title>
+<title>Triple J’s Hottest 100 – Monash NUMBATs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -180,7 +180,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#tracks" id="toc-tracks" class="nav-link" data-scroll-target="#tracks"><code>tracks</code></a></li>
+  <li><a href="#polls" id="toc-polls" class="nav-link" data-scroll-target="#polls"><code>polls</code></a></li>
+  <li><a href="#artists" id="toc-artists" class="nav-link" data-scroll-target="#artists"><code>artists</code></a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -193,16 +198,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Triple J’s Hottest 100 Australian songs</h1>
+<h1 class="title">Triple J’s Hottest 100</h1>
   <div class="quarto-categories">
     <div class="quarto-category">music</div>
+    <div class="quarto-category">time series</div>
     <div class="quarto-category">R package</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Results of Triple J’s 2025 Hottest 100 of Australian songs.
+    Every Triple J Hottest 100 countdown since 1989: tracks, artists and polls, including the special all-time lists.
   </div>
 </div>
 
@@ -214,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">3 December 2026</p>
+      <p class="date-modified">4 December 2026</p>
     </div>
   </div>
     
@@ -239,39 +245,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Source</strong></td>
-<td>Triple J, via <a href="https://github.com/katerobsau/hottest100">hottest100</a></td>
+<td><a href="https://www.abc.net.au/triplej/hottest100/archive/search/">Triple J’s Hottest 100 archive</a> and <a href="https://www.abc.net.au/triplej/countdown/hottest100/australiansongs">best Australian songs countdown</a> (ABC), with historic information from <a href="https://en.wikipedia.org/wiki/Triple_J_Hottest_100">Wikipedia</a>, compiled in the <a href="https://github.com/katerobsau/hottest100">hottest100</a> R package (<a href="https://katerobsau.github.io/hottest100/">website</a>)</td>
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>R package</td>
+<td>R package, installed from GitHub (not on CRAN)</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>The package is GPL-3; the countdown results are ABC content scraped from its website, so check the ABC’s terms before redistributing</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>1989–2025: 33 regular countdowns (1993–2025) plus 10 special and all-time countdowns</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>Not spatial; each track has the artist’s country of origin (mostly Australia, USA and UK)</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Once a year, after the countdown (late January); the package is updated by hand</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td><code>tracks</code> 4,300 rows (100 per countdown), <code>artists</code> about 2,700 rows, <code>polls</code> 43 rows</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>Yes: the scraping scripts in <code>data-raw/</code> rebuild the data, and each year’s new countdown can be added</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>Australia’s biggest music poll, voted on by listeners; about 46% of the tracks are by Australian artists</td>
 </tr>
 </tbody>
 </table>
@@ -279,15 +285,139 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This data is scraped from Triple J’s 2025 survey and is made available in the R package <a href="https://github.com/katerobsau/hottest100">hottest100</a>.</p>
+<p>Triple J’s Hottest 100 is a yearly countdown of the most popular songs of the year, as voted by listeners, and it has run since 1989. The hottest100 package collects every countdown into three linked tables: the tracks and their chart positions, the polls (one row per countdown), and the artists. Besides the regular “this year” countdowns there are special lists, such as the all-time lists, <em>Like A Version</em> (2023), <em>Of The Decade</em> (2020), <em>Twenty Years</em> (2013), <em>Australian Albums</em> (2011) and <em>Of Australian Songs</em> (2025).</p>
+<p>It is a fun, relatable data set for students: they know the songs, can check their results against what they remember, and can ask questions about taste over time, such as which artists keep coming back, how Australian the countdown is, and how old the winning songs are.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># remotes::install_github("katerobsau/hottest100")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(hottest100)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"katerobsau/hottest100"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(hottest100)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>tracks    <span class="co"># one row per track in each countdown</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>polls     <span class="co"># one row per countdown</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>artists   <span class="co"># one row per artist</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Winners of the regular countdowns</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tracks <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(position <span class="sc">==</span> <span class="dv">1</span>, <span class="sc">!</span>alltime) <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(pollyear)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">who_is_the_hottest</span>(<span class="dv">2023</span>)   <span class="co"># the top tracks for one year</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">get_factd</span>()                <span class="co"># a random fact from the data</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The data sets are included in the package, so no internet connection is needed to use them. To refresh them, see <code>data-raw/hottest100.R</code> in the repository.</p>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<section id="tracks" class="level3">
+<h3 class="anchored" data-anchor-id="tracks"><code>tracks</code></h3>
+<p>One row per track in a countdown (4,300 rows in the current GitHub version).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pollyear</code></td>
+<td>integer</td>
+<td>Year of the countdown.</td>
+</tr>
+<tr class="even">
+<td><code>alltime</code></td>
+<td>logical</td>
+<td><code>TRUE</code> for special and all-time countdowns, <code>FALSE</code> for the regular “this year” countdowns.</td>
+</tr>
+<tr class="odd">
+<td><code>position</code></td>
+<td>integer</td>
+<td>Chart position (1–100).</td>
+</tr>
+<tr class="even">
+<td><code>id</code></td>
+<td>character</td>
+<td>Identifier for the track within its countdown.</td>
+</tr>
+<tr class="odd">
+<td><code>track</code></td>
+<td>character</td>
+<td>Title of the song. Featured artists and special versions are often in the title, e.g.&nbsp;<code>Flume [Ft. MAY-A]</code>.</td>
+</tr>
+<tr class="even">
+<td><code>artist</code></td>
+<td>character</td>
+<td>Artist or band name.</td>
+</tr>
+<tr class="odd">
+<td><code>country</code></td>
+<td>character</td>
+<td>Country of the artist, e.g.&nbsp;<code>Australia</code>, <code>USA</code>, <code>UK</code>.</td>
+</tr>
+<tr class="even">
+<td><code>releaseyear</code></td>
+<td>character</td>
+<td>Year the track was released.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="polls" class="level3">
+<h3 class="anchored" data-anchor-id="polls"><code>polls</code></h3>
+<p>One row per countdown (43 rows).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>year</code></td>
+<td>integer</td>
+<td>Year the poll was held.</td>
+</tr>
+<tr class="even">
+<td><code>alltime</code></td>
+<td>logical</td>
+<td>Whether the poll was a special or all-time countdown.</td>
+</tr>
+<tr class="odd">
+<td><code>alltimedescription</code></td>
+<td>character</td>
+<td>Name of the special countdown, e.g.&nbsp;<code>Like A Version</code>, or empty for regular ones.</td>
+</tr>
+<tr class="even">
+<td><code>colorRGB</code></td>
+<td>character</td>
+<td>Main colour of that year’s artwork, as <code>"R, G, B"</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>contrastColorRGB</code></td>
+<td>character</td>
+<td>Contrasting colour for text on top of it (often <code>NA</code>).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="artists" class="level3">
+<h3 class="anchored" data-anchor-id="artists"><code>artists</code></h3>
+<p>One row per artist and release year, made from <code>tracks</code> (about 2,700 rows).</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -298,35 +428,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>artist</code></td>
+<td>character</td>
+<td>Artist name.</td>
+</tr>
+<tr class="even">
+<td><code>country</code></td>
+<td>character</td>
+<td>Country of origin.</td>
+</tr>
+<tr class="odd">
+<td><code>releaseyear</code></td>
+<td>character</td>
+<td>Release year of the included track.</td>
 </tr>
 </tbody>
 </table>
 </section>
+</section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Wrangling:</strong> find the winners each year, the artists with the most entries (Hilltop Hoods, Foo Fighters, The Cure and The Living End lead the list), or the artists who appear in the most countdowns. <code>get_factd()</code> gives a starting point.</li>
+<li><strong>Visualisation:</strong> plot the cumulative number of entries for the most popular artists over time to see who rocketed up the charts and who has had a long career (the package vignette does this).</li>
+<li><strong>Time series:</strong> has the share of Australian artists in the countdown changed? Does the gap between <code>releaseyear</code> and <code>pollyear</code> show a shift towards newer songs?</li>
+<li><strong>Joins:</strong> link <code>tracks</code> to <code>polls</code> for the countdown names and colours, or to <code>artists</code>, and find out why some joins create extra rows.</li>
+<li><strong>Text:</strong> analyse the song titles, or extract the featured artists out of <code>track</code> and <code>artist</code>.</li>
+<li><strong>Your own data:</strong> students download or scrape a different chart (e.g.&nbsp;ARIA or Spotify), and compare it to the Hottest 100 with the same methods but a different answer.</li>
+<li><strong>Ethics and diversity:</strong> the data has no gender variable, so questions about representation need extra data. Discuss what it would take to collect that responsibly, and which groups could be missed by a listener poll.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Special countdowns are mixed in:</strong> filter with <code>alltime == FALSE</code> for the regular countdowns, or songs will be counted twice (e.g.&nbsp;a song can appear in a regular and an all-time list). Some years (2020, 2023 and 2025) have both a regular and a special list.</li>
+<li><strong><code>position</code> is not always <code>id</code>:</strong> in the early years <code>position</code> skips values (in 1996, <code>id</code> 10 has <code>position</code> 11), so use <code>position</code> for the chart order.</li>
+<li><strong>Missing release years:</strong> 200 tracks have no <code>releaseyear</code>, and the column is stored as text, so convert it before doing arithmetic.</li>
+<li><strong>Messy artist and track names:</strong> featured artists, brackets and special characters are part of the text (e.g.&nbsp;<code>Somebody That I Used to Know {ft. Kimbra}</code>), so the same artist may appear under several names. Clean them before counting.</li>
+<li><strong>A poll, not sales or streams:</strong> the Hottest 100 reflects what listeners voted for, which skews towards Triple J’s audience. It isn’t a measure of popularity in general.</li>
+<li><strong>Scraped data:</strong> it was scraped from the ABC website and Wikipedia, and may have errors. The README examples can be out of date compared to the current data (for example, they show 4,200 tracks and 42 polls, but the 2026 update has 4,300 and 43).</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
 <ul>
-<li>TODO</li>
+<li>Not yet used in a unit; suggested for data wrangling and visualisation (e.g.&nbsp;ETC5512 or ETC5523).</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li><a href="https://github.com/katerobsau/hottest100">hottest100 on GitHub</a> and <a href="https://katerobsau.github.io/hottest100/">package website</a></li>
+<li><a href="https://www.abc.net.au/triplej/hottest100/archive/search/">Triple J Hottest 100 archive</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Triple_J_Hottest_100">Triple J Hottest 100 on Wikipedia</a></li>
+<li>Package authors: Kate Saunders (maintainer), Mitchell O’Hara-Wild, Cynthia A. Huang, Dianne Cook and Nicholas Tierney, with the vignette by Margaret Colville</li>
 </ul>
 
 

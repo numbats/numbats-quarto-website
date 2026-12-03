@@ -1,10 +1,10 @@
 ---
-title: "Triple J's Hottest 100 Australian songs"
-description: "Results of Triple J's 2025 Hottest 100 of Australian songs."
-categories: [music, R package]
-access: "R package"
+title: "Triple J's Hottest 100"
+description: "Every Triple J Hottest 100 countdown since 1989: tracks, artists and polls, including the special all-time lists."
+categories: [music, time series, R package]
+access: "R package (GitHub)"
 image: images/hottest100.png
-date-modified: 2026-12-03
+date-modified: 2026-12-04
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -12,48 +12,112 @@ date-modified: 2026-12-03
 
 |                     |                                              |
 |---------------------|----------------------------------------------|
-| **Source**          | Triple J, via [hottest100](https://github.com/katerobsau/hottest100) |
-| **Access**          | R package |
-| **Licence**         | TODO |
-| **Time coverage**   | TODO |
-| **Spatial coverage**| TODO |
-| **Update frequency**| TODO |
-| **Size**            | TODO |
-| **Fresh?**          | TODO |
-| **Local?**          | TODO |
+| **Source**          | [Triple J's Hottest 100 archive](https://www.abc.net.au/triplej/hottest100/archive/search/) and [best Australian songs countdown](https://www.abc.net.au/triplej/countdown/hottest100/australiansongs) (ABC), with historic information from [Wikipedia](https://en.wikipedia.org/wiki/Triple_J_Hottest_100), compiled in the [hottest100](https://github.com/katerobsau/hottest100) R package ([website](https://katerobsau.github.io/hottest100/)) |
+| **Access**          | R package, installed from GitHub (not on CRAN) |
+| **Licence**         | The package is GPL-3; the countdown results are ABC content scraped from its website, so check the ABC's terms before redistributing |
+| **Time coverage**   | 1989--2025: 33 regular countdowns (1993--2025) plus 10 special and all-time countdowns |
+| **Spatial coverage**| Not spatial; each track has the artist's country of origin (mostly Australia, USA and UK) |
+| **Update frequency**| Once a year, after the countdown (late January); the package is updated by hand |
+| **Size**            | `tracks` 4,300 rows (100 per countdown), `artists` about 2,700 rows, `polls` 43 rows |
+| **Fresh?**          | Yes: the scraping scripts in `data-raw/` rebuild the data, and each year's new countdown can be added |
+| **Local?**          | Australia's biggest music poll, voted on by listeners; about 46% of the tracks are by Australian artists |
 
 :::
 
 ## Overview
 
-This data is scraped from Triple J's 2025 survey and is made available in the R package [hottest100](https://github.com/katerobsau/hottest100).
+Triple J's Hottest 100 is a yearly countdown of the most popular songs of the year, as voted by listeners, and it has run since 1989. The hottest100 package collects every countdown into three linked tables: the tracks and their chart positions, the polls (one row per countdown), and the artists. Besides the regular "this year" countdowns there are special lists, such as the all-time lists, *Like A Version* (2023), *Of The Decade* (2020), *Twenty Years* (2013), *Australian Albums* (2011) and *Of Australian Songs* (2025).
+
+It is a fun, relatable data set for students: they know the songs, can check their results against what they remember, and can ask questions about taste over time, such as which artists keep coming back, how Australian the countdown is, and how old the winning songs are.
 
 ## Getting the data
 
 ```r
-# remotes::install_github("katerobsau/hottest100")
+# install.packages("pak")
+pak::pak("katerobsau/hottest100")
 library(hottest100)
+
+tracks    # one row per track in each countdown
+polls     # one row per countdown
+artists   # one row per artist
+
+# Winners of the regular countdowns
+library(dplyr)
+tracks |>
+  filter(position == 1, !alltime) |>
+  arrange(pollyear)
+
+who_is_the_hottest(2023)   # the top tracks for one year
+get_factd()                # a random fact from the data
 ```
+
+The data sets are included in the package, so no internet connection is needed to use them. To refresh them, see `data-raw/hottest100.R` in the repository.
 
 ## Data dictionary
 
+### `tracks`
+
+One row per track in a countdown (4,300 rows in the current GitHub version).
+
 | variable | class | description |
 |----------|-------|-------------|
-| TODO     |       |             |
+| `pollyear` | integer | Year of the countdown. |
+| `alltime` | logical | `TRUE` for special and all-time countdowns, `FALSE` for the regular "this year" countdowns. |
+| `position` | integer | Chart position (1--100). |
+| `id` | character | Identifier for the track within its countdown. |
+| `track` | character | Title of the song. Featured artists and special versions are often in the title, e.g. `Flume [Ft. MAY-A]`. |
+| `artist` | character | Artist or band name. |
+| `country` | character | Country of the artist, e.g. `Australia`, `USA`, `UK`. |
+| `releaseyear` | character | Year the track was released. |
+
+### `polls`
+
+One row per countdown (43 rows).
+
+| variable | class | description |
+|----------|-------|-------------|
+| `year` | integer | Year the poll was held. |
+| `alltime` | logical | Whether the poll was a special or all-time countdown. |
+| `alltimedescription` | character | Name of the special countdown, e.g. `Like A Version`, or empty for regular ones. |
+| `colorRGB` | character | Main colour of that year's artwork, as `"R, G, B"`. |
+| `contrastColorRGB` | character | Contrasting colour for text on top of it (often `NA`). |
+
+### `artists`
+
+One row per artist and release year, made from `tracks` (about 2,700 rows).
+
+| variable | class | description |
+|----------|-------|-------------|
+| `artist` | character | Artist name. |
+| `country` | character | Country of origin. |
+| `releaseyear` | character | Release year of the included track. |
 
 ## Teaching ideas
 
-- TODO
+- **Wrangling:** find the winners each year, the artists with the most entries (Hilltop Hoods, Foo Fighters, The Cure and The Living End lead the list), or the artists who appear in the most countdowns. `get_factd()` gives a starting point.
+- **Visualisation:** plot the cumulative number of entries for the most popular artists over time to see who rocketed up the charts and who has had a long career (the package vignette does this).
+- **Time series:** has the share of Australian artists in the countdown changed? Does the gap between `releaseyear` and `pollyear` show a shift towards newer songs?
+- **Joins:** link `tracks` to `polls` for the countdown names and colours, or to `artists`, and find out why some joins create extra rows.
+- **Text:** analyse the song titles, or extract the featured artists out of `track` and `artist`.
+- **Your own data:** students download or scrape a different chart (e.g. ARIA or Spotify), and compare it to the Hottest 100 with the same methods but a different answer.
+- **Ethics and diversity:** the data has no gender variable, so questions about representation need extra data. Discuss what it would take to collect that responsibly, and which groups could be missed by a listener poll.
 
 ## Things to watch out for
 
-- TODO
+- **Special countdowns are mixed in:** filter with `alltime == FALSE` for the regular countdowns, or songs will be counted twice (e.g. a song can appear in a regular and an all-time list). Some years (2020, 2023 and 2025) have both a regular and a special list.
+- **`position` is not always `id`:** in the early years `position` skips values (in 1996, `id` 10 has `position` 11), so use `position` for the chart order.
+- **Missing release years:** 200 tracks have no `releaseyear`, and the column is stored as text, so convert it before doing arithmetic.
+- **Messy artist and track names:** featured artists, brackets and special characters are part of the text (e.g. `Somebody That I Used to Know {ft. Kimbra}`), so the same artist may appear under several names. Clean them before counting.
+- **A poll, not sales or streams:** the Hottest 100 reflects what listeners voted for, which skews towards Triple J's audience. It isn't a measure of popularity in general.
+- **Scraped data:** it was scraped from the ABC website and Wikipedia, and may have errors. The README examples can be out of date compared to the current data (for example, they show 4,200 tracks and 42 polls, but the 2026 update has 4,300 and 43).
 
 ## Used in
 
-- TODO
+- Not yet used in a unit; suggested for data wrangling and visualisation (e.g. ETC5512 or ETC5523).
 
 ## References
 
-- TODO
-
+- [hottest100 on GitHub](https://github.com/katerobsau/hottest100) and [package website](https://katerobsau.github.io/hottest100/)
+- [Triple J Hottest 100 archive](https://www.abc.net.au/triplej/hottest100/archive/search/)
+- [Triple J Hottest 100 on Wikipedia](https://en.wikipedia.org/wiki/Triple_J_Hottest_100)
+- Package authors: Kate Saunders (maintainer), Mitchell O'Hara-Wild, Cynthia A. Huang, Dianne Cook and Nicholas Tierney, with the vignette by Margaret Colville
