@@ -1,0 +1,118 @@
+---
+title: "Pacific maps (pacificmapsR)"
+description: "Administrative boundaries for Pacific countries from the Pacific Data Hub, plus hexagon tile maps that handle the dateline."
+categories: [spatial, environment, R package, API]
+access: "R package (GitHub)"
+image: images/pacificmapsR.png
+date-modified: 2026-12-04
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [Pacific Data Hub](https://pacificdata.org/data/) admin boundaries, via the [pacificmapsR](https://github.com/JayaniLakshika/pacificmapsR) R package ([website](https://jayanilakshika.github.io/pacificmapsR/)) |
+| **Access**          | R package, installed from GitHub (not on CRAN yet); boundaries are downloaded on demand from the Pacific Data Hub CKAN API |
+| **Licence**         | The package is MIT licensed; check the Pacific Data Hub licence for each boundary data set you download |
+| **Time coverage**   | Boundary years vary by country (e.g. Kiribati 2010 and 2018); `pac_admin_resources()` lists what exists |
+| **Spatial coverage**| Pacific island countries; the built-in data sets cover 14 countries (323 admin units) |
+| **Update frequency**| Boundaries change with each census or enumeration; the built-in data sets are static snapshots |
+| **Size**            | Built-in: `pacific_hex` 323 rows, `pacific_countries` and `pacific_hex_country` 14 rows each. Downloads range from small to several hundred units (Kiribati enumeration areas: 391) |
+| **Fresh?**          | Yes: `pac_download_admin()` fetches the latest year available from the Pacific Data Hub, and `data-raw/pacific_hex.R` in the repository rebuilds the built-in data sets |
+| **Local?**          | Pacific rather than Australian, but our near neighbours, and a good case for thinking about whose geography standard map tools were built for |
+
+:::
+
+## Overview
+
+Making a map of a country is usually easy, but in the wider Pacific it is not. Countries such as Fiji, Kiribati, Tuvalu, Samoa and Tonga straddle the 180° meridian, so most map tools split them in two, mislabel the axes, or stretch them across the whole plot. Their territory is also scattered over many small islands, so a standard choropleth makes the small units invisible.
+
+pacificmapsR collects the best-practice fixes for these problems. It finds and downloads administrative boundaries from the Pacific Data Hub, thins the geometry so it plots quickly, shifts objects across the dateline, reprojects them, and offers alternatives to the conventional map: one panel per island, and hexagon tile maps where every admin unit gets the same visual size. Good for teaching spatial data, projections, and the ethics of how places are represented.
+
+## Getting the data
+
+```r
+# install.packages("pak")
+pak::pak("JayaniLakshika/pacificmapsR")
+library(pacificmapsR)
+
+# Built-in data sets
+data(pacific_hex, pacific_countries, pacific_hex_country)
+pac_plot_hex(country = c("Samoa", "Tonga"))
+
+# Find and download boundaries from the Pacific Data Hub (needs internet)
+pac_admin_resources("Kiribati")                       # what is available?
+kir <- pac_download_admin("Kiribati", admin = "eaid") # latest year, thinned sf object
+
+kir |> read_ejson() |> plot_ejson_map()               # fix the dateline and reproject
+```
+
+Load the sf package before working with the objects. `pac_download_admin()` caches downloaded files in `dest`, and `keep` sets the proportion of vertices retained when thinning (`keep = 1` skips thinning).
+
+## Data dictionary
+
+### `pacific_hex`
+
+One hexagon per admin unit for 14 Pacific countries (323 rows, an `sf` data frame). Longitudes are on a 0--360 scale so countries either side of the dateline are contiguous.
+
+| variable | class | description |
+|----------|-------|-------------|
+| `id` | character | Unique unit identifier: `iso3c` and `unit_id` joined by `_`. |
+| `iso3c` | character | ISO 3166-1 alpha-3 country code. |
+| `unit_id` | character | Unit code from the source file. |
+| `unit_name` | character | Unit name from the source file. |
+| `admin` | character | Admin level code used in the Pacific Data Hub file names. |
+| `year` | integer | Year of the source boundaries. |
+| `hex_long`, `hex_lat` | numeric | Centre of the hexagon in degrees (longitude 0--360). |
+| `geometry` | sfc_POLYGON | Hexagon polygon, EPSG:4326 with longitude 0--360. |
+
+### `pacific_countries` and `pacific_hex_country`
+
+14 rows each, covering the same countries. `pacific_countries` has one thinned outline per country (`iso3c`, `country`, `geometry`). `pacific_hex_country` has one larger hexagon per country that need not adjoin its neighbours (`iso3c`, `country`, `hex_long`, `hex_lat`, `geometry`).
+
+### Downloaded boundaries: `pac_admin_resources()` and `pac_download_admin()`
+
+`pac_admin_resources()` returns a tibble with one row per downloadable file.
+
+| variable | class | description |
+|----------|-------|-------------|
+| `dataset` | character | Pacific Data Hub data set name, e.g. `2018_kir_hhl_admin_boundaries`. |
+| `year` | integer | Year of the boundaries. |
+| `iso3c` | character | Country code. |
+| `admin` | character | Admin level code parsed from the file name, e.g. `eaid` (enumeration areas), `vid` (villages), `iid` (islands). |
+| `epsg` | integer | Coordinate reference system of the file. |
+| `format` | character | `GeoJSON` or `GPKG`. |
+| `url` | character | Download link. |
+
+`pac_download_admin()` returns an `sf` object in EPSG:4326 with the columns from the source file plus `iso3c`, `year` and `admin`. The other columns depend on the country and level.
+
+## Teaching ideas
+
+- **Why maps break:** plot Kiribati or Fiji with `sf` and ggplot2 directly, then with `read_ejson()`, and discuss longitude conventions (−180 to 180 vs 0 to 360) and why the dateline causes trouble.
+- **Projections:** compare coordinate reference systems for Samoa and Tonga (see the package's projections article), and discuss what each distorts.
+- **Choropleth vs tile map:** fill `pacific_hex` and a conventional map by the same variable, and ask which units are visible, and which are easy to overlook.
+- **Joining your own data:** join census or survey counts onto `pacific_hex` by `id` or `unit_name` and plot with `pac_plot_hex(data, fill = "...")`. This practises joins and the problem of mismatched names.
+- **Scale and islands:** use `pac_islands()` and `pac_plot_islands()` to find islands geometrically, then discuss why every panel has its own scale.
+- **API use:** browse `pac_admin_resources()` to see how a CKAN API is turned into a tidy table.
+
+## Things to watch out for
+
+- **Early version:** the package is on GitHub only (version 0.1.0), so functions and data may change. Pin a commit if you use it in a unit.
+- **Needs internet:** `pac_admin_resources()` and `pac_download_admin()` query the Pacific Data Hub, which may be slow or unavailable.
+- **Hexagons are approximate:** positions are only roughly geographic, so don't measure distances or areas from them. `pac_plot_hex()` omits axes for that reason.
+- **Mid-level units only:** admin level codes are not comparable across countries, so `pacific_hex` uses a province, district, island or municipality level chosen for each country. Check `admin` and `year` before comparing countries.
+- **Different years per country:** each country uses its most recent boundaries available for the chosen level.
+- **Thinned geometry:** downloaded boundaries are simplified (5% of vertices by default in the examples), so they suit small-scale maps, not measurement. Set `keep` higher for detail.
+- **Island panels aren't comparable:** `pac_plot_islands()` gives each island its own extent, and tiny islands can be dropped by `min_area`.
+- **Licences vary:** check the terms of each Pacific Data Hub data set before redistributing.
+
+## Used in
+
+- Not yet used in a unit; suggested for spatial data and visualisation exercises (e.g. ETC5523 or ETC5512).
+
+## References
+
+- [pacificmapsR on GitHub](https://github.com/JayaniLakshika/pacificmapsR) and [package website](https://jayanilakshika.github.io/pacificmapsR/)
+- [Pacific Data Hub](https://pacificdata.org/data/), the source of the boundaries
+- Package authors: Mark Padgham, Elle Saber, Anna Rafferty and Jayani P. Gamage (maintainer)

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Administrative boundaries for Pacific countries from the Pacific Data Hub, plus hexagon tile maps that handle the dateline.">
+
+<title>Pacific maps (pacificmapsR) – Monash NUMBATs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-89a76d68e78f9b599bf4c7c172cd8b86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Monash NUMBATs</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../people/index.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../hacky-hour/index.html"> 
+<span class="menu-text">Hacky Hour</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../events.html"> 
+<span class="menu-text">Events</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../workshops/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../courses.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data/index.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#pacific_hex" id="toc-pacific_hex" class="nav-link" data-scroll-target="#pacific_hex"><code>pacific_hex</code></a></li>
+  <li><a href="#pacific_countries-and-pacific_hex_country" id="toc-pacific_countries-and-pacific_hex_country" class="nav-link" data-scroll-target="#pacific_countries-and-pacific_hex_country"><code>pacific_countries</code> and <code>pacific_hex_country</code></a></li>
+  <li><a href="#downloaded-boundaries-pac_admin_resources-and-pac_download_admin" id="toc-downloaded-boundaries-pac_admin_resources-and-pac_download_admin" class="nav-link" data-scroll-target="#downloaded-boundaries-pac_admin_resources-and-pac_download_admin">Downloaded boundaries: <code>pac_admin_resources()</code> and <code>pac_download_admin()</code></a></li>
+  </ul></li>
+  <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
+  <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
+  <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pacific maps (pacificmapsR)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">spatial</div>
+    <div class="quarto-category">environment</div>
+    <div class="quarto-category">R package</div>
+    <div class="quarto-category">API</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Administrative boundaries for Pacific countries from the Pacific Data Hub, plus hexagon tile maps that handle the dateline.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">4 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Source</strong></td>
+<td><a href="https://pacificdata.org/data/">Pacific Data Hub</a> admin boundaries, via the <a href="https://github.com/JayaniLakshika/pacificmapsR">pacificmapsR</a> R package (<a href="https://jayanilakshika.github.io/pacificmapsR/">website</a>)</td>
+</tr>
+<tr class="even">
+<td><strong>Access</strong></td>
+<td>R package, installed from GitHub (not on CRAN yet); boundaries are downloaded on demand from the Pacific Data Hub CKAN API</td>
+</tr>
+<tr class="odd">
+<td><strong>Licence</strong></td>
+<td>The package is MIT licensed; check the Pacific Data Hub licence for each boundary data set you download</td>
+</tr>
+<tr class="even">
+<td><strong>Time coverage</strong></td>
+<td>Boundary years vary by country (e.g.&nbsp;Kiribati 2010 and 2018); <code>pac_admin_resources()</code> lists what exists</td>
+</tr>
+<tr class="odd">
+<td><strong>Spatial coverage</strong></td>
+<td>Pacific island countries; the built-in data sets cover 14 countries (323 admin units)</td>
+</tr>
+<tr class="even">
+<td><strong>Update frequency</strong></td>
+<td>Boundaries change with each census or enumeration; the built-in data sets are static snapshots</td>
+</tr>
+<tr class="odd">
+<td><strong>Size</strong></td>
+<td>Built-in: <code>pacific_hex</code> 323 rows, <code>pacific_countries</code> and <code>pacific_hex_country</code> 14 rows each. Downloads range from small to several hundred units (Kiribati enumeration areas: 391)</td>
+</tr>
+<tr class="even">
+<td><strong>Fresh?</strong></td>
+<td>Yes: <code>pac_download_admin()</code> fetches the latest year available from the Pacific Data Hub, and <code>data-raw/pacific_hex.R</code> in the repository rebuilds the built-in data sets</td>
+</tr>
+<tr class="odd">
+<td><strong>Local?</strong></td>
+<td>Pacific rather than Australian, but our near neighbours, and a good case for thinking about whose geography standard map tools were built for</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>Making a map of a country is usually easy, but in the wider Pacific it is not. Countries such as Fiji, Kiribati, Tuvalu, Samoa and Tonga straddle the 180° meridian, so most map tools split them in two, mislabel the axes, or stretch them across the whole plot. Their territory is also scattered over many small islands, so a standard choropleth makes the small units invisible.</p>
+<p>pacificmapsR collects the best-practice fixes for these problems. It finds and downloads administrative boundaries from the Pacific Data Hub, thins the geometry so it plots quickly, shifts objects across the dateline, reprojects them, and offers alternatives to the conventional map: one panel per island, and hexagon tile maps where every admin unit gets the same visual size. Good for teaching spatial data, projections, and the ethics of how places are represented.</p>
+</section>
+<section id="getting-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"JayaniLakshika/pacificmapsR"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pacificmapsR)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Built-in data sets</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pacific_hex, pacific_countries, pacific_hex_country)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">pac_plot_hex</span>(<span class="at">country =</span> <span class="fu">c</span>(<span class="st">"Samoa"</span>, <span class="st">"Tonga"</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Find and download boundaries from the Pacific Data Hub (needs internet)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">pac_admin_resources</span>(<span class="st">"Kiribati"</span>)                       <span class="co"># what is available?</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>kir <span class="ot">&lt;-</span> <span class="fu">pac_download_admin</span>(<span class="st">"Kiribati"</span>, <span class="at">admin =</span> <span class="st">"eaid"</span>) <span class="co"># latest year, thinned sf object</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>kir <span class="sc">|&gt;</span> <span class="fu">read_ejson</span>() <span class="sc">|&gt;</span> <span class="fu">plot_ejson_map</span>()               <span class="co"># fix the dateline and reproject</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Load the sf package before working with the objects. <code>pac_download_admin()</code> caches downloaded files in <code>dest</code>, and <code>keep</code> sets the proportion of vertices retained when thinning (<code>keep = 1</code> skips thinning).</p>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<section id="pacific_hex" class="level3">
+<h3 class="anchored" data-anchor-id="pacific_hex"><code>pacific_hex</code></h3>
+<p>One hexagon per admin unit for 14 Pacific countries (323 rows, an <code>sf</code> data frame). Longitudes are on a 0–360 scale so countries either side of the dateline are contiguous.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>character</td>
+<td>Unique unit identifier: <code>iso3c</code> and <code>unit_id</code> joined by <code>_</code>.</td>
+</tr>
+<tr class="even">
+<td><code>iso3c</code></td>
+<td>character</td>
+<td>ISO 3166-1 alpha-3 country code.</td>
+</tr>
+<tr class="odd">
+<td><code>unit_id</code></td>
+<td>character</td>
+<td>Unit code from the source file.</td>
+</tr>
+<tr class="even">
+<td><code>unit_name</code></td>
+<td>character</td>
+<td>Unit name from the source file.</td>
+</tr>
+<tr class="odd">
+<td><code>admin</code></td>
+<td>character</td>
+<td>Admin level code used in the Pacific Data Hub file names.</td>
+</tr>
+<tr class="even">
+<td><code>year</code></td>
+<td>integer</td>
+<td>Year of the source boundaries.</td>
+</tr>
+<tr class="odd">
+<td><code>hex_long</code>, <code>hex_lat</code></td>
+<td>numeric</td>
+<td>Centre of the hexagon in degrees (longitude 0–360).</td>
+</tr>
+<tr class="even">
+<td><code>geometry</code></td>
+<td>sfc_POLYGON</td>
+<td>Hexagon polygon, EPSG:4326 with longitude 0–360.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pacific_countries-and-pacific_hex_country" class="level3">
+<h3 class="anchored" data-anchor-id="pacific_countries-and-pacific_hex_country"><code>pacific_countries</code> and <code>pacific_hex_country</code></h3>
+<p>14 rows each, covering the same countries. <code>pacific_countries</code> has one thinned outline per country (<code>iso3c</code>, <code>country</code>, <code>geometry</code>). <code>pacific_hex_country</code> has one larger hexagon per country that need not adjoin its neighbours (<code>iso3c</code>, <code>country</code>, <code>hex_long</code>, <code>hex_lat</code>, <code>geometry</code>).</p>
+</section>
+<section id="downloaded-boundaries-pac_admin_resources-and-pac_download_admin" class="level3">
+<h3 class="anchored" data-anchor-id="downloaded-boundaries-pac_admin_resources-and-pac_download_admin">Downloaded boundaries: <code>pac_admin_resources()</code> and <code>pac_download_admin()</code></h3>
+<p><code>pac_admin_resources()</code> returns a tibble with one row per downloadable file.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dataset</code></td>
+<td>character</td>
+<td>Pacific Data Hub data set name, e.g.&nbsp;<code>2018_kir_hhl_admin_boundaries</code>.</td>
+</tr>
+<tr class="even">
+<td><code>year</code></td>
+<td>integer</td>
+<td>Year of the boundaries.</td>
+</tr>
+<tr class="odd">
+<td><code>iso3c</code></td>
+<td>character</td>
+<td>Country code.</td>
+</tr>
+<tr class="even">
+<td><code>admin</code></td>
+<td>character</td>
+<td>Admin level code parsed from the file name, e.g.&nbsp;<code>eaid</code> (enumeration areas), <code>vid</code> (villages), <code>iid</code> (islands).</td>
+</tr>
+<tr class="odd">
+<td><code>epsg</code></td>
+<td>integer</td>
+<td>Coordinate reference system of the file.</td>
+</tr>
+<tr class="even">
+<td><code>format</code></td>
+<td>character</td>
+<td><code>GeoJSON</code> or <code>GPKG</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>url</code></td>
+<td>character</td>
+<td>Download link.</td>
+</tr>
+</tbody>
+</table>
+<p><code>pac_download_admin()</code> returns an <code>sf</code> object in EPSG:4326 with the columns from the source file plus <code>iso3c</code>, <code>year</code> and <code>admin</code>. The other columns depend on the country and level.</p>
+</section>
+</section>
+<section id="teaching-ideas" class="level2">
+<h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
+<ul>
+<li><strong>Why maps break:</strong> plot Kiribati or Fiji with <code>sf</code> and ggplot2 directly, then with <code>read_ejson()</code>, and discuss longitude conventions (−180 to 180 vs 0 to 360) and why the dateline causes trouble.</li>
+<li><strong>Projections:</strong> compare coordinate reference systems for Samoa and Tonga (see the package’s projections article), and discuss what each distorts.</li>
+<li><strong>Choropleth vs tile map:</strong> fill <code>pacific_hex</code> and a conventional map by the same variable, and ask which units are visible, and which are easy to overlook.</li>
+<li><strong>Joining your own data:</strong> join census or survey counts onto <code>pacific_hex</code> by <code>id</code> or <code>unit_name</code> and plot with <code>pac_plot_hex(data, fill = "...")</code>. This practises joins and the problem of mismatched names.</li>
+<li><strong>Scale and islands:</strong> use <code>pac_islands()</code> and <code>pac_plot_islands()</code> to find islands geometrically, then discuss why every panel has its own scale.</li>
+<li><strong>API use:</strong> browse <code>pac_admin_resources()</code> to see how a CKAN API is turned into a tidy table.</li>
+</ul>
+</section>
+<section id="things-to-watch-out-for" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
+<ul>
+<li><strong>Early version:</strong> the package is on GitHub only (version 0.1.0), so functions and data may change. Pin a commit if you use it in a unit.</li>
+<li><strong>Needs internet:</strong> <code>pac_admin_resources()</code> and <code>pac_download_admin()</code> query the Pacific Data Hub, which may be slow or unavailable.</li>
+<li><strong>Hexagons are approximate:</strong> positions are only roughly geographic, so don’t measure distances or areas from them. <code>pac_plot_hex()</code> omits axes for that reason.</li>
+<li><strong>Mid-level units only:</strong> admin level codes are not comparable across countries, so <code>pacific_hex</code> uses a province, district, island or municipality level chosen for each country. Check <code>admin</code> and <code>year</code> before comparing countries.</li>
+<li><strong>Different years per country:</strong> each country uses its most recent boundaries available for the chosen level.</li>
+<li><strong>Thinned geometry:</strong> downloaded boundaries are simplified (5% of vertices by default in the examples), so they suit small-scale maps, not measurement. Set <code>keep</code> higher for detail.</li>
+<li><strong>Island panels aren’t comparable:</strong> <code>pac_plot_islands()</code> gives each island its own extent, and tiny islands can be dropped by <code>min_area</code>.</li>
+<li><strong>Licences vary:</strong> check the terms of each Pacific Data Hub data set before redistributing.</li>
+</ul>
+</section>
+<section id="used-in" class="level2">
+<h2 class="anchored" data-anchor-id="used-in">Used in</h2>
+<ul>
+<li>Not yet used in a unit; suggested for spatial data and visualisation exercises (e.g.&nbsp;ETC5523 or ETC5512).</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://github.com/JayaniLakshika/pacificmapsR">pacificmapsR on GitHub</a> and <a href="https://jayanilakshika.github.io/pacificmapsR/">package website</a></li>
+<li><a href="https://pacificdata.org/data/">Pacific Data Hub</a>, the source of the boundaries</li>
+<li>Package authors: Mark Padgham, Elle Saber, Anna Rafferty and Jayani P. Gamage (maintainer)</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><i class="fa-solid fa-dove" aria-label="dove"></i> Bluesky <a href="https://bsky.app/profile/numbats-rise-up.bsky.social">@numbats_rise_up</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><i class="fa-solid fa-location-dot" aria-label="location-dot"></i> Monash University, Clayton Campus, Wellington Rd, Melbourne, 3800</p>
+</div>
+    <div class="nav-footer-right">
+<p><i class="fa-solid fa-compass" aria-label="compass"></i> Education Building, level 3, east side (<a href="https://www.openstreetmap.org/?mlat=-37.91414&amp;mlon=145.13434#map=17/-37.91413/145.13434">map</a>)</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
