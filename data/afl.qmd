@@ -1,6 +1,6 @@
 ---
-title: "AFL player and team statistics (women and men)"
-description: "AFLW and AFL player and match statistics."
+title: "AFL/W statistics"
+description: "AFLW (women) and AFL (men) player, team and match statistics."
 categories: [sport, R package]
 access: "R package"
 image: images/afl.png
@@ -144,6 +144,37 @@ In the AFLW data, `extendedStats` is a single column of `NA`s.
 - **AFLW vs AFL:** compare per-player statistics between the competitions. AFLW quarters are shorter, so this leads to a discussion of rates versus totals.
 - **Modelling:** predict the match margin from team totals of inside 50s, contested possessions and clearances, or cluster players into roles using their statistical profiles.
 - **Data quality:** find the all-`NA` and duplicate columns (see the data dictionary) and decide what to drop.
+- **Season averages:** average each player's match statistics over the season, giving a fresh version of the `aflw` data used in the [mulgar PCA chapter](https://dicook.github.io/mulgar_book/4-pca.html#example-aflw). Students can then run PCA or a tour, or cluster players into roles. For 2025 AFLW this gives 513 players, but some played only one or two matches. Deciding on a minimum number of games, and whether to average all matches or weight by time on ground, is a good discussion. Comparing seasons shows whether the PCA structure is stable from year to year.
+
+  ```r
+  library(dplyr)
+  aflw_season <- aflw |>
+    select(where(\(x) !all(is.na(x))), -starts_with("player.player.player")) |>
+    arrange(utcStartTime) |>
+    # Group by ID only, as names can change within a season; keep the latest name
+    group_by(player.playerId) |>
+    summarise(across(c(player.givenName, player.surname, team.name), last),
+              games = n(),
+              across(timeOnGroundPercentage:clearances.totalClearances, mean),
+              .groups = "drop")
+  ```
+
+## Things to watch out for
+
+Checked against the 2025 AFLW data and round 1 of the 2025 AFL (men's) data.
+
+- **Missing and duplicate columns:** seven columns are entirely `NA`, `ratingPoints` and all `extendedStats` are missing for AFLW, and the `player.player.player.*` columns repeat the `player.*` ones (see the data dictionary). Code written for the men's data may break on AFLW.
+- **Zero is not the same as undefined:** `goalAccuracy` is 0 when a player had no shots (3,053 of 4,918 AFLW rows), and `disposalEfficiency` is 0 when a player had no disposals. Set these to `NA` before averaging, or the averages will be pulled down.
+- **Time on ground varies a lot:** substitutes (`SUB` in the men's data) typically play about 30% of the match, and players injured during a match have low values too (35 AFLW rows under 25%). Counts like disposals and tackles depend heavily on this, so compare rates rather than raw totals.
+- **AFLW and AFL are not directly comparable:** AFLW teams have fewer players (42–43 player rows per match vs 46 for AFL in 2025) and shorter quarters, and AFLW had no substitutes in 2025.
+- **Rebuilt scores may not match the official score:** rushed behinds are not credited to any player, so summing `goals * 6 + behinds` over a team's players can undercount the team's score.
+- **Positions are the named team-sheet positions,** not where the player actually spent the match. Players move around a lot, especially midfielders and interchange players.
+- **Finals continue the round numbering:** in 2025 AFLW, rounds 13–16 are `Finals Week 1` to `Grand Final`. Filter on `round.name` if you only want the home-and-away season, and remember that only finalists have these extra matches when calculating per-game averages.
+- **Player names change, so join on `player.playerId`:** across the 2024 and 2025 AFLW seasons, 14 players appear under more than one name with the same ID. Two have new surnames, likely from marriage (Breann Moody → Breann Harrington, Ashleigh Saint → Ashleigh Woodland). The others are switches between short and full first names (Ally/Alexandra Anderson, Eliza/Elizabeth McNamara, Gab/Gabriella Pound) or a dropped middle initial used to tell apart players with the same name (Ella K. Smith → Ella Smith). Some changes happen part-way through a season: Ashleigh Woodland's name changed for the last 2024 match, and Bess/Elizabeth Keaney switches within 2024. Grouping or joining by name will split these players into two, so use the ID and attach the most recent name afterwards.
+- **`metresGained` can be negative** (43 AFLW rows), when a player's disposals moved the ball back towards their own goal.
+- **`utcStartTime` is text in UTC:** parse it with `lubridate::ymd_hms()` and convert to `"Australia/Melbourne"` (or the venue's time zone) before looking at day or time of play.
+- **Data definitions change over time** (new statistics, rule changes such as the substitute rule, and AFLW season length and team numbers), so be careful when comparing across seasons.
+- **Scraped data:** fitzRoy reads from the AFL website, so it can break when the website changes, and downloads are slow for a full season (about 20 seconds for AFLW). Save the data locally rather than downloading it every time a document is rendered.
 
 ## Used in
 

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Air quality measurements from OpenAQ.">
+<meta name="description" content="Hourly air pollution measurements (PM2.5, PM10, ozone, NO2 and more) from monitors around the world, via OpenAQ.">
 
 <title>Air quality – Monash NUMBATs</title>
 <style>
@@ -179,8 +179,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a>
+  <ul class="collapse">
+  <li><a href="#r-package-api" id="toc-r-package-api" class="nav-link" data-scroll-target="#r-package-api">R package (API)</a></li>
+  <li><a href="#openaq-archive-no-key" id="toc-openaq-archive-no-key" class="nav-link" data-scroll-target="#openaq-archive-no-key">OpenAQ archive (no key)</a></li>
+  </ul></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#list_locations-one-row-per-monitoring-location" id="toc-list_locations-one-row-per-monitoring-location" class="nav-link" data-scroll-target="#list_locations-one-row-per-monitoring-location"><code>list_locations()</code>: one row per monitoring location</a></li>
+  <li><a href="#list_location_sensors-one-row-per-sensor-pollutant-at-a-location" id="toc-list_location_sensors-one-row-per-sensor-pollutant-at-a-location" class="nav-link" data-scroll-target="#list_location_sensors-one-row-per-sensor-pollutant-at-a-location"><code>list_location_sensors()</code>: one row per sensor (pollutant) at a location</a></li>
+  <li><a href="#list_sensor_measurements-one-row-per-time-period" id="toc-list_sensor_measurements-one-row-per-time-period" class="nav-link" data-scroll-target="#list_sensor_measurements-one-row-per-time-period"><code>list_sensor_measurements()</code>: one row per time period</a></li>
+  <li><a href="#archive-csv-files-one-row-per-measurement" id="toc-archive-csv-files-one-row-per-measurement" class="nav-link" data-scroll-target="#archive-csv-files-one-row-per-measurement">Archive CSV files: one row per measurement</a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -197,13 +207,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="quarto-categories">
     <div class="quarto-category">environment</div>
     <div class="quarto-category">spatial</div>
+    <div class="quarto-category">time series</div>
+    <div class="quarto-category">R package</div>
     <div class="quarto-category">API</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Air quality measurements from OpenAQ.
+    Hourly air pollution measurements (PM2.5, PM10, ozone, NO2 and more) from monitors around the world, via OpenAQ.
   </div>
 </div>
 
@@ -240,39 +252,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Source</strong></td>
-<td><a href="https://openaq.org">OpenAQ</a></td>
+<td><a href="https://openaq.org">OpenAQ</a>, which collects data from government monitors and low-cost sensor networks</td>
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>API</td>
+<td>R package <a href="https://openaq.github.io/openaq-r/">openaq</a> (free API key needed), or CSV files from the <a href="https://docs.openaq.org/aws/quick-start">OpenAQ archive on AWS</a> (no key)</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>Set by each data provider and listed for each location (e.g.&nbsp;CC BY 4.0, US Public Domain); check before redistributing. The openaq package is Apache 2.0</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>Varies by location, see <code>datetime_first</code> and <code>datetime_last</code> from <code>list_locations()</code>; usually hourly or finer</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>Global; filter by country, bounding box, or within 25 km of a point</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Near real time (hourly for most regulatory monitors)</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td>About 8,760 rows per sensor per year of hourly data; one location usually has several sensors (one per pollutant)</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>Yes: data for the last hour can be downloaded</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>Students can choose monitors near Melbourne or their home town, and compare them with cities overseas</td>
 </tr>
 </tbody>
 </table>
@@ -280,15 +292,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Air quality is sourced from <a href="https://openaq.org" class="uri">https://openaq.org</a>.</p>
+<p><a href="https://openaq.org">OpenAQ</a> is a non-profit that collects publicly available air quality measurements from around the world into one uniform format. It focuses on the main pollutants: PM2.5, PM10, SO2, NO2, CO, O3 and black carbon, plus relative humidity and temperature. Values are reported in physical units (e.g.&nbsp;µg/m³, ppm), not as an air quality index.</p>
+<p>The data are organised in a hierarchy: <strong>locations</strong> (a monitoring site) have <strong>sensors</strong> (one per pollutant), and sensors have <strong>measurements</strong>. A typical workflow is to find locations in an area, list their sensors, then download measurements for the sensors you want. This makes it a good data set for practising working with APIs, joining tables and handling time series.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="r-package-api" class="level3">
+<h3 class="anchored" data-anchor-id="r-package-api">R package (API)</h3>
+<p>Register for a free account at <a href="https://explore.openaq.org/register" class="uri">https://explore.openaq.org/register</a>, then copy your API key from the account page into <code>.Renviron</code> as <code>OPENAQ_API_KEY=yourkey</code> (e.g.&nbsp;using <code>usethis::edit_r_environ()</code>), and restart R.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("openaq")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(openaq)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Monitoring locations measuring PM2.5 (parameters_id = 2) around Melbourne</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>melb <span class="ot">&lt;-</span> <span class="fu">list_locations</span>(</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">bbox =</span> <span class="fu">c</span>(<span class="at">xmin =</span> <span class="fl">144.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="fl">38.2</span>, <span class="at">xmax =</span> <span class="fl">145.5</span>, <span class="at">ymax =</span> <span class="sc">-</span><span class="fl">37.5</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">parameters_id =</span> <span class="dv">2</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Sensors at one location, then a month of hourly PM2.5 for one sensor</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>sensors <span class="ot">&lt;-</span> <span class="fu">list_location_sensors</span>(melb<span class="sc">$</span>id[<span class="dv">1</span>])</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>pm25 <span class="ot">&lt;-</span> <span class="fu">list_sensor_measurements</span>(</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">sensors_id =</span> sensors<span class="sc">$</span>id[sensors<span class="sc">$</span>parameters_id <span class="sc">==</span> <span class="dv">2</span>],</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> <span class="st">"hours"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">datetime_from =</span> <span class="fu">as.POSIXct</span>(<span class="st">"2026-11-01"</span>, <span class="at">tz =</span> <span class="st">"UTC"</span>),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">datetime_to =</span> <span class="fu">as.POSIXct</span>(<span class="st">"2026-12-01"</span>, <span class="at">tz =</span> <span class="st">"UTC"</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">limit =</span> <span class="dv">1000</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>list_parameters()</code> to look up other <code>parameters_id</code> values. The free tier allows 60 requests per minute and 2,000 per hour, and each request returns at most <code>limit</code> rows, so use <code>page</code> to fetch longer series.</p>
+</section>
+<section id="openaq-archive-no-key" class="level3">
+<h3 class="anchored" data-anchor-id="openaq-archive-no-key">OpenAQ archive (no key)</h3>
+<p>Daily CSV files for each location are available from a public AWS bucket, with paths of the form <code>records/csv.gz/locationid=&lt;id&gt;/year=&lt;yyyy&gt;/month=&lt;mm&gt;/location-&lt;id&gt;-&lt;yyyymmdd&gt;.csv.gz</code>. Find location IDs on the <a href="https://explore.openaq.org">OpenAQ Explorer</a> map.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>url <span class="ot">&lt;-</span> <span class="st">"https://openaq-data-archive.s3.amazonaws.com/records/csv.gz/locationid=2178/year=2022/month=05/location-2178-20220503.csv.gz"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>day <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(url)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<section id="list_locations-one-row-per-monitoring-location" class="level3">
+<h3 class="anchored" data-anchor-id="list_locations-one-row-per-monitoring-location"><code>list_locations()</code>: one row per monitoring location</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>variable</th>
@@ -298,35 +347,270 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>id</code></td>
+<td>integer</td>
+<td>OpenAQ location ID.</td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td>character</td>
+<td>Location name (may be empty).</td>
+</tr>
+<tr class="odd">
+<td><code>is_mobile</code></td>
+<td>logical</td>
+<td>Whether the monitor moves (e.g.&nbsp;mounted on a vehicle).</td>
+</tr>
+<tr class="even">
+<td><code>is_monitor</code></td>
+<td>logical</td>
+<td><code>TRUE</code> for reference-grade regulatory monitors, <code>FALSE</code> for low-cost air sensors.</td>
+</tr>
+<tr class="odd">
+<td><code>timezone</code></td>
+<td>factor</td>
+<td>Time zone of the location, e.g.&nbsp;<code>Australia/Melbourne</code>.</td>
+</tr>
+<tr class="even">
+<td><code>countries_id</code>, <code>country_name</code>, <code>country_iso</code></td>
+<td>numeric, character, factor</td>
+<td>Country ID, name and ISO 3166 code.</td>
+</tr>
+<tr class="odd">
+<td><code>latitude</code>, <code>longitude</code></td>
+<td>numeric</td>
+<td>Location coordinates (WGS84).</td>
+</tr>
+<tr class="even">
+<td><code>datetime_first</code>, <code>datetime_last</code></td>
+<td>POSIXct</td>
+<td>First and most recent measurement (UTC).</td>
+</tr>
+<tr class="odd">
+<td><code>owner_name</code></td>
+<td>factor</td>
+<td>Organisation that owns the monitor.</td>
+</tr>
+<tr class="even">
+<td><code>providers_id</code>, <code>provider_name</code></td>
+<td>numeric, character</td>
+<td>Organisation that supplies the data to OpenAQ.</td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="list_location_sensors-one-row-per-sensor-pollutant-at-a-location" class="level3">
+<h3 class="anchored" data-anchor-id="list_location_sensors-one-row-per-sensor-pollutant-at-a-location"><code>list_location_sensors()</code>: one row per sensor (pollutant) at a location</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td>numeric</td>
+<td>Sensor ID, used in <code>list_sensor_measurements()</code>.</td>
+</tr>
+<tr class="even">
+<td><code>name</code></td>
+<td>character</td>
+<td>Pollutant and units, e.g.&nbsp;<code>pm25 µg/m³</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>parameters_id</code></td>
+<td>numeric</td>
+<td>Parameter ID (e.g.&nbsp;2 for PM2.5).</td>
+</tr>
+<tr class="even">
+<td><code>datetime_first_utc</code>, <code>datetime_first_local</code>, <code>datetime_last_utc</code>, <code>datetime_last_local</code></td>
+<td>POSIXct</td>
+<td>First and last measurement times, in UTC and local time.</td>
+</tr>
+<tr class="odd">
+<td><code>min</code>, <code>max</code>, <code>avg</code></td>
+<td>numeric</td>
+<td>Summary of all values recorded by the sensor.</td>
+</tr>
+<tr class="even">
+<td><code>expected_count</code>, <code>observed_count</code>, <code>percent_complete</code>, <code>percent_coverage</code></td>
+<td>numeric</td>
+<td>How many measurements were expected and received over the sensor’s lifetime.</td>
+</tr>
+<tr class="odd">
+<td><code>expected_interval</code>, <code>observed_interval</code></td>
+<td>factor</td>
+<td>Expected and observed time covered.</td>
+</tr>
+<tr class="even">
+<td><code>latest_value</code>, <code>latest_datetime</code>, <code>latest_latitude</code>, <code>latest_longitude</code></td>
+<td>numeric, POSIXct</td>
+<td>Most recent measurement and where it was taken.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="list_sensor_measurements-one-row-per-time-period" class="level3">
+<h3 class="anchored" data-anchor-id="list_sensor_measurements-one-row-per-time-period"><code>list_sensor_measurements()</code>: one row per time period</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>value</code></td>
+<td>numeric</td>
+<td>Measured value (for <code>data = "hours"</code> or longer, the average over the period).</td>
+</tr>
+<tr class="even">
+<td><code>parameter_id</code>, <code>parameter_name</code>, <code>parameter_units</code></td>
+<td>numeric, character, character</td>
+<td>Pollutant ID, name (e.g.&nbsp;<code>pm25</code>) and units (e.g.&nbsp;<code>µg/m³</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>period_label</code>, <code>period_interval</code></td>
+<td>factor</td>
+<td>Aggregation period, e.g.&nbsp;<code>1hour</code>.</td>
+</tr>
+<tr class="even">
+<td><code>datetime_from</code>, <code>datetime_to</code></td>
+<td>POSIXct</td>
+<td>Start and end of the period, in <strong>local</strong> clock time but labelled as UTC (see below).</td>
+</tr>
+<tr class="odd">
+<td><code>latitude</code>, <code>longitude</code></td>
+<td>numeric</td>
+<td>Coordinates of the measurement.</td>
+</tr>
+<tr class="even">
+<td><code>min</code>, <code>q02</code>, <code>q25</code>, <code>median</code>, <code>q75</code>, <code>q98</code>, <code>max</code>, <code>avg</code>, <code>sd</code></td>
+<td>numeric</td>
+<td>Summary of the raw values within the period (<code>NA</code> for raw measurements).</td>
+</tr>
+<tr class="odd">
+<td><code>expected_count</code>, <code>observed_count</code>, <code>percent_complete</code>, <code>percent_coverage</code></td>
+<td>numeric</td>
+<td>Number of raw values expected and received within the period; use these to judge whether an hourly or daily value is reliable.</td>
+</tr>
+<tr class="even">
+<td><code>expected_interval</code>, <code>observed_interval</code></td>
+<td>factor</td>
+<td>Expected and observed time covered within the period.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="archive-csv-files-one-row-per-measurement" class="level3">
+<h3 class="anchored" data-anchor-id="archive-csv-files-one-row-per-measurement">Archive CSV files: one row per measurement</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>location_id</code></td>
+<td>numeric</td>
+<td>OpenAQ location ID.</td>
+</tr>
+<tr class="even">
+<td><code>sensors_id</code></td>
+<td>numeric</td>
+<td>Sensor ID.</td>
+</tr>
+<tr class="odd">
+<td><code>location</code></td>
+<td>character</td>
+<td>Location name and ID, e.g.&nbsp;<code>Del Norte-2178</code>.</td>
+</tr>
+<tr class="even">
+<td><code>datetime</code></td>
+<td>POSIXct</td>
+<td>Stored in the file as local time with UTC offset (e.g.&nbsp;<code>2022-05-03T01:00:00-06:00</code>); <code>read_csv()</code> converts it to the correct UTC time.</td>
+</tr>
+<tr class="odd">
+<td><code>lat</code>, <code>lon</code></td>
+<td>numeric</td>
+<td>Coordinates.</td>
+</tr>
+<tr class="even">
+<td><code>parameter</code></td>
+<td>character</td>
+<td>Pollutant, e.g.&nbsp;<code>pm25</code>, <code>pm10</code>, <code>o3</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>units</code></td>
+<td>character</td>
+<td>Units, e.g.&nbsp;<code>µg/m³</code>, <code>ppm</code>.</td>
+</tr>
+<tr class="even">
+<td><code>value</code></td>
+<td>numeric</td>
+<td>Measured value.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Working with APIs:</strong> go from locations to sensors to measurements, handling pagination and rate limits, and joining the tables by ID.</li>
+<li><strong>Time series:</strong> daily and weekly patterns in NO2 (traffic) versus ozone (sunlight), or seasonal patterns in PM2.5 (wood heaters in winter).</li>
+<li><strong>Events:</strong> look for bushfire smoke (e.g.&nbsp;summer 2019–20), industrial fires (e.g.&nbsp;the Derrimut chemical factory fire in July 2024), dust storms, or Guy Fawkes / New Year’s Eve fireworks in the PM2.5 record.</li>
+<li><strong>Spatial:</strong> map the monitors in a city and compare sites near major roads with those in parks or suburbs.</li>
+<li><strong>Measurement quality:</strong> compare a low-cost sensor (<code>is_monitor = FALSE</code>) with a nearby reference monitor, and use the coverage variables to decide which hourly values to keep.</li>
+<li><strong>Policy:</strong> compare daily PM2.5 with the national standard (the Ambient Air Quality NEPM) and count exceedance days.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Time zones:</strong> <code>list_sensor_measurements()</code> returns <code>datetime_from</code> and <code>datetime_to</code> in the location’s local clock time, but the R values are labelled <code>UTC</code> (checked in openaq 1.1.0). Use <code>lubridate::force_tz(datetime_from, "Australia/Melbourne")</code> to fix the time zone, rather than converting it with <code>with_tz()</code>. The archive CSVs are fine: <code>read_csv()</code> gives correct UTC times, which <code>with_tz()</code> converts to local time.</li>
+<li><strong>Coverage:</strong> check which Australian locations are available before setting an assignment. OpenAQ only has data from providers it has found or been given, and stations can start, stop or move.</li>
+<li><strong>Sensor types:</strong> low-cost sensors are less accurate than regulatory monitors and can drift; filter with <code>monitor = TRUE</code> if you only want reference-grade data.</li>
+<li><strong>Units differ by pollutant</strong> (µg/m³ for particles, ppm for gases); don’t put them on the same axis without thinking.</li>
+<li><strong>Gaps and negative values:</strong> instruments go offline and some report small negative values near zero.</li>
+<li><strong>API keys:</strong> each student needs their own key; keep it out of code that’s shared or submitted.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
 <ul>
-<li>TODO</li>
+<li>Monash Business Analytics students, described in OpenAQ’s blog post <a href="https://openaq.medium.com/how-openaq-is-empowering-student-learning-307e6579de90">How OpenAQ is empowering student learning</a>. Students chose their own questions; for example, one looked at how the July 2024 Derrimut chemical factory fire affected Melbourne’s air quality. They downloaded the data with <a href="https://numbats.github.io/airpurifyr/">airpurifyr</a>, a NUMBATs package built at a hackathon. airpurifyr has since been replaced by OpenAQ’s own <a href="https://openaq.github.io/openaq-r/">openaq</a> package, so use the code in <a href="#getting-the-data">Getting the data</a> instead.</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li>OpenAQ API documentation: <a href="https://docs.openaq.org" class="uri">https://docs.openaq.org</a></li>
+<li>Biggs, R. and Parker, C. openaq: Access Air Quality Data from the OpenAQ API. R package. <a href="https://openaq.github.io/openaq-r/" class="uri">https://openaq.github.io/openaq-r/</a></li>
+<li>OpenAQ terms of use: <a href="https://docs.openaq.org/about/terms" class="uri">https://docs.openaq.org/about/terms</a></li>
 </ul>
 
 

@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="AFLW and AFL player and match statistics.">
+<meta name="description" content="AFLW (women) and AFL (men) player, team and match statistics.">
 
-<title>AFL player and team statistics (women and men) – Monash NUMBATs</title>
+<title>AFL/W statistics – Monash NUMBATs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -189,6 +189,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#always-missing" id="toc-always-missing" class="nav-link" data-scroll-target="#always-missing">Always missing</a></li>
   </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
+  <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -199,7 +200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">AFL player and team statistics (women and men)</h1>
+<h1 class="title">AFL/W statistics</h1>
   <div class="quarto-categories">
     <div class="quarto-category">sport</div>
     <div class="quarto-category">R package</div>
@@ -208,7 +209,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    AFLW and AFL player and match statistics.
+    AFLW (women) and AFL (men) player, team and match statistics.
   </div>
 </div>
 
@@ -717,13 +718,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li><strong>Wrangling:</strong> sum <code>goals * 6 + behinds</code> by <code>providerId</code> and <code>teamStatus</code> to rebuild each match score, then pivot to one row per match with the home and away scores and the margin.</li>
-<li><strong>Dates and time zones:</strong> convert <code>utcStartTime</code> to Melbourne local time and compare day and night matches, or the fixtures in different states.</li>
-<li><strong>Visualisation:</strong> compare the distributions of disposals, tackles or metres gained across positions (<code>player.player.position</code>). Grouping the named positions into backs, midfield, forwards, ruck and interchange is a useful exercise in itself.</li>
-<li><strong>Fair comparisons:</strong> rescale counts by <code>timeOnGroundPercentage</code> before ranking players, and discuss why raw totals favour players who spent longer on the ground.</li>
-<li><strong>AFLW vs AFL:</strong> compare per-player statistics between the competitions. AFLW quarters are shorter, so this leads to a discussion of rates versus totals.</li>
-<li><strong>Modelling:</strong> predict the match margin from team totals of inside 50s, contested possessions and clearances, or cluster players into roles using their statistical profiles.</li>
-<li><strong>Data quality:</strong> find the all-<code>NA</code> and duplicate columns (see the data dictionary) and decide what to drop.</li>
+<li><p><strong>Wrangling:</strong> sum <code>goals * 6 + behinds</code> by <code>providerId</code> and <code>teamStatus</code> to rebuild each match score, then pivot to one row per match with the home and away scores and the margin.</p></li>
+<li><p><strong>Dates and time zones:</strong> convert <code>utcStartTime</code> to Melbourne local time and compare day and night matches, or the fixtures in different states.</p></li>
+<li><p><strong>Visualisation:</strong> compare the distributions of disposals, tackles or metres gained across positions (<code>player.player.position</code>). Grouping the named positions into backs, midfield, forwards, ruck and interchange is a useful exercise in itself.</p></li>
+<li><p><strong>Fair comparisons:</strong> rescale counts by <code>timeOnGroundPercentage</code> before ranking players, and discuss why raw totals favour players who spent longer on the ground.</p></li>
+<li><p><strong>AFLW vs AFL:</strong> compare per-player statistics between the competitions. AFLW quarters are shorter, so this leads to a discussion of rates versus totals.</p></li>
+<li><p><strong>Modelling:</strong> predict the match margin from team totals of inside 50s, contested possessions and clearances, or cluster players into roles using their statistical profiles.</p></li>
+<li><p><strong>Data quality:</strong> find the all-<code>NA</code> and duplicate columns (see the data dictionary) and decide what to drop.</p></li>
+<li><p><strong>Season averages:</strong> average each player’s match statistics over the season, giving a fresh version of the <code>aflw</code> data used in the <a href="https://dicook.github.io/mulgar_book/4-pca.html#example-aflw">mulgar PCA chapter</a>. Students can then run PCA or a tour, or cluster players into roles. For 2025 AFLW this gives 513 players, but some played only one or two matches. Deciding on a minimum number of games, and whether to average all matches or weight by time on ground, is a good discussion. Comparing seasons shows whether the PCA structure is stable from year to year.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>aflw_season <span class="ot">&lt;-</span> aflw <span class="sc">|&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="fu">where</span>(\(x) <span class="sc">!</span><span class="fu">all</span>(<span class="fu">is.na</span>(x))), <span class="sc">-</span><span class="fu">starts_with</span>(<span class="st">"player.player.player"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(utcStartTime) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Group by ID only, as names can change within a season; keep the latest name</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(player.playerId) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(player.givenName, player.surname, team.name), last),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">games =</span> <span class="fu">n</span>(),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">across</span>(timeOnGroundPercentage<span class="sc">:</span>clearances.totalClearances, mean),</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul>
+</section>
+<section id="things-to-watch-out-for" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
+<p>Checked against the 2025 AFLW data and round 1 of the 2025 AFL (men’s) data.</p>
+<ul>
+<li><strong>Missing and duplicate columns:</strong> seven columns are entirely <code>NA</code>, <code>ratingPoints</code> and all <code>extendedStats</code> are missing for AFLW, and the <code>player.player.player.*</code> columns repeat the <code>player.*</code> ones (see the data dictionary). Code written for the men’s data may break on AFLW.</li>
+<li><strong>Zero is not the same as undefined:</strong> <code>goalAccuracy</code> is 0 when a player had no shots (3,053 of 4,918 AFLW rows), and <code>disposalEfficiency</code> is 0 when a player had no disposals. Set these to <code>NA</code> before averaging, or the averages will be pulled down.</li>
+<li><strong>Time on ground varies a lot:</strong> substitutes (<code>SUB</code> in the men’s data) typically play about 30% of the match, and players injured during a match have low values too (35 AFLW rows under 25%). Counts like disposals and tackles depend heavily on this, so compare rates rather than raw totals.</li>
+<li><strong>AFLW and AFL are not directly comparable:</strong> AFLW teams have fewer players (42–43 player rows per match vs 46 for AFL in 2025) and shorter quarters, and AFLW had no substitutes in 2025.</li>
+<li><strong>Rebuilt scores may not match the official score:</strong> rushed behinds are not credited to any player, so summing <code>goals * 6 + behinds</code> over a team’s players can undercount the team’s score.</li>
+<li><strong>Positions are the named team-sheet positions,</strong> not where the player actually spent the match. Players move around a lot, especially midfielders and interchange players.</li>
+<li><strong>Finals continue the round numbering:</strong> in 2025 AFLW, rounds 13–16 are <code>Finals Week 1</code> to <code>Grand Final</code>. Filter on <code>round.name</code> if you only want the home-and-away season, and remember that only finalists have these extra matches when calculating per-game averages.</li>
+<li><strong>Player names change, so join on <code>player.playerId</code>:</strong> across the 2024 and 2025 AFLW seasons, 14 players appear under more than one name with the same ID. Two have new surnames, likely from marriage (Breann Moody → Breann Harrington, Ashleigh Saint → Ashleigh Woodland). The others are switches between short and full first names (Ally/Alexandra Anderson, Eliza/Elizabeth McNamara, Gab/Gabriella Pound) or a dropped middle initial used to tell apart players with the same name (Ella K. Smith → Ella Smith). Some changes happen part-way through a season: Ashleigh Woodland’s name changed for the last 2024 match, and Bess/Elizabeth Keaney switches within 2024. Grouping or joining by name will split these players into two, so use the ID and attach the most recent name afterwards.</li>
+<li><strong><code>metresGained</code> can be negative</strong> (43 AFLW rows), when a player’s disposals moved the ball back towards their own goal.</li>
+<li><strong><code>utcStartTime</code> is text in UTC:</strong> parse it with <code>lubridate::ymd_hms()</code> and convert to <code>"Australia/Melbourne"</code> (or the venue’s time zone) before looking at day or time of play.</li>
+<li><strong>Data definitions change over time</strong> (new statistics, rule changes such as the substitute rule, and AFLW season length and team numbers), so be careful when comparing across seasons.</li>
+<li><strong>Scraped data:</strong> fitzRoy reads from the AFL website, so it can break when the website changes, and downloads are slow for a full season (about 20 seconds for AFLW). Save the data locally rather than downloading it every time a document is rendered.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
