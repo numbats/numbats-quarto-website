@@ -798,60 +798,81 @@
     "text": "References\n\nCity of Melbourne Pedestrian Counting System: https://www.pedestrian.melbourne.vic.gov.au/\nWang, E. rwalkr: https://github.com/earowang/rwalkr"
   },
   {
-    "objectID": "data/hottest100.html",
-    "href": "data/hottest100.html",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/index.html",
+    "href": "data/index.html",
+    "title": "Fresh and local data sets for teaching",
     "section": "",
-    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTriple J, via hottest100\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+    "text": "We have a teaching philosophy to use fresh and local data, as described in these slides. Fresh data is current and can be updated, so each student cohort works with new numbers. Local data relates to Australia, and often to Melbourne, so students already have some context for it.\nEach data set has its own page in the same format: an at-a-glance summary, how to get the data, a data dictionary, teaching ideas, and things to watch out for.\nData philosophy: Be conscious of diversity, e.g. avoid data with binary gender/sex. Break boundaries, e.g. for a sports example use women’s statistics."
   },
   {
-    "objectID": "data/hottest100.html#overview",
-    "href": "data/hottest100.html#overview",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/index.html#contributing-a-data-set",
+    "href": "data/index.html#contributing-a-data-set",
+    "title": "Fresh and local data sets for teaching",
+    "section": "Contributing a data set",
+    "text": "Contributing a data set\nCopy _template.qmd in the data/ folder to a new file named after the data set (e.g. data/my-data.qmd), fill in each section, and it will appear in the table below automatically."
+  },
+  {
+    "objectID": "data/index.html#data-sets",
+    "href": "data/index.html#data-sets",
+    "title": "Fresh and local data sets for teaching",
+    "section": "Data sets",
+    "text": "Data sets"
+  },
+  {
+    "objectID": "data/fuel-traffic.html",
+    "href": "data/fuel-traffic.html",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nNSW FuelCheck price history, Transport for NSW traffic counts, ABS 2021 Postal Areas; station locations from OpenStreetMap; tidied by NUMBATs\n\n\nAccess\nCSV and GeoPackage downloads from this page\n\n\nLicence\nFuel, traffic and postcode data are CC BY 4.0 (NSW Government, ABS); station coordinates are © OpenStreetMap contributors, ODbL\n\n\nTime coverage\n1 January to 31 August 2026; fuel prices to the second, traffic by hour\n\n\nSpatial coverage\nNew South Wales: 2,457 service stations, 638 NSW and ACT postcodes, 262 traffic sensors (102 with locations)\n\n\nUpdate frequency\nStatic snapshot; FuelCheck and Transport for NSW publish new data monthly\n\n\nSize\n879,762 price changes (5.6 MB); 164,681 sensor-days of traffic (6 MB)\n\n\nFresh?\nYes: new months of FuelCheck price history and traffic counts can be downloaded and processed with the update script\n\n\nLocal?\nEveryone buys fuel; 2026 saw large price changes from conflict-related supply pressure and fuel excise changes"
+  },
+  {
+    "objectID": "data/fuel-traffic.html#overview",
+    "href": "data/fuel-traffic.html#overview",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Overview",
-    "text": "Overview\nThis data is scraped from Triple J’s 2025 survey and is made available in the R package hottest100."
+    "text": "Overview\nNSW requires every service station to report each change in its fuel prices to FuelCheck, which publishes them monthly. These files combine eight months of the price history for 2026, a year with large price changes. Each station has been geocoded, and postcode boundaries are included for maps. Hourly traffic counts from Transport for NSW sensors over the same period make it possible to ask whether driving changed when prices did.\nThe data were prepared for the 2026 ETC5521 project, where groups chose a set of suburbs and asked where prices are higher or more volatile, whether traffic changed around major price events, and when roads are busiest."
   },
   {
-    "objectID": "data/hottest100.html#getting-the-data",
-    "href": "data/hottest100.html#getting-the-data",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#getting-the-data",
+    "href": "data/fuel-traffic.html#getting-the-data",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Getting the data",
-    "text": "Getting the data\n# remotes::install_github(\"katerobsau/hottest100\")\nlibrary(hottest100)"
+    "text": "Getting the data\nlibrary(readr)\nlibrary(dplyr)\nlibrary(lubridate)\nbase_url &lt;- \"https://numbat.space/data/fuel-traffic/\"\n\nprices &lt;- read_csv(paste0(base_url, \"fuel_prices.csv.gz\")) |&gt;\n  mutate(datetime = force_tz(datetime, \"Australia/Sydney\"))\nstations &lt;- read_csv(paste0(base_url, \"fuel_stations.csv\"))\ntraffic &lt;- read_csv(paste0(base_url, \"traffic.csv.gz\"),\n                    col_types = cols(station_key = \"c\"))\nsensors &lt;- read_csv(paste0(base_url, \"traffic_sensors.csv\"),\n                    col_types = cols(station_key = \"c\"))\n\n# Postcode boundaries (sf)\ndownload.file(paste0(base_url, \"nsw_postcodes.gpkg\"), \"nsw_postcodes.gpkg\", mode = \"wb\")\npostcodes &lt;- sf::st_read(\"nsw_postcodes.gpkg\")\nThe prices record changes, not daily prices. To get the price in effect at the end of each day, carry the last change forward:\nlibrary(tidyr)\nfuel_daily &lt;- prices |&gt;\n  mutate(date = as_date(datetime)) |&gt;\n  slice_max(datetime, n = 1, by = c(station_id, fuel_code, date), with_ties = FALSE) |&gt;\n  select(station_id, fuel_code, date, price) |&gt;\n  complete(nesting(station_id, fuel_code),\n           date = seq(as_date(\"2026-01-01\"), as_date(\"2026-08-31\"), by = \"day\")) |&gt;\n  fill(price, .by = c(station_id, fuel_code))\nThis gives about 2.5 million station-fuel-days. Prices are missing (7%) before a station’s first recorded change for that fuel.\nThe update script next to this page rebuilds all the files: add new monthly FuelCheck files, run it, and it downloads the latest traffic counts and geocodes any new stations."
   },
   {
-    "objectID": "data/hottest100.html#data-dictionary",
-    "href": "data/hottest100.html#data-dictionary",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#data-dictionary",
+    "href": "data/fuel-traffic.html#data-dictionary",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Data dictionary",
-    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+    "text": "Data dictionary\n\nfuel_prices.csv.gz: one row per price change (879,762 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_id\ninteger\nStation ID; joins to fuel_stations.\n\n\ndatetime\ndatetime\nWhen the price changed, Sydney local time (read in as UTC, so use force_tz() as above).\n\n\nfuel_code\ncharacter\nU91 (unleaded 91), E10, P95, P98 (premium unleaded), DL (diesel), PDL (premium diesel), LPG, E85, B20.\n\n\nprice\nnumeric\nPrice in cents per litre.\n\n\nbrand\ncharacter\nBrand at the time of the change (65 brands; some stations changed brand).\n\n\n\n\n\nfuel_stations.csv: one row per station (2,457 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_id\ninteger\nStation ID.\n\n\nname, brand\ncharacter\nMost recent station name and brand.\n\n\nn_names\ninteger\nNumber of names the station had (118 stations had more than one).\n\n\naddress, suburb, postcode\ncharacter, character, integer\nStation address.\n\n\nlatitude, longitude\nnumeric\nStation location (WGS84).\n\n\nlocation\ncharacter\nHow the location was found: OSM service station (matched to a mapped service station of the same brand, the most accurate), or geocoded address, geocoded street (somewhere on the street) or geocoded suburb (the suburb centre); NA if not found.\n\n\nosm_id\ncharacter\nOpenStreetMap feature of the matched service station, e.g. node/123456.\n\n\nin_postcode\nlogical\nWhether the location falls inside the station’s postcode polygon.\n\n\ncheck_location\nlogical\nTRUE where the location may be wrong: missing, only the suburb centre, or outside the station’s postcode.\n\n\n\n\n\nnsw_postcodes.gpkg: postcode polygons (638 rows)\nABS 2021 Postal Areas starting with 2 (NSW and ACT), simplified to about 100 m: postcode, area_km2, and geom in GDA2020 (EPSG:7844).\n\n\ntraffic.csv.gz: hourly counts, one row per sensor, day, direction and vehicle class (164,681 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_key\ncharacter\nSensor ID; joins to traffic_sensors (read as character).\n\n\ndate, weekday\nDate, character\nDate and day of the week.\n\n\ndirection\ncharacter\nprescribed (the direction the road is described in) or counter-prescribed.\n\n\ncardinal\ncharacter\nCompass direction of travel: north, east, south, west.\n\n\nvehicle\ncharacter\nlight, heavy or unclassified (sensors that don’t classify vehicles).\n\n\npublic_holiday, school_holiday\nlogical\nHoliday flags as supplied (unreliable, see below).\n\n\ndaily_total\nnumeric\nSum of the hourly counts that are present.\n\n\nn_hours\ninteger\nNumber of hours with a count (24 for a complete day).\n\n\nhour_00, …, hour_23\nnumeric\nVehicles counted in each hour, starting at midnight.\n\n\n\nUse pivot_longer(starts_with(\"hour_\"), names_to = \"hour\", names_prefix = \"hour_\", names_transform = as.integer, values_to = \"count\") to get one row per hour.\n\n\ntraffic_sensors.csv: sensor locations (102 rows)\nstation_key, station_id, name (e.g. Hart Drive, East of Mahony Road), road_name, road_type (e.g. Primary Road), lanes, suburb, lga, postcode, rms_region (e.g. Sydney, Hunter), device_type, permanent, latitude, longitude."
   },
   {
-    "objectID": "data/hottest100.html#teaching-ideas",
-    "href": "data/hottest100.html#teaching-ideas",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#teaching-ideas",
+    "href": "data/fuel-traffic.html#teaching-ideas",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Teaching ideas",
-    "text": "Teaching ideas\n\nTODO"
+    "text": "Teaching ideas\n\nWhere is fuel dearer? Map the median price and its variability by postcode, and decide how to handle postcodes with only one or two stations.\nPrice cycles: Sydney unleaded prices rise and fall in regular cycles. Find the cycle length, whether all brands follow it, and whether regional stations do.\nEvents: look at prices around the start of the conflict that pushed up oil prices, and the fuel excise changes, and compare city and country stations.\nDid traffic change? Compare traffic before and after price jumps, for light and heavy vehicles, on a commuter road and a freight route. Use weekday-matched baselines, and check the result against random “fake” event dates.\nRush hour: daily and weekly patterns in traffic by direction, e.g. inbound in the morning and outbound in the evening.\nData quality: audit the geocoding, the station name changes, suspicious prices, duplicated sensors and missing hours before analysing anything.\nChanges to daily data: compare averaging the price changes with the carried-forward daily price, and discuss which answers which question."
   },
   {
-    "objectID": "data/hottest100.html#things-to-watch-out-for",
-    "href": "data/hottest100.html#things-to-watch-out-for",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#things-to-watch-out-for",
+    "href": "data/fuel-traffic.html#things-to-watch-out-for",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Things to watch out for",
-    "text": "Things to watch out for\n\nTODO"
+    "text": "Things to watch out for\n\nPrices are changes, not daily prices: a station whose price didn’t change has no rows. Averaging the rows over-weights stations that change prices often. Use the daily carry-forward above for most questions.\nSuspicious prices: a few prices are far below normal (e.g. 53.9 c/L for E10, and diesel at 79.9 c/L), probably data-entry errors. LPG is normally much cheaper than petrol, so check by fuel.\nConflicting updates: 2 station-fuel-time combinations have two different prices.\nTime zone: FuelCheck times are Sydney local time but read_csv() labels them UTC; use force_tz(datetime, \"Australia/Sydney\"). Daylight saving ended on 5 April 2026.\nStation identity: stations are identified by address. 118 stations changed name or brand during the year, and name and brand in fuel_stations are the most recent.\nLocation accuracy varies: about 1,500 stations are matched to a mapped OpenStreetMap service station, and these are usually within tens of metres. The rest are geocoded from the address with OpenStreetMap’s Nominatim, often only to the street (which can be hundreds of metres out on a long road) or the suburb, and about 50 couldn’t be located. Check the location column, and use check_location to exclude doubtful ones for fine-scale questions such as distance to a traffic sensor.\nRare fuels: E85, B20 and LPG have few records, and many stations only report some fuels.\nMost traffic sensors can’t be located: only 102 of the 262 sensors have a location, as the rest are not in Transport for NSW’s station reference file.\nMissing hours: 29% of sensor-days have at least one hour missing, and daily_total adds up only the hours present, so it undercounts. Check n_hours.\nHoliday flags are unreliable: on 9 dates the public holiday flag differs between sensors, on 45 dates the school holiday flag does, and the April 2026 school holidays aren’t flagged at all. Make your own holiday list.\nDuplicate and broken sensors: some sensors record the same road (e.g. two near-identical series at Gilgandra), and some days have unusually low counts from closures or faults. Sensors were recorded on 4 to 244 days.\nSensors count one road, not a suburb: traffic at a sensor is not total traffic in the area."
   },
   {
-    "objectID": "data/hottest100.html#used-in",
-    "href": "data/hottest100.html#used-in",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#used-in",
+    "href": "data/fuel-traffic.html#used-in",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "Used in",
-    "text": "Used in\n\nTODO"
+    "text": "Used in\n\nETC5521 Exploratory Data Analysis, Monash University, 2026 group project: spatial and temporal analysis of fuel prices in assigned suburbs (part 1), then whether traffic changed around major price events and when roads are busiest (part 2)."
   },
   {
-    "objectID": "data/hottest100.html#references",
-    "href": "data/hottest100.html#references",
-    "title": "Triple J’s Hottest 100 Australian songs",
+    "objectID": "data/fuel-traffic.html#references",
+    "href": "data/fuel-traffic.html#references",
+    "title": "NSW fuel prices (FuelCheck) and traffic",
     "section": "References",
-    "text": "References\n\nTODO"
+    "text": "References\n\nNSW Government, FuelCheck price history. https://www.fuelcheck.nsw.gov.au; monthly files on Data.NSW.\nTransport for NSW, NSW Roads Traffic Volume Counts API, including the station reference and data documentation.\nAustralian Bureau of Statistics, Australian Statistical Geography Standard (ASGS) Edition 3, Postal Areas 2021.\nStation locations © OpenStreetMap contributors, available under the Open Database Licence, via Nominatim and the Overpass API.\nCambon, J. et al. tidygeocoder: geocoding made easy. R package. https://jessecambon.github.io/tidygeocoder/"
   },
   {
     "objectID": "data/cricket.html",
@@ -1173,133 +1194,224 @@
     "href": "data/bushfires.html",
     "title": "Bushfires",
     "section": "",
-    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTODO\n\n\nAccess\nTODO\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nbushfires data in the mulgar package, collated by Weihao (Patrick) Li for his Monash Honours thesis\n\n\nAccess\nR package (install.packages(\"mulgar\")) for 2019–20; CSV download from this page for the historical training data\n\n\nLicence\nmulgar is MIT licensed; the underlying data come from JAXA, the Bureau of Meteorology, OpenStreetMap and Victorian government sources, each with their own terms\n\n\nTime coverage\n1 October 2019 to 28 March 2020 (the “Black Summer”), one row per ignition; historical training data 2000 to August 2019\n\n\nSpatial coverage\nVictoria\n\n\nUpdate frequency\nStatic\n\n\nSize\n2019–20: 1,021 rows, 60 columns, no missing values. Training: 17,018 rows, 66 columns (4.4 MB compressed)\n\n\nFresh?\nNo, but the spotoroo package can cluster new satellite hotspot data into ignitions for a later fire season\n\n\nLocal?\nThe 2019–20 fires had a huge impact on Victoria, and many students will remember the smoke"
   },
   {
     "objectID": "data/bushfires.html#overview",
     "href": "data/bushfires.html#overview",
     "title": "Bushfires",
     "section": "Overview",
-    "text": "Overview\nTODO"
+    "text": "Overview\nEach row is a fire ignition, found by clustering hotspots detected by the Himawari-8 satellite over space and time with the spotoroo package. Each ignition has the weather on that day and averaged over earlier periods (rainfall, solar exposure, temperature, wind), the vegetation at the site, and its distance to the nearest road, CFA station and campsite. The cause of each ignition (lightning, accident, arson or planned burn) was predicted by a model trained on historical CFA fire origin records.\nThe primary teaching use is classification: can the weather and distance to human activity explain the cause of a fire? It is a hard, imbalanced problem with many correlated predictors, which makes it good for discussing model choice, class imbalance, and the limits of what the data can tell us."
   },
   {
     "objectID": "data/bushfires.html#getting-the-data",
     "href": "data/bushfires.html#getting-the-data",
     "title": "Bushfires",
     "section": "Getting the data",
-    "text": "Getting the data\n# TODO"
+    "text": "Getting the data\n# install.packages(\"mulgar\")\nlibrary(mulgar)\ndata(bushfires)\nThe sources are listed in the mulgar book data appendix, and the code is in the bushfire-paper repository.\n\nHistorical training data\nThe model that predicted cause in the 2019–20 data was trained on 17,018 historical fire ignitions in Victoria (2000 to August 2019) with causes recorded by fire investigators, and the same weather, vegetation and distance variables. We keep a copy here:\nlibrary(readr)\ntraining &lt;- read_csv(\"https://numbat.space/data/bushfires/bushfires_training.csv.gz\")\nThe first 60 columns have the same names and order as mulgar::bushfires, so a model fitted to training can be used directly to predict the 2019–20 ignitions. The file was made from training.csv in the thesis repository by prepare_training.R, which renames the date and cause columns and adds the log distances."
   },
   {
     "objectID": "data/bushfires.html#data-dictionary",
     "href": "data/bushfires.html#data-dictionary",
     "title": "Bushfires",
     "section": "Data dictionary",
-    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+    "text": "Data dictionary\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nid\nnumeric\nIgnition ID.\n\n\nlon, lat\nnumeric\nLocation of the ignition.\n\n\ntime\nDate\nDate of the ignition.\n\n\nFOR_CODE\nnumeric\nForest type code.\n\n\nFOR_TYPE\ncharacter\nForest type (18 types), e.g. Eucalypt Medium Woodland.\n\n\nFOR_CAT\ncharacter\nForest category: Native forest, Non forest, Commercial plantation, Other forest.\n\n\nCOVER, HEIGHT\nnumeric\nForest canopy cover and height classes, 1–6; 6 means not forest.\n\n\nFOREST\nnumeric\n1 if forest, 0 if not.\n\n\nrf\nnumeric\nRainfall on the day (mm).\n\n\narf7, arf14, …, arf720\nnumeric\nAverage daily rainfall over the previous 7, 14, 28, 60, 90, 180, 360 and 720 days.\n\n\nse, ase7, …, ase720\nnumeric\nSolar exposure on the day, and averaged over the same periods.\n\n\nmaxt, amaxt7, …, amaxt720\nnumeric\nMaximum temperature (°C) on the day, and averaged over the same periods.\n\n\nmint, amint7, …, amint720\nnumeric\nMinimum temperature (°C) on the day, and averaged over the same periods.\n\n\nws\nnumeric\nAverage wind speed on the day.\n\n\naws_m0, aws_m1, …, aws_m24\nnumeric\nAverage wind speed over the current month and the previous 1, 3, 6, 12 and 24 months.\n\n\ndist_road, dist_cfa, dist_camp\nnumeric\nDistance (m) to the nearest road, CFA station and recreation campsite.\n\n\nlog_dist_road, log_dist_cfa, log_dist_camp\nnumeric\nNatural log of the distances.\n\n\ncause\ncharacter\nPredicted cause: lightning (837), accident (138), arson (37), burning_off (9).\n\n\n\n\nExtra columns in the training data\nIn the training data time is the date the fire started, and cause is the recorded cause, grouped from the fire investigators’ CAUSE into six classes. The data also has these columns:\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\ncause\ncharacter\naccidental_human (5,631: e.g. campfires, vehicles, machinery), lightning (4,512), other (2,997: unknown, power lines, trains, missing), arson (2,398), burning_off_human (1,343: e.g. stubble or windrow burns, prescribed burns, waste disposal), relight (137).\n\n\nEVENTID\nnumeric\nFire event ID in the Victorian fire origins data.\n\n\nFIRE_NAME\ncharacter\nName of the fire, usually the place.\n\n\nFIRE_DIST\ncharacter\nFire district.\n\n\nFIRE_STAT\ncharacter\nStatus of the fire, e.g. SAFE, SAFE - FALSE ALARM (45% missing).\n\n\nFIRE_NUM\nnumeric\nFire number within the district.\n\n\nCAUSE\ncharacter\nDetailed cause as recorded, e.g. CAMPFIRE, BARBEQUE, DELIBERATE LIGHTING (MALICIOUS) (447 missing)."
   },
   {
     "objectID": "data/bushfires.html#teaching-ideas",
     "href": "data/bushfires.html#teaching-ideas",
     "title": "Bushfires",
     "section": "Teaching ideas",
-    "text": "Teaching ideas\n\nTODO"
+    "text": "Teaching ideas\n\nClassification: predict cause from the weather and distance variables with LDA, trees, random forests or SVMs, and compare the models. The mulgar book has exercises for each.\nTrain on history, predict 2019–20: fit models to the historical training data, then predict the causes of the 2019–20 ignitions and compare with the predicted cause in the mulgar data. Holding out the most recent years of the training data is a more realistic test than a random split, and the two data sets give a natural discussion of whether the past is a good guide to an extreme season.\nRecoding classes: the training data has six cause groups but the 2019–20 data has four. Students have to decide how to match them (e.g. what to do with other and relight), and can regroup the detailed CAUSE themselves.\nClass imbalance: 82% of ignitions are lightning and only 9 are planned burns. Compare overall accuracy with per-class error rates, and try resampling or class weights.\nIs the problem even possible? Use a tour to look at whether the classes separate (e.g. lightning vs accident on se, maxt, mint and log_dist_road), before fitting any model.\nDimension reduction: the many lagged weather averages are highly correlated, so PCA is a natural step. How many components are needed?\nTransformations: compare the raw and logged distances, and discuss why the log scale makes sense for “distance to human activity”.\nSpace and time: map the ignitions by cause and by date, and compare the timing with the December–January peak of the fire season (361 ignitions in December 2019).\nData provenance: trace how a satellite hotspot becomes a row in this table, and discuss what has been estimated along the way."
   },
   {
     "objectID": "data/bushfires.html#things-to-watch-out-for",
     "href": "data/bushfires.html#things-to-watch-out-for",
     "title": "Bushfires",
     "section": "Things to watch out for",
-    "text": "Things to watch out for\n\nTODO"
+    "text": "Things to watch out for\n\ncause is a model prediction, not an observed label. It was predicted from historical CFA fire origin data, so models fitted to it are learning the earlier model’s predictions. Any errors in that model are built into the “truth” here.\nIgnitions are estimated: they come from clustering satellite hotspots, so the location and date of an ignition are approximate, and small or short fires may be missed.\nStrong correlation between predictors: the lagged averages (e.g. amaxt90, amaxt180) are very similar to each other, so variable importance and coefficients are unstable.\nDuplicate information: each distance appears both raw and logged, and FOREST, COVER, HEIGHT and FOR_CAT partly encode the same thing (all 309 non-forest sites have COVER and HEIGHT of 6). Choose one version before modelling, or the model will double count.\nCoded variables: FOR_CODE, COVER and HEIGHT are numeric codes, not quantities, so treat them as categorical.\nVery imbalanced classes: with only 9 burning_off cases, a model can be 82% accurate by predicting lightning every time.\nSome weather units are not documented in the package (solar exposure is probably MJ/m², wind speed probably m/s).\nOne season only: results may not carry over to other years or regions.\nTraining data classes don’t match: accidental_human and burning_off_human correspond to accident and burning_off in the 2019–20 data, and other (including unknown causes) and relight have no match.\nMissing values in the training data: about 8% of the wind variables, small amounts of the vegetation and solar exposure variables, 447 CAUSE values (grouped into other), and 45% of FIRE_STAT. FIRE_STAT includes 141 false alarms, which you may want to remove.\nTraining data is uneven over time: between 212 and 1,859 ignitions a year, so a random split mixes very different seasons."
   },
   {
     "objectID": "data/bushfires.html#used-in",
     "href": "data/bushfires.html#used-in",
     "title": "Bushfires",
     "section": "Used in",
-    "text": "Used in\n\nTODO"
+    "text": "Used in\n\nCook, D. and Laa, U. Interactively exploring high-dimensional data and models in R: exercises in the chapters on PCA, introduction to classification, LDA (to show unequal variance-covariance matrices between causes), trees and forests (imbalanced classification and the votes matrix) and SVMs.\nWeihao Li’s Honours thesis, Monash University (source on GitHub).\nVICfire Shiny app by Chang Liu (code), for visually exploring the bushfire ignition data. It is a good starting point for students to explore the data before modelling, or an example of how to present model results to fire agencies and the public."
   },
   {
     "objectID": "data/bushfires.html#references",
     "href": "data/bushfires.html#references",
     "title": "Bushfires",
     "section": "References",
-    "text": "References\n\nTODO"
+    "text": "References\n\nCook, D. and Laa, U. (2026). mulgar: Functions for Pre-Processing Data for Multivariate Data Visualisation using Tours. R package version 1.0.8. https://dicook.github.io/mulgar/\nData description and sources: mulgar book, Appendix: Data\nLi, W. spotoroo: Spatiotemporal Clustering of Satellite Hot Spot Data. R package. https://tengmcing.github.io/spotoroo/\nLi, W. bushfire-paper: code and data for the thesis and paper, including the training data. https://github.com/TengMCing/bushfire-paper\nThe historical causes come from the Victorian Government’s Fire origins - current and historical data. The weather is from the Bureau of Meteorology, wind from CSIRO and ASOS, forest type from ABARES Forests of Australia (2018), roads from OpenStreetMap, and CFA stations and recreation sites from DataVic. These sources should be acknowledged when the data are used."
   },
   {
     "objectID": "data/ecotourism.html",
     "href": "data/ecotourism.html",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "",
     "text": "NoteAt a glance\n\n\n\n\n\n\nSource\necotourism R package, compiled from the Atlas of Living Australia (via galah), Tourism Research Australia, NOAA GSOD weather (via GSODR) and ABS SA2 boundaries\n\n\nAccess\nR package, installed from GitHub\n\n\nLicence\nThe package is MIT licensed; the underlying data keep their original licences (e.g. ALA records are mostly CC BY)\n\n\nTime coverage\n2014–2024: occurrences by date and time, tourism by month, weather by day\n\n\nSpatial coverage\nAustralia; tourism by SA2 area (about 2,350 areas), weather at 12 stations\n\n\nUpdate frequency\nStatic snapshot (package version 0.1.0)\n\n\nSize\n13 tables; the largest is tourism_activity (320,188 rows), and the occurrence tables have 124 (glowworms) to 35,052 (orchids) rows\n\n\nFresh?\nNot directly, but the data-raw/ scripts in the GitHub repository show how to rebuild each table, and students can download new occurrence records with galah\n\n\nLocal?\nAustralian wildlife, Australian tourism regions and Australian weather stations"
   },
   {
     "objectID": "data/ecotourism.html#overview",
     "href": "data/ecotourism.html#overview",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Overview",
     "text": "Overview\nThe ecotourism package brings together three kinds of data that can be linked: sightings of four groups of organisms (glowworms, Gouldian finches, manta rays and orchids) from the Atlas of Living Australia, estimates of domestic overnight tourist trips from Tourism Research Australia’s National Visitor Survey, and daily weather. Each sighting has its nearest weather station (ws_id), and each tourism area (sa2_code_tra) has a location and nearest station. This means questions such as “Do people see more manta rays on calm days?” or “Are nature-based trips more common in regions where orchids are flowering?” need several joins, making it a good data set for teaching relational data. The four organisms are examples: students can use the same structure for any organism they download from the ALA."
   },
   {
     "objectID": "data/ecotourism.html#getting-the-data",
     "href": "data/ecotourism.html#getting-the-data",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Getting the data",
     "text": "Getting the data\n# install.packages(\"pak\")\npak::pak(\"vahdatjavad/ecotourism\")\nlibrary(ecotourism)\n\ndata(package = \"ecotourism\")   # list the tables\ndata(manta_rays, weather, top_stations)\noz_sa2 is an sf object, so load the sf package before working with it."
   },
   {
     "objectID": "data/ecotourism.html#data-dictionary",
     "href": "data/ecotourism.html#data-dictionary",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Data dictionary",
     "text": "Data dictionary\nThe tables join on three keys: ws_id (weather station), sa2_code_tra (tourism area), and stop_activity / stop_reason (lookup codes). There is a diagram of how they link on the package website.\n\nOccurrences: glowworms, gouldian_finch, manta_rays, orchids\nOne row per sighting. All four tables have the same 14 columns. Sizes: 124, 3,922, 953 and 35,052 rows (orchids covers 444 species).\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nobs_lat, obs_lon\nnumeric\nLocation of the sighting (decimal degrees).\n\n\ndate\nDate\nDate of the sighting.\n\n\ntime\ncharacter\nTime of the sighting, HH:MM:SS (00:00:00 often means unknown, see below).\n\n\nyear, month, day, hour, dayofyear\nnumeric/integer\nParts of the date and time.\n\n\nweekday\nordered factor\nDay of the week, Monday first.\n\n\nsci_name\ncharacter\nScientific name, e.g. Mobula alfredi, Chloebia gouldiae.\n\n\nrecord_type\ncharacter\nALA basis of record, e.g. HUMAN_OBSERVATION, MACHINE_OBSERVATION, PRESERVED_SPECIMEN.\n\n\nobs_state\ncharacter\nState or territory of the sighting (NA for offshore sightings).\n\n\nws_id\ncharacter\nNearest weather station, joins to weather_stations and weather.\n\n\n\n\n\nTourism: tourism_activity, tourism_reason\nEstimated domestic overnight trips, by month, SA2 area and the activity done (or reason for stopping) on the trip. Only non-zero estimates are included. 320,188 and 196,044 rows.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nyear\ninteger\nYear, 2014–2024.\n\n\nmonth\nordered factor\nMonth the trip ended (January to December).\n\n\nsa2_code_tra\ninteger\nSA2 area code used by Tourism Research Australia; joins to tourism_region and oz_sa2.\n\n\nstop_activity / stop_reason\ninteger\nActivity or reason code; joins to tourism_activity_name / tourism_reason_name.\n\n\ntrips\nnumeric\nEstimated number of overnight trips, in thousands.\n\n\nn_sample\ninteger\nNumber of survey responses behind the estimate.\n\n\n\n\n\nLookups and locations\n\n\n\n\n\n\n\n\ntable\nrows\ncontents\n\n\n\n\ntourism_activity_name\n8\nstop_activity, name: e.g. Outdoor / nature, Active outdoor / sports, Arts / heritage.\n\n\ntourism_reason_name\n7\nstop_reason, name: e.g. Holiday, Visiting friends and relatives, Business.\n\n\ntourism_region\n2,353\nstate, region (TRA tourism region), sa2 (SA2 name), lon, lat, ws_id (nearest station), sa2_code_tra (character).\n\n\noz_sa2\n2,350\nsf polygons of 2021 SA2 boundaries (GDA2020), with sa2_code_tra (integer) and a representative lat, lon inside each area.\n\n\nweather_stations\n732\nws_id, stname, stn_lat, stn_lon, address, stn_city, stn_state.\n\n\ntop_stations\n12\norganism, ws_id: the 3 stations linked to the most sightings of each organism.\n\n\n\n\n\nWeather: weather\nDaily weather from GSOD for the 12 stations in top_stations, 2014–2024. 46,390 rows.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nws_id, stn_lat, stn_lon\ncharacter, numeric\nStation ID and location.\n\n\ndate, year, month, day, weekday, dayofyear\n\nDate and its parts.\n\n\ntemp, min, max\nnumeric\nMean, minimum and maximum temperature (°C).\n\n\ndewp\nnumeric\nDew point (°C).\n\n\nrh\nnumeric\nRelative humidity (%).\n\n\nprcp\nnumeric\nPrecipitation (mm).\n\n\nrainy\ninteger\n1 if prcp &gt; 5 mm, else 0 (see below).\n\n\nwind_speed, max_speed\nnumeric\nMean and maximum sustained wind speed (m/s)."
   },
   {
     "objectID": "data/ecotourism.html#teaching-ideas",
     "href": "data/ecotourism.html#teaching-ideas",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Teaching ideas",
     "text": "Teaching ideas\n\nJoins: combine sightings with the weather on the day (ws_id and date), or tourism trips with region names and activity labels. Students have to work out the keys from the diagram, and deal with the type mismatch and the missing weather (see below).\nSeasonality: compare when each organism is seen (by month or dayofyear) with when nature-based trips peak in nearby regions. Orchid sightings follow flowering seasons, and Gouldian finch sightings follow the dry season in the north.\nWeather and sightings: are manta rays seen more often on calm days, or glowworms after rain? This needs the days with no sightings too, which leads to a discussion of presence-only data.\nMaps: plot sightings over the oz_sa2 polygons, and shade the SA2 areas by nature-based trips.\nTime series: monthly tourism trips by activity, including the drop during COVID-19 lockdowns in 2020–21.\nSurvey uncertainty: use n_sample to discuss how reliable small-area survey estimates are.\nOne organism per student: give each student a different animal or plant, downloaded from the ALA with galah in the same format as the package’s occurrence tables, and have them answer the questions in Used in by joining it to the weather and tourism tables. Everyone uses the same methods but gets a different answer, which makes copying hard and makes it interesting to compare results in class."
   },
   {
     "objectID": "data/ecotourism.html#things-to-watch-out-for",
     "href": "data/ecotourism.html#things-to-watch-out-for",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Things to watch out for",
     "text": "Things to watch out for\n\nThe sa2_code_tra type differs between tables: it is integer in tourism_activity, tourism_reason and oz_sa2, but character in tourism_region (which also has 3 rows where it is NA). Convert before joining, e.g. mutate(sa2_code_tra = as.integer(sa2_code_tra)).\nWeather is only for 12 stations: most occurrence and tourism ws_id values have no match in weather (only 18% of orchid sightings and 54% of Gouldian finch sightings match). Either restrict to sightings near the top_stations, or download more stations with GSODR.\nMissing weather values: 42% of prcp values are missing, and about 20% of temperature and humidity values. rainy is 0 (not NA) when prcp is missing, so it counts missing days as dry. Recompute it as if_else(prcp &gt; 5, 1, 0) to keep the NAs.\nUnknown times: a time of 00:00:00 usually means no time was recorded (72% of manta ray records), so don’t use hour for these.\nPresence-only data: sightings show where and when people looked, not where the organisms are absent. Sighting counts follow where tourists and naturalists go (and when they’re on holiday), which makes the link to tourism data interesting and confounded.\nOdd records: a few Gouldian finch sightings are far outside the species’ northern range (one each in Victoria, South Australia and the ACT), and are probably aviary birds. Most manta ray records (675 of 953) are MACHINE_OBSERVATIONs, i.e. automated detections rather than people’s sightings; check the ALA record source before treating them as tourist sightings.\nTourism estimates are survey-based: trips is in thousands, and 88% of tourism_activity rows are based on fewer than 5 survey responses. Zero estimates were removed, so missing combinations mean zero (or no data), not NA.\nDon’t add up trips across activities or reasons: a trip can include several activities, so summing trips over stop_activity counts it more than once. Totals are fine for comparing changes over time (e.g. the 2020 drop), but not as the number of trips.\nDomestic trips only: international visitors are not included."
   },
   {
     "objectID": "data/ecotourism.html#used-in",
     "href": "data/ecotourism.html#used-in",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "Used in",
     "text": "Used in\n\nMonash assignment (Di Cook): each student was given an organism from the ALA and asked to investigate it using the weather and tourism data, with questions like:\n\nIs the animal or plant occurrence seasonal?\nWhere in Australia are you most likely to see it?\nAre sightings related to the weather? Are there fewer sightings when it is wet?\nIs there evidence that tourists travel to see it?"
   },
   {
     "objectID": "data/ecotourism.html#references",
     "href": "data/ecotourism.html#references",
-    "title": "Ecotourism:",
+    "title": "Ecotourism",
     "section": "References",
     "text": "References\n\nCook, D., Cook, L. and Vahdat Atashgah, J. ecotourism: Collection of Data on Wildlife Sightings, Tourism Counts, and Weather from Australia. R package version 0.1.0. https://github.com/vahdatjavad/ecotourism\nAtlas of Living Australia: https://www.ala.org.au\nTourism Research Australia, National Visitor Survey: https://www.tra.gov.au\nGlobal Surface Summary of the Day (GSOD), accessed with the GSODR package.\nRelated resources: a question bank of 45 shorter exercises on the package data, and ecosanctuary for turning them into Moodle quizzes."
   },
   {
-    "objectID": "data/index.html",
-    "href": "data/index.html",
-    "title": "Fresh and local data sets for teaching",
+    "objectID": "data/hottest100.html",
+    "href": "data/hottest100.html",
+    "title": "Triple J’s Hottest 100 Australian songs",
     "section": "",
-    "text": "We have a teaching philosophy to use fresh and local data, as described in these slides. Fresh data is current and can be updated, so each student cohort works with new numbers. Local data relates to Australia, and often to Melbourne, so students already have some context for it.\nEach data set has its own page in the same format: an at-a-glance summary, how to get the data, a data dictionary, teaching ideas, and things to watch out for.\nData philosophy: Be conscious of diversity, e.g. avoid data with binary gender/sex. Break boundaries, e.g. for a sports example use women’s statistics."
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nTriple J, via hottest100\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
   },
   {
-    "objectID": "data/index.html#contributing-a-data-set",
-    "href": "data/index.html#contributing-a-data-set",
-    "title": "Fresh and local data sets for teaching",
-    "section": "Contributing a data set",
-    "text": "Contributing a data set\nCopy _template.qmd in the data/ folder to a new file named after the data set (e.g. data/my-data.qmd), fill in each section, and it will appear in the table below automatically."
+    "objectID": "data/hottest100.html#overview",
+    "href": "data/hottest100.html#overview",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Overview",
+    "text": "Overview\nThis data is scraped from Triple J’s 2025 survey and is made available in the R package hottest100."
   },
   {
-    "objectID": "data/index.html#data-sets",
-    "href": "data/index.html#data-sets",
-    "title": "Fresh and local data sets for teaching",
-    "section": "Data sets",
-    "text": "Data sets"
+    "objectID": "data/hottest100.html#getting-the-data",
+    "href": "data/hottest100.html#getting-the-data",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Getting the data",
+    "text": "Getting the data\n# remotes::install_github(\"katerobsau/hottest100\")\nlibrary(hottest100)"
+  },
+  {
+    "objectID": "data/hottest100.html#data-dictionary",
+    "href": "data/hottest100.html#data-dictionary",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#teaching-ideas",
+    "href": "data/hottest100.html#teaching-ideas",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#things-to-watch-out-for",
+    "href": "data/hottest100.html#things-to-watch-out-for",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#used-in",
+    "href": "data/hottest100.html#used-in",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "Used in",
+    "text": "Used in\n\nTODO"
+  },
+  {
+    "objectID": "data/hottest100.html#references",
+    "href": "data/hottest100.html#references",
+    "title": "Triple J’s Hottest 100 Australian songs",
+    "section": "References",
+    "text": "References\n\nTODO"
+  },
+  {
+    "objectID": "data/ozcrime.html",
+    "href": "data/ozcrime.html",
+    "title": "Australian crime: offenders",
+    "section": "",
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nozcrime R package, tidied from the ABS publication Recorded Crime – Offenders, 2024–25, with ANZSOC offence codes\n\n\nAccess\nR package, installed from GitHub\n\n\nLicence\nThe package is MIT licensed; ABS data are released under CC BY 4.0\n\n\nTime coverage\nFinancial years 2008–09 to 2024–25 (annual)\n\n\nSpatial coverage\nStates and territories; Australia for the age tables\n\n\nUpdate frequency\nThe ABS releases a new year each year; the package is in development\n\n\nSize\noffenders 6,732 rows; offenders_age 714 rows; offenders_age_offence 448 rows; ANZSOC lookups about 230 rows each\n\n\nFresh?\nYes, when the package is updated for each new ABS release\n\n\nLocal?\nOfficial Australian crime statistics, by state, which students can relate to news stories"
+  },
+  {
+    "objectID": "data/ozcrime.html#overview",
+    "href": "data/ozcrime.html#overview",
+    "title": "Australian crime: offenders",
+    "section": "Overview",
+    "text": "Overview\nozcrime is a NUMBATs package that turns ABS spreadsheet tables into tidy data. Each row counts the offenders that police proceeded against in a year, not the number of crimes or victims. An offender is counted once per year in each state, under their most serious (principal) offence. Offences are grouped using the Australian and New Zealand Standard Offence Classification (ANZSOC).\nThe data keep the ABS footnotes. Each offenders table is an abs_table: a tibble that also stores the table’s title, source and footnotes, and records which rows and columns each footnote applies to. This makes it a good data set for teaching that official statistics come with caveats, and for practising reading and acting on them."
+  },
+  {
+    "objectID": "data/ozcrime.html#getting-the-data",
+    "href": "data/ozcrime.html#getting-the-data",
+    "title": "Australian crime: offenders",
+    "section": "Getting the data",
+    "text": "Getting the data\n# install.packages(\"pak\")\npak::pak(\"numbats/ozcrime\")\nlibrary(ozcrime)\n\noffenders\nshow_notes(offenders)                     # footnotes as a tibble\nprint(offenders_age, show_notes = TRUE)   # footnote markers alongside the data\nozcrime uses the S7 package. If it was updated while installing ozcrime, restart R before loading it."
+  },
+  {
+    "objectID": "data/ozcrime.html#data-dictionary",
+    "href": "data/ozcrime.html#data-dictionary",
+    "title": "Australian crime: offenders",
+    "section": "Data dictionary",
+    "text": "Data dictionary\n\noffenders: by principal offence, sex and state (6,732 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nyear\ninteger\nFirst calendar year of the financial year, e.g. 2008 for 2008–09.\n\n\nstate\nfactor\nState or territory, in standard ABS order (New South Wales to Australian Capital Territory).\n\n\nsex\nfactor\nMales, Females or Persons. Persons includes offenders of unknown sex.\n\n\ndivision\ncharacter\nTwo-digit ANZSOC division code, e.g. \"01\" (NA for Fare evasion and Total).\n\n\noffence\ncharacter\nPrincipal offence: 15 ANZSOC divisions (e.g. Homicide and related offences, Theft, Illicit drug offences), plus Fare evasion and Total.\n\n\nnumber\ninteger\nNumber of offenders (NA where not published).\n\n\nrate\nnumeric\nOffenders per 100,000 people aged 10 and over, of that sex, in that state (NA where not published).\n\n\n\n\n\noffenders_age: by age and sex, Australia (714 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nyear\ninteger\nFirst year of the financial year.\n\n\nsex\nfactor\nMales, Females or Persons.\n\n\nage\nfactor\nAge group: 10-14, 15-17, 18-19, then 5-year groups to 60-64, 65+, and Total.\n\n\nnumber\ninteger\nNumber of offenders.\n\n\nrate\nnumeric\nOffenders per 100,000 people of that sex and age group.\n\n\n\n\n\noffenders_age_offence: by principal offence and age, Australia, 2023–24 and 2024–25 (448 rows)\nColumns year, age, division, offence, number and rate, defined as above.\n\n\nanzsoc_codes_2023 and anzsoc_codes_2011: offence classification lookups\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\ncode\ncharacter\nFour-digit offence group code, with leading zeros, e.g. \"0110\".\n\n\ndivision, subdivision, group\ncharacter\nNames of the division, subdivision and group, e.g. Homicide, Murder, Murder.\n\n\ncode_2011 / code_2023\ncharacter\nMatching code in the other edition of ANZSOC. One row per match, so a group can appear more than once; NA where there’s no match."
+  },
+  {
+    "objectID": "data/ozcrime.html#teaching-ideas",
+    "href": "data/ozcrime.html#teaching-ideas",
+    "title": "Australian crime: offenders",
+    "section": "Teaching ideas",
+    "text": "Teaching ideas\n\nReading the footnotes: before any analysis, have students list the footnotes that affect their question (show_notes()), and decide what to do about each one. For example, NSW and Victoria may have counted some offenders under assault (division 02) that belong under harassment (division 05), and fare evasion moved out of theft in different years in different states.\nCounts versus rates: compare states by number and by rate, and discuss why the rankings differ. Show that rates can’t be added across states, but counts can.\nTime series: trends in offending by offence type and state, including the effects of COVID-19 lockdowns in 2020–21 and changes in policing (e.g. drug offences).\nAge and sex: how offending rates change with age (and how this differs by sex), and how the age profile has changed since 2008–09.\nTidying data: compare the tidy tables with the original ABS spreadsheets, and the data-raw scripts that convert them, as an example of turning presentation tables into tidy data.\nClassifications: use the ANZSOC lookups to explain how offences are grouped, and what changed between the 2011 and 2023 editions."
+  },
+  {
+    "objectID": "data/ozcrime.html#things-to-watch-out-for",
+    "href": "data/ozcrime.html#things-to-watch-out-for",
+    "title": "Australian crime: offenders",
+    "section": "Things to watch out for",
+    "text": "Things to watch out for\n\nOffenders, not offences: each person is counted once a year in each state, under their most serious offence. Less serious offences committed by the same person are not counted, and the counts are only of offenders police proceeded against, not all crime.\nPersons is not Males + Females: it also includes offenders of unknown sex. The data record sex only as male or female, which is worth discussing given the site’s data philosophy.\nTotals rows are included: offence == \"Total\", age == \"Total\" and sex == \"Persons\" are all totals, so filter them out before summing, or you’ll double count.\nRandom adjustment: the ABS randomly adjusts cells to protect confidentiality, so components may not add exactly to totals, and Australian totals differ slightly from the sum of the states.\nBreaks in series: many footnotes record changes in how states count offenders. NSW 2024–25 data by sex may not be comparable to earlier years. Check show_notes() before comparing years or states.\nExcluded offences: traffic offences (ANZSOC division 14), dangerous or negligent operation of a vehicle (041) and breach of bail (1523) are excluded, so division 14 doesn’t appear.\nNot published: 69 number and rate values are NA (marked “np” by the ABS), and fare evasion is shown only for NSW, Victoria, Queensland and South Australia.\nOffence names differ between tables: offenders uses (abbreviated) names such as Homicide and related offences, while anzsoc_codes_2023 uses Homicide. Join on the division code (the first two digits of code), not the name.\nyear is the start of the financial year, so 2024 means July 2024 to June 2025.\nabs_table objects: the footnotes are kept by filter() and mutate(), but dropped by summarise() and as.data.frame(), so check the notes before aggregating.\nSensitive topic: crime statistics can reinforce stereotypes about places or groups. Encourage students to think about what the data measure (police activity as well as offending) before drawing conclusions."
+  },
+  {
+    "objectID": "data/ozcrime.html#used-in",
+    "href": "data/ozcrime.html#used-in",
+    "title": "Australian crime: offenders",
+    "section": "Used in",
+    "text": "Used in\n\nStarted from OceaniaR 2026 issue #11."
+  },
+  {
+    "objectID": "data/ozcrime.html#references",
+    "href": "data/ozcrime.html#references",
+    "title": "Australian crime: offenders",
+    "section": "References",
+    "text": "References\n\nGoldie, J., Harrap, B., Hyndman, R., Kar, F., Lydeamore, M., Sidhu, J. and Tierney, N. ozcrime: Tidy Australian Crime Data. R package. https://numbats.github.io/ozcrime/\nAustralian Bureau of Statistics. Recorded Crime – Offenders, 2024–25. https://www.abs.gov.au/statistics/people/crime-and-justice/recorded-crime-offenders/2024-25\nAustralian Bureau of Statistics. Australian and New Zealand Standard Offence Classification (ANZSOC), 2023."
   },
   {
     "objectID": "data/tourism.html",

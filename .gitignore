@@ -39,3 +39,6 @@ Temporary Items
 
 **/*.quarto_ipynb
 .positai
+
+# Raw downloads for the fuel and traffic data
+data/fuel-traffic/raw/

@@ -109,12 +109,14 @@
     "items": [
       "/data/afl.html",
       "/data/air-quality.html",
+      "/data/ozcrime.html",
       "/data/auflights.html",
       "/data/tourism.html",
       "/data/bushfires.html",
       "/data/cricket.html",
       "/data/ecotourism.html",
       "/data/pedestrian.html",
+      "/data/fuel-traffic.html",
       "/data/ala-occurrence.html",
       "/data/hottest100.html"
     ]

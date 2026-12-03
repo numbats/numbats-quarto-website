@@ -1,5 +1,5 @@
 ---
-title: "Ecotourism:"
+title: "Ecotourism"
 description: "Linked tables of wildlife occurrences, monthly domestic tourism trips by region, and daily weather, for practising joins."
 categories: [ecology, tourism, spatial, time series, R package]
 access: "R package"

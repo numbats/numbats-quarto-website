@@ -1,0 +1,103 @@
+station_key,station_id,name,road_name,road_type,lanes,suburb,lga,postcode,rms_region,device_type,permanent,latitude,longitude
+15154104,7270,"Lane Cove Road, South of Coxs Road",Lane Cove Road,Arterial Road,TwoOrMoreLanes,North Ryde,Ryde,2113,Sydney,Tirtl,TRUE,-33.793304,151.119659
+15154105,T0242,"Mitchell Highway, East of Pangee Street",Mitchell Highway,Primary Road,TwoOrMoreLanes,Nyngan,Bogan,2825,Western,Tirtl,TRUE,-31.568602,147.209
+15168302,6105,"Great Western Highway, West of Curly Dick Road",Great Western Highway,Primary Road,TwoOrMoreLanes,Meadow Flat,Lithgow,2795,Western,Tirtl,TRUE,-33.437302,149.929047
+15175629,6107,"Sydney Road, East of Ceramic Avenue",Sydney Road,Primary Road,TwoOrMoreLanes,Raglan,Bathurst Regional,2795,Western,Tirtl,TRUE,-33.424236,149.665482
+15175635,6124,"Macleay Valley Way, South of South Street",Macleay Valley Way,Arterial Road,TwoOrMoreLanes,South Kempsey,Kempsey,2440,Northern,Tirtl,TRUE,-31.105118,152.831375
+15175636,6126,"Pacific Highway, North of Glen Ewan Road",Pacific Highway,Primary Road,TwoOrMoreLanes,Blackmans Point,Port Macquarie-Hastings,2444,Northern,Tirtl,TRUE,-31.40626,152.820175
+15216016,6145,"Newell Highway, North of Paintmine Road",Newell Highway,Primary Road,TwoOrMoreLanes,Eumungerie,Dubbo,2822,Western,Tirtl,TRUE,-31.995474,148.579636
+15216017,6146,"Newell Highway, South of Balladoran Railway Road",Newell Highway,Primary Road,TwoOrMoreLanes,Gilgandra,Gilgandra,2827,Western,Tirtl,TRUE,-31.748741,148.641037
+15216018,6147,"Newell Highway, South of Balladoran Railway Road",Newell Highway,Primary Road,TwoOrMoreLanes,Gilgandra,Gilgandra,2827,Western,Tirtl,TRUE,-31.74824,148.641083
+15216019,6148,"Newell Highway, North of Paintmine Road",Newell Highway,Primary Road,TwoOrMoreLanes,Eumungerie,Dubbo,2822,Western,Tirtl,TRUE,-31.995008,148.579727
+15216020,6149,"Newell Highway, South of Back Tomingley Road",Newell Highway,Primary Road,TwoOrMoreLanes,Tomingley,Narromine,2869,Western,Tirtl,TRUE,-32.657825,148.199264
+15252009,6167,"Oxley Highway, East of Wilkinson Road",Oxley Highway,Primary Road,TwoOrMoreLanes,Gunnedah,Gunnedah,2380,Northern,Tirtl,TRUE,-30.979286,150.307693
+15252010,6168,"Oxley Highway, South of Bowlers Lane",Oxley Highway,Primary Road,TwoOrMoreLanes,Westdale,Tamworth Regional,2340,Northern,Tirtl,TRUE,-31.063797,150.833038
+15252024,6194,"Oxley Highway, North of Bective Reserve Road",Oxley Highway,Primary Road,TwoOrMoreLanes,Bective,Tamworth Regional,2340,Northern,Tirtl,TRUE,-30.984961,150.768204
+15252025,6196,"Pacific Highway, West of Whistlers Lane",Pacific Highway,Primary Road,TwoOrMoreLanes,Verges Creek,Kempsey,2440,Northern,Tirtl,TRUE,-31.08548,152.871231
+15252028,7112,"Silverwater Road, South of Western Motorway",Silverwater Road,Arterial Road,TwoOrMoreLanes,Auburn,Auburn,2144,Sydney,Tirtl,TRUE,-33.843338,151.043411
+15252035,7274,"Great Western Highway, West of Carlisle Avenue",Great Western Highway,Primary Road,TwoOrMoreLanes,Minchinbury,Blacktown,2770,Sydney,Tirtl,TRUE,-33.779202,150.814102
+15286001,7121,"South Dowling Street, South of Eastern Distributor",South Dowling Street,Arterial Road,TwoOrMoreLanes,Surry Hills,Sydney,2010,Sydney,Tirtl,TRUE,-33.886032,151.218079
+15286002,7126,"Kingsway, West of Port Hacking Road",Kingsway,Arterial Road,TwoOrMoreLanes,Miranda,Sutherland,2228,Sydney,Tirtl,TRUE,-34.035271,151.113007
+15286003,7132,"Princes Highway, South of The Seven Ways",Princes Highway,Primary Road,TwoOrMoreLanes,Rockdale,Rockdale,2216,Sydney,Tirtl,TRUE,-33.953056,151.137482
+15286007,7150,"Showground Road, East of Victoria Avenue",Showground Road,Arterial Road,OneLane,Castle Hill,The Hills,2154,Sydney,Tirtl,TRUE,-33.724922,150.977127
+15286008,7153,"Olympic Drive, South of Vaughan Street",Olympic Drive,Arterial Road,TwoOrMoreLanes,Lidcombe,Auburn,2141,Sydney,Tirtl,TRUE,-33.8651123046875,151.041610717773
+15286009,7159,"Cambridge Street, North of Joseph Street",Cambridge Street,Primary Road,TwoOrMoreLanes,Canley Heights,Fairfield,2166,Sydney,Tirtl,TRUE,-33.888157,150.922974
+15286010,7161,"Pennant Hills Road, East of Beecroft Road",Pennant Hills Road,Primary Road,TwoOrMoreLanes,Pennant Hills,Hornsby,2120,Sydney,Tirtl,TRUE,-33.740406,151.060989
+15286011,7162,"Kingsway, East of Gannons Road",Kingsway,Arterial Road,TwoOrMoreLanes,Woolooware,Sutherland,2230,Sydney,Tirtl,TRUE,-34.045811,151.133041
+15286012,7163,"Victoria Road, North of Evans Street",Victoria Road,Motorway,OneLane,Rozelle,Leichhardt,2039,Sydney,Tirtl,TRUE,-33.865181,151.171997
+15286013,7164,"Great Western Highway, West of Station Street",Great Western Highway,Primary Road,TwoOrMoreLanes,South Wentworthville,Holroyd,2145,Sydney,Tirtl,TRUE,-33.81562,150.969238
+15286014,7168,"Great Western Highway, East of Reservoir Road",Great Western Highway,Primary Road,TwoOrMoreLanes,Blacktown,Blacktown,2148,Sydney,Tirtl,TRUE,-33.798195,150.897125
+15286015,7217,"Princes Highway, East of Five Islands Road",Princes Highway,Primary Road,TwoOrMoreLanes,Unanderra,Wollongong,2526,Southern,Tirtl,TRUE,-34.449482,150.849564
+15286016,7220,"Windang Road, South of Boronia Avenue",Windang Road,Local Road,TwoOrMoreLanes,Windang,Wollongong,2528,Southern,Tirtl,TRUE,-34.5301895141602,150.869140625
+15334001,7248,"Stacey Street, South of Hume Highway",Stacey Street,Arterial Road,TwoOrMoreLanes,Bankstown,Bankstown,2200,Sydney,Tirtl,TRUE,-33.906151,151.040207
+15334002,7251,"City-West Link Road, East of James Street",City-West Link Road,Arterial Road,TwoOrMoreLanes,Lilyfield,Leichhardt,2040,Sydney,Tirtl,TRUE,-33.874916,151.155319
+15334003,7272,"Edgar Street, North of Marion Street",Edgar Street,Distributor Road,TwoOrMoreLanes,Bankstown,Bankstown,2200,Sydney,Tirtl,TRUE,-33.916008,151.014008
+15334004,7275,"Georges River Road, West of Croydon Avenue",Georges River Road,Arterial Road,TwoOrMoreLanes,Croydon Park,Burwood,2133,Sydney,Tirtl,TRUE,-33.894714,151.110962
+15334005,7289,"Thomas Street, East of Metcalfe Street",Thomas Street,Local Road,TwoOrMoreLanes,Wallsend,Newcastle,2287,Hunter,Tirtl,TRUE,-32.906013,151.671356
+15334006,9827,"Pittwater Road, South of Devitt Street",Pittwater Road,Arterial Road,TwoOrMoreLanes,Narrabeen,Warringah,2101,Sydney,Tirtl,TRUE,-33.719955,151.298111
+15334011,HEX1,"Hunter Expressway, East of Sawyers Gully Road",Hunter Expressway,Motorway,TwoOrMoreLanes,Sawyers Gully,Cessnock,2326,Hunter,Tirtl,TRUE,-32.771721,151.452652
+15334014,T0085,"Galston Road, West of Montview Parade",Galston Road,Arterial Road,TwoOrMoreLanes,Hornsby Heights,Hornsby,2077,Sydney,Tirtl,TRUE,-33.665455,151.090271
+15334016,T0231,"Victoria Road, West of Burns Bay Road",Victoria Road,Arterial Road,TwoOrMoreLanes,Huntleys Point,Hunters Hill,2111,Sydney,Tirtl,TRUE,-33.838615,151.143753
+15334029,T0337,"Galston Road, West of Calderwood Road",Galston Road,Arterial Road,TwoOrMoreLanes,Galston,Hornsby,2159,Sydney,Tirtl,TRUE,-33.654926,151.060974
+15334030,T0342,"Galston Road, East of Calderwood Road",Galston Road,Arterial Road,TwoOrMoreLanes,Galston,Hornsby,2159,Sydney,Tirtl,TRUE,-33.65556,151.063828
+15334031,T0345,"Galston Road, South of Clarinda Street",Galston Road,Arterial Road,OneLane,Hornsby,Hornsby,2077,Sydney,Tirtl,TRUE,-33.689632,151.097748
+15334032,T0384,"Bells Line Of Road, East of Sandham Road",Bells Line Of Road,Arterial Road,TwoOrMoreLanes,Bell,Blue Mountains,2786,Sydney,Tirtl,TRUE,-33.511532,150.284225
+15370001,7139,"New South Head Road, East of Mclachlan Avenue",New South Head Road,Arterial Road,TwoOrMoreLanes,Darlinghurst,Sydney,2010,Sydney,Tirtl,TRUE,-33.876884,151.228683
+15648001,7179,"Jersey Road, North of Old Prospect Road",Jersey Road,Local Road,TwoOrMoreLanes,South Wentworthville,Holroyd,2145,Sydney,Tirtl,TRUE,-33.817272,150.962784
+15648002,9849,"The Boulevarde, North of Torrington Road",The Boulevarde,Local Road,TwoOrMoreLanes,Strathfield,Strathfield,2135,Sydney,Tirtl,TRUE,-33.877975,151.093185
+15828001,7184,"Ryde Road, South of Lady Game Drive",Ryde Road,Arterial Road,TwoOrMoreLanes,West Pymble,Ku-Ring-Gai,2073,Sydney,Tirtl,TRUE,-33.772957,151.135391
+15828004,7216,"Gladstone Avenue, South of Crown Street",Gladstone Avenue,Distributor Road,TwoOrMoreLanes,Wollongong,Wollongong,2500,Southern,Tirtl,TRUE,-34.425961,150.887421
+15828005,9658,"Pennant Hills Road, East of Masons Drive",Pennant Hills Road,Primary Road,TwoOrMoreLanes,Oatlands,The Hills,2117,Sydney,Tirtl,TRUE,-33.79353,151.018829
+15828018,T0494,"Jaorimin Road, North of Brayton Road",Jaorimin Road,Sub-Arterial Road,OneLane,Marulan,Goulburn Mulwaree,2579,Southern,Tirtl,TRUE,-34.690311,149.999191
+15934006,T0294,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.615574,150.272995
+15934007,T0295,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.615974,150.273331
+15934009,T0297,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.618145,150.274261
+15934010,T0298,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.617626,150.274033
+15934011,T0299,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.616905,150.273621
+15934014,T0482,"Pacific Highway, West of Twelve Mile Creek Road",Pacific Highway,Primary Road,TwoOrMoreLanes,Twelve Mile Creek,Port Stephens,2324,Hunter,Tirtl,TRUE,-32.655415,151.853134
+15934015,T0485,"Great Western Highway, South of Carawatha Road",Great Western Highway Hvcs,Primary Road,TwoOrMoreLanes,Blackheath,Blue Mountains,2785,Sydney,Tirtl,TRUE,-33.616264,150.273102
+16294003,T0290,"Pacific Motorway, East of Pacific Highway",Pacific Motorway Hvcs,Motorway,TwoOrMoreLanes,Mount White,Gosford,2250,Hunter,Tirtl,TRUE,-33.454796,151.205872
+17126147,6152,"Newell Highway, South of Back Tomingley West Road",Newell Highway,Primary Road,TwoOrMoreLanes,Tomingley,Narromine,2869,Western,Tirtl,TRUE,-32.657585,148.199356
+17126148,6197,"Pacific Highway, West of Inches Road",Pacific Highway,Primary Road,TwoOrMoreLanes,Verges Creek,Kempsey,2440,Northern,Tirtl,TRUE,-31.08506,152.872116
+17126149,7120,"South Dowling Street, South of Fitzroy Street",South Dowling Street,Arterial Road,TwoOrMoreLanes,Surry Hills,Sydney,2010,Sydney,Tirtl,TRUE,-33.886311,151.217911
+56602,100001,"Cambridge Street, North of Carre Avenue",Cambridge Street,Primary Road,TwoOrMoreLanes,Canley Heights,Fairfield,2166,Sydney,Tirtl,TRUE,-33.878181,150.924942
+56606,10011,"New South Head Road, East of Bayswater Road",New South Head Road,Arterial Road,TwoOrMoreLanes,Edgecliff,Woollahra,2027,Sydney,Tirtl,TRUE,-33.876652,151.230606
+56762,23067,"Marsh Street, South of Rockwell Avenue",Marsh Street,Local Road,TwoOrMoreLanes,Arncliffe,Rockdale,2205,Sydney,Excel Ll,TRUE,-33.934475,151.15831
+56841,29005,"Concord Road, North of Llewellyn Street",Concord Road,Arterial Road,TwoOrMoreLanes,Rhodes,Canada Bay,2138,Sydney,Tirtl,TRUE,-33.824696,151.093216
+56888,34016,"Condamine Street, South of Sloane Crescent",Condamine Street,Arterial Road,TwoOrMoreLanes,Manly Vale,Warringah,2093,Sydney,Excel Ll,TRUE,-33.778187,151.267136
+57005,47024,"Parramatta Road, West of Junction Street",Parramatta Road,Primary Road,TwoOrMoreLanes,Auburn,Auburn,2144,Sydney,Tirtl,TRUE,-33.83889,151.029022
+57050,50234,"Victoria Road, West of Myrtle Street",Victoria Road,Local Road,TwoOrMoreLanes,Rydalmere,Parramatta,2116,Sydney,Excel Lpl,TRUE,-33.812046,151.039719
+57051,50240,"Briens Road, East of Old Windsor Road",Briens Road,Distributor Road,TwoOrMoreLanes,Northmead,Parramatta,2152,Sydney,Tirtl,TRUE,-33.796436,150.987595
+57052,50250,"Hart Drive, East of Mahony Road",Hart Drive,Primary Road,TwoOrMoreLanes,Constitution Hill,Parramatta,2145,Sydney,Excel Lpl,TRUE,-33.797592,150.975433
+57053,50260,"Silverwater Road, North of River Road",Silverwater Road,Arterial Road,TwoOrMoreLanes,Rydalmere,Parramatta,2116,Sydney,Tirtl,TRUE,-33.819763,151.05188
+57096,51235,"Victoria Road, East of Belmore Street",Victoria Road,Arterial Road,TwoOrMoreLanes,Ryde,Ryde,2112,Sydney,Tirtl,TRUE,-33.81551,151.101105
+57104,53003,"Pacific Highway, East of Blytheswood Avenue",Pacific Highway,Primary Road,TwoOrMoreLanes,Warrawee,Ku-Ring-Gai,2074,Sydney,Tirtl,TRUE,-33.729225,151.122208
+57105,53004,"Pacific Highway, North of Mcintyre Street",Pacific Highway,Primary Road,TwoOrMoreLanes,Gordon,Ku-Ring-Gai,2072,Sydney,Tirtl,TRUE,-33.75317,151.151077
+57140,55049,"Pittwater Road, North of Jenkins Street",Pittwater Road,Arterial Road,TwoOrMoreLanes,Collaroy,Warringah,2097,Sydney,Tirtl,TRUE,-33.729507,151.30011
+57160,57025,"Forest Way, East of Neridah Avenue",Forest Way,Arterial Road,TwoOrMoreLanes,Belrose,Warringah,2085,Sydney,Excel Lpl,TRUE,-33.725773,151.219788
+57257,66249,"Fairfield Street, East of Cockburn Crescent",Fairfield Street,Distributor Road,TwoOrMoreLanes,Fairfield East,Fairfield,2165,Sydney,Tirtl,TRUE,-33.869324,150.963486
+57268,68025,"Great Western Highway, East of Liverpool-Parramatta Transitway",Great Western Highway,Primary Road,TwoOrMoreLanes,South Wentworthville,Holroyd,2145,Sydney,Tirtl,TRUE,-33.816696,150.976623
+57368,72027,"Windsor Road, North of Hambledon Avenue",Windsor Road,Arterial Road,TwoOrMoreLanes,Baulkham Hills,The Hills,2153,Sydney,Tirtl,TRUE,-33.740467,150.984421
+57439,74228,"New Line Road, South of Tennyson Close",New Line Road,Distributor Road,TwoOrMoreLanes,Cherrybrook,Hornsby,2126,Sydney,Tirtl,TRUE,-33.723019,151.036606
+57440,74229,"Beecroft Road, North of Old Beecroft Road",Beecroft Road,Arterial Road,TwoOrMoreLanes,Cheltenham,Hornsby,2119,Sydney,Excel Lpl,TRUE,-33.760658,151.07962
+57441,74230,"Pennant Hills Road, West of Terra Street",Pennant Hills Road,Primary Road,TwoOrMoreLanes,Thornleigh,Hornsby,2120,Sydney,Excel Pp,TRUE,-33.724735,151.086151
+58870,F3FWY001,"Pacific Motorway, North of Curtin Avenue",Pacific Motorway,Motorway,TwoOrMoreLanes,North Wahroonga,Ku-Ring-Gai,2076,Sydney,Tirtl,TRUE,-33.694206,151.121323
+58871,F3FWY002,"Pacific Motorway, West of Belair Place",Pacific Motorway,Motorway,TwoOrMoreLanes,Mount Kuring-Gai,Hornsby,2080,Sydney,Tirtl,TRUE,-33.651676,151.137741
+58872,F3FWY003,"Pacific Motorway, West of Peat Street",Pacific Motorway,Motorway,TwoOrMoreLanes,Cowan,Hornsby,2081,Sydney,Tirtl,TRUE,-33.560299,151.192551
+58873,F3FWY004,"Pacific Motorway, North of Cheero Point Road",Pacific Motorway,Motorway,TwoOrMoreLanes,Bar Point,Gosford,2083,Hunter,Tirtl,TRUE,-33.496265,151.187408
+58874,F3FWY005,"Pacific Motorway, West of Peats Ridge Road",Pacific Motorway,Motorway,TwoOrMoreLanes,Calga,Gosford,2250,Hunter,Tirtl,TRUE,-33.429348,151.22467
+58875,F3FWY006,"Pacific Motorway, East of Reeves Street",Pacific Motorway,Motorway,TwoOrMoreLanes,Somersby,Gosford,2250,Hunter,Tirtl,TRUE,-33.395744,151.297058
+58877,HHW005,"Hume Highway, North of Paynes Road",Hume Highway,Primary Road,TwoOrMoreLanes,Bookham,Yass Valley,2582,South West,Tirtl,TRUE,-34.786289,148.703384
+58878,HHW006,"Hume Highway, West of Yass Valley Way",Hume Highway,Primary Road,TwoOrMoreLanes,Manton,Yass Valley,2582,South West,Tirtl,TRUE,-34.836449,149.007996
+58881,MOHVCS,"Princes Motorway, West of New Mt Pleasant Road",Mount Ousley Road Hvcs,Primary Road,TwoOrMoreLanes,Mount Keira,Wollongong,2500,Southern,Tirtl,TRUE,-34.390652,150.858108
+58883,MUB001,"Melbourne Street, East of Lewis Street",Melbourne Street,Arterial Road,TwoOrMoreLanes,Mulwala,Corowa,2647,South West,Tirtl,TRUE,-36.003071,146.003235
+58886,NNGSTC,"Mitchell Highway, East of Pangee Street",Mitchell Highway,Primary Road,TwoOrMoreLanes,Nyngan,Bogan,2825,Western,Tirtl,TRUE,-31.568691,147.209168
+99990001,T0274-PR,"Hume Highway, East of George Street",Hume Highway,Primary Road,TwoOrMoreLanes,Marulan,Goulburn Mulwaree,2579,Southern,Tirtl,TRUE,-34.704567,150.014954
+99990003,7119-PR,"Hawkesbury Road, East of Great Western Highway",Hawkesbury Road,Distributor Road,TwoOrMoreLanes,Merrylands,Holroyd,2160,Sydney,Tirtl,TRUE,-33.817974,150.981827
+99990004,7123-PR,"Pages Road, North of Great Western Highway",Pages Road,Distributor Road,TwoOrMoreLanes,St Marys,Penrith,2760,Sydney,Tirtl,TRUE,-33.769588,150.768738
+99990005,6119-PR,"Pacific Highway, East of Pipeclay Creek Road",Pacific Highway,Primary Road,TwoOrMoreLanes,Nabiac,Greater Taree,2312,Hunter,Tirtl,TRUE,-32.088028,152.405975
+99990006,6120-PR,"Pacific Highway, North of Jack Wards Road",Pacific Highway,Primary Road,TwoOrMoreLanes,Kiwarrak,Greater Taree,2430,Hunter,Tirtl,TRUE,-31.968466,152.463989
+99990010,9836-PR,"Victoria Road, East of Cressy Road",Victoria Road,Arterial Road,TwoOrMoreLanes,Ryde,Ryde,2112,Sydney,Tirtl,TRUE,-33.819687,151.117416
+99990013,9834-PR,"Kingsway, South of Sylvania Road",Kingsway,Arterial Road,TwoOrMoreLanes,Miranda,Sutherland,2228,Sydney,Tirtl,TRUE,-34.033203,151.092529
+99990014,T0479-PR,"Pacific Motorway, East of Pacific Highway",Pacific Motorway,Motorway,TwoOrMoreLanes,Mount White,Gosford,2250,Hunter,Tirtl,TRUE,-33.454525,151.206726
+99990015,HEXBUCHW-PR,"Hunter Expressway, South of John Renshaw Drive",Hunter Expressway,Motorway,TwoOrMoreLanes,Buchanan,Cessnock,2323,Hunter,Tirtl,TRUE,-32.835659,151.538528

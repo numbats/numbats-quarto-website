@@ -1,9 +1,12 @@
 ---
 title: "Bushfires"
-description: "TODO: one-sentence description."
-categories: [environment, spatial]
-access: "TODO"
+description: "Ignitions of the 2019–2020 Victorian bushfires from satellite hotspots, with weather, vegetation, distance to roads and facilities, and predicted cause."
+categories: [environment, spatial, R package]
+access: "R package"
+image: images/bushfires.png
 date-modified: 2026-12-03
+resources:
+  - bushfires/bushfires_training.csv.gz
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -11,47 +14,118 @@ date-modified: 2026-12-03
 
 |                     |                                              |
 |---------------------|----------------------------------------------|
-| **Source**          | TODO |
-| **Access**          | TODO |
-| **Licence**         | TODO |
-| **Time coverage**   | TODO |
-| **Spatial coverage**| TODO |
-| **Update frequency**| TODO |
-| **Size**            | TODO |
-| **Fresh?**          | TODO |
-| **Local?**          | TODO |
+| **Source**          | `bushfires` data in the [mulgar](https://dicook.github.io/mulgar/) package, collated by Weihao (Patrick) Li for his Monash Honours thesis |
+| **Access**          | R package (`install.packages("mulgar")`) for 2019–20; CSV download from this page for the historical training data |
+| **Licence**         | mulgar is MIT licensed; the underlying data come from JAXA, the Bureau of Meteorology, OpenStreetMap and Victorian government sources, each with their own terms |
+| **Time coverage**   | 1 October 2019 to 28 March 2020 (the "Black Summer"), one row per ignition; historical training data 2000 to August 2019 |
+| **Spatial coverage**| Victoria |
+| **Update frequency**| Static |
+| **Size**            | 2019–20: 1,021 rows, 60 columns, no missing values. Training: 17,018 rows, 66 columns (4.4 MB compressed) |
+| **Fresh?**          | No, but the [spotoroo](https://tengmcing.github.io/spotoroo/) package can cluster new satellite hotspot data into ignitions for a later fire season |
+| **Local?**          | The 2019–20 fires had a huge impact on Victoria, and many students will remember the smoke |
 
 :::
 
 ## Overview
 
-TODO
+Each row is a fire ignition, found by clustering hotspots detected by the Himawari-8 satellite over space and time with the [spotoroo](https://tengmcing.github.io/spotoroo/) package. Each ignition has the weather on that day and averaged over earlier periods (rainfall, solar exposure, temperature, wind), the vegetation at the site, and its distance to the nearest road, CFA station and campsite. The `cause` of each ignition (lightning, accident, arson or planned burn) was **predicted** by a model trained on historical CFA fire origin records.
+
+The primary teaching use is classification: can the weather and distance to human activity explain the cause of a fire? It is a hard, imbalanced problem with many correlated predictors, which makes it good for discussing model choice, class imbalance, and the limits of what the data can tell us.
 
 ## Getting the data
 
 ```r
-# TODO
+# install.packages("mulgar")
+library(mulgar)
+data(bushfires)
 ```
+
+The sources are listed in the [mulgar book data appendix](https://dicook.github.io/mulgar_book/A2-data.html), and the code is in the [bushfire-paper repository](https://github.com/TengMCing/bushfire-paper).
+
+### Historical training data
+
+The model that predicted `cause` in the 2019–20 data was trained on 17,018 historical fire ignitions in Victoria (2000 to August 2019) with causes recorded by fire investigators, and the same weather, vegetation and distance variables. We keep a copy here:
+
+```r
+library(readr)
+training <- read_csv("https://numbat.space/data/bushfires/bushfires_training.csv.gz")
+```
+
+The first 60 columns have the same names and order as `mulgar::bushfires`, so a model fitted to `training` can be used directly to predict the 2019–20 ignitions. The file was made from `training.csv` in the [thesis repository](https://github.com/TengMCing/bushfire-paper/tree/master/thesis/data) by [`prepare_training.R`](https://github.com/numbats/numbats-quarto-website/blob/main/data/bushfires/prepare_training.R), which renames the date and cause columns and adds the log distances.
 
 ## Data dictionary
 
 | variable | class | description |
 |----------|-------|-------------|
-| TODO     |       |             |
+| `id` | numeric | Ignition ID. |
+| `lon`, `lat` | numeric | Location of the ignition. |
+| `time` | Date | Date of the ignition. |
+| `FOR_CODE` | numeric | Forest type code. |
+| `FOR_TYPE` | character | Forest type (18 types), e.g. `Eucalypt Medium Woodland`. |
+| `FOR_CAT` | character | Forest category: `Native forest`, `Non forest`, `Commercial plantation`, `Other forest`. |
+| `COVER`, `HEIGHT` | numeric | Forest canopy cover and height classes, 1–6; 6 means not forest. |
+| `FOREST` | numeric | 1 if forest, 0 if not. |
+| `rf` | numeric | Rainfall on the day (mm). |
+| `arf7`, `arf14`, ..., `arf720` | numeric | Average daily rainfall over the previous 7, 14, 28, 60, 90, 180, 360 and 720 days. |
+| `se`, `ase7`, ..., `ase720` | numeric | Solar exposure on the day, and averaged over the same periods. |
+| `maxt`, `amaxt7`, ..., `amaxt720` | numeric | Maximum temperature (°C) on the day, and averaged over the same periods. |
+| `mint`, `amint7`, ..., `amint720` | numeric | Minimum temperature (°C) on the day, and averaged over the same periods. |
+| `ws` | numeric | Average wind speed on the day. |
+| `aws_m0`, `aws_m1`, ..., `aws_m24` | numeric | Average wind speed over the current month and the previous 1, 3, 6, 12 and 24 months. |
+| `dist_road`, `dist_cfa`, `dist_camp` | numeric | Distance (m) to the nearest road, CFA station and recreation campsite. |
+| `log_dist_road`, `log_dist_cfa`, `log_dist_camp` | numeric | Natural log of the distances. |
+| `cause` | character | **Predicted** cause: `lightning` (837), `accident` (138), `arson` (37), `burning_off` (9). |
+
+### Extra columns in the training data
+
+In the training data `time` is the date the fire started, and `cause` is the **recorded** cause, grouped from the fire investigators' `CAUSE` into six classes. The data also has these columns:
+
+| variable | class | description |
+|----------|-------|-------------|
+| `cause` | character | `accidental_human` (5,631: e.g. campfires, vehicles, machinery), `lightning` (4,512), `other` (2,997: unknown, power lines, trains, missing), `arson` (2,398), `burning_off_human` (1,343: e.g. stubble or windrow burns, prescribed burns, waste disposal), `relight` (137). |
+| `EVENTID` | numeric | Fire event ID in the Victorian fire origins data. |
+| `FIRE_NAME` | character | Name of the fire, usually the place. |
+| `FIRE_DIST` | character | Fire district. |
+| `FIRE_STAT` | character | Status of the fire, e.g. `SAFE`, `SAFE - FALSE ALARM` (45% missing). |
+| `FIRE_NUM` | numeric | Fire number within the district. |
+| `CAUSE` | character | Detailed cause as recorded, e.g. `CAMPFIRE, BARBEQUE`, `DELIBERATE LIGHTING (MALICIOUS)` (447 missing). |
 
 ## Teaching ideas
 
-- TODO
+- **Classification:** predict `cause` from the weather and distance variables with LDA, trees, random forests or SVMs, and compare the models. The [mulgar book](https://dicook.github.io/mulgar_book/) has exercises for each.
+- **Train on history, predict 2019–20:** fit models to the historical training data, then predict the causes of the 2019–20 ignitions and compare with the predicted `cause` in the mulgar data. Holding out the most recent years of the training data is a more realistic test than a random split, and the two data sets give a natural discussion of whether the past is a good guide to an extreme season.
+- **Recoding classes:** the training data has six cause groups but the 2019–20 data has four. Students have to decide how to match them (e.g. what to do with `other` and `relight`), and can regroup the detailed `CAUSE` themselves.
+- **Class imbalance:** 82% of ignitions are lightning and only 9 are planned burns. Compare overall accuracy with per-class error rates, and try resampling or class weights.
+- **Is the problem even possible?** Use a tour to look at whether the classes separate (e.g. lightning vs accident on `se`, `maxt`, `mint` and `log_dist_road`), before fitting any model.
+- **Dimension reduction:** the many lagged weather averages are highly correlated, so PCA is a natural step. How many components are needed?
+- **Transformations:** compare the raw and logged distances, and discuss why the log scale makes sense for "distance to human activity".
+- **Space and time:** map the ignitions by cause and by date, and compare the timing with the December–January peak of the fire season (361 ignitions in December 2019).
+- **Data provenance:** trace how a satellite hotspot becomes a row in this table, and discuss what has been estimated along the way.
 
 ## Things to watch out for
 
-- TODO
+- **`cause` is a model prediction, not an observed label.** It was predicted from historical CFA fire origin data, so models fitted to it are learning the earlier model's predictions. Any errors in that model are built into the "truth" here.
+- **Ignitions are estimated:** they come from clustering satellite hotspots, so the location and date of an ignition are approximate, and small or short fires may be missed.
+- **Strong correlation between predictors:** the lagged averages (e.g. `amaxt90`, `amaxt180`) are very similar to each other, so variable importance and coefficients are unstable.
+- **Duplicate information:** each distance appears both raw and logged, and `FOREST`, `COVER`, `HEIGHT` and `FOR_CAT` partly encode the same thing (all 309 non-forest sites have `COVER` and `HEIGHT` of 6). Choose one version before modelling, or the model will double count.
+- **Coded variables:** `FOR_CODE`, `COVER` and `HEIGHT` are numeric codes, not quantities, so treat them as categorical.
+- **Very imbalanced classes:** with only 9 `burning_off` cases, a model can be 82% accurate by predicting lightning every time.
+- **Some weather units are not documented** in the package (solar exposure is probably MJ/m², wind speed probably m/s).
+- **One season only:** results may not carry over to other years or regions.
+- **Training data classes don't match:** `accidental_human` and `burning_off_human` correspond to `accident` and `burning_off` in the 2019–20 data, and `other` (including unknown causes) and `relight` have no match.
+- **Missing values in the training data:** about 8% of the wind variables, small amounts of the vegetation and solar exposure variables, 447 `CAUSE` values (grouped into `other`), and 45% of `FIRE_STAT`. `FIRE_STAT` includes 141 false alarms, which you may want to remove.
+- **Training data is uneven over time:** between 212 and 1,859 ignitions a year, so a random split mixes very different seasons.
 
 ## Used in
 
-- TODO
+- Cook, D. and Laa, U. *Interactively exploring high-dimensional data and models in R*: exercises in the chapters on [PCA](https://dicook.github.io/mulgar_book/4-pca.html), [introduction to classification](https://dicook.github.io/mulgar_book/13-intro-class.html), [LDA](https://dicook.github.io/mulgar_book/14-lda.html) (to show unequal variance-covariance matrices between causes), [trees and forests](https://dicook.github.io/mulgar_book/15-forests.html) (imbalanced classification and the votes matrix) and [SVMs](https://dicook.github.io/mulgar_book/16-svm.html).
+- Weihao Li's Honours thesis, Monash University ([source on GitHub](https://github.com/TengMCing/bushfire-paper/tree/master/thesis)).
+- [VICfire Shiny app](https://ebsmonash.shinyapps.io/VICfire/) by Chang Liu ([code](https://github.com/timtam3/Bushfire/tree/master/VICfire)), for visually exploring the bushfire ignition data. It is a good starting point for students to explore the data before modelling, or an example of how to present model results to fire agencies and the public.
 
 ## References
 
-- TODO
-
+- Cook, D. and Laa, U. (2026). mulgar: Functions for Pre-Processing Data for Multivariate Data Visualisation using Tours. R package version 1.0.8. <https://dicook.github.io/mulgar/>
+- Data description and sources: [mulgar book, Appendix: Data](https://dicook.github.io/mulgar_book/A2-data.html)
+- Li, W. spotoroo: Spatiotemporal Clustering of Satellite Hot Spot Data. R package. <https://tengmcing.github.io/spotoroo/>
+- Li, W. bushfire-paper: code and data for the thesis and paper, including the training data. <https://github.com/TengMCing/bushfire-paper>
+- The historical causes come from the Victorian Government's [Fire origins - current and historical](https://discover.data.vic.gov.au/dataset/fire-origins-current-and-historical) data. The weather is from the Bureau of Meteorology, wind from CSIRO and ASOS, forest type from ABARES Forests of Australia (2018), roads from OpenStreetMap, and CFA stations and recreation sites from DataVic. These sources should be acknowledged when the data are used.

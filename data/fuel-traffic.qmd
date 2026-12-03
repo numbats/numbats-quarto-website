@@ -1,0 +1,162 @@
+---
+title: "NSW fuel prices (FuelCheck) and traffic"
+description: "Every fuel price change at NSW service stations, January–August 2026, with geocoded stations, postcode boundaries, and hourly traffic counts."
+categories: [transport, economics, spatial, time series, download]
+access: "download"
+image: images/fuel-traffic.png
+date-modified: 2026-12-03
+resources:
+  - fuel-traffic/fuel_prices.csv.gz
+  - fuel-traffic/fuel_stations.csv
+  - fuel-traffic/nsw_postcodes.gpkg
+  - fuel-traffic/traffic.csv.gz
+  - fuel-traffic/traffic_sensors.csv
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [NSW FuelCheck](https://www.fuelcheck.nsw.gov.au) price history, [Transport for NSW traffic counts](https://opendata.transport.nsw.gov.au/dataset/nsw-roads-traffic-volume-counts-api), [ABS 2021 Postal Areas](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files); station locations from [OpenStreetMap](https://www.openstreetmap.org); tidied by NUMBATs |
+| **Access**          | CSV and GeoPackage downloads from this page |
+| **Licence**         | Fuel, traffic and postcode data are CC BY 4.0 (NSW Government, ABS); station coordinates are © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/) |
+| **Time coverage**   | 1 January to 31 August 2026; fuel prices to the second, traffic by hour |
+| **Spatial coverage**| New South Wales: 2,457 service stations, 638 NSW and ACT postcodes, 262 traffic sensors (102 with locations) |
+| **Update frequency**| Static snapshot; FuelCheck and Transport for NSW publish new data monthly |
+| **Size**            | 879,762 price changes (5.6 MB); 164,681 sensor-days of traffic (6 MB) |
+| **Fresh?**          | Yes: new months of FuelCheck price history and traffic counts can be downloaded and processed with the [update script](https://github.com/numbats/numbats-quarto-website/blob/main/data/fuel-traffic/update_fuel_traffic.R) |
+| **Local?**          | Everyone buys fuel; 2026 saw large price changes from conflict-related supply pressure and fuel excise changes |
+
+:::
+
+## Overview
+
+NSW requires every service station to report each change in its fuel prices to [FuelCheck](https://www.fuelcheck.nsw.gov.au), which publishes them monthly. These files combine eight months of the price history for 2026, a year with large price changes. Each station has been geocoded, and postcode boundaries are included for maps. Hourly traffic counts from Transport for NSW sensors over the same period make it possible to ask whether driving changed when prices did.
+
+The data were prepared for the 2026 ETC5521 project, where groups chose a set of suburbs and asked where prices are higher or more volatile, whether traffic changed around major price events, and when roads are busiest.
+
+## Getting the data
+
+```r
+library(readr)
+library(dplyr)
+library(lubridate)
+base_url <- "https://numbat.space/data/fuel-traffic/"
+
+prices <- read_csv(paste0(base_url, "fuel_prices.csv.gz")) |>
+  mutate(datetime = force_tz(datetime, "Australia/Sydney"))
+stations <- read_csv(paste0(base_url, "fuel_stations.csv"))
+traffic <- read_csv(paste0(base_url, "traffic.csv.gz"),
+                    col_types = cols(station_key = "c"))
+sensors <- read_csv(paste0(base_url, "traffic_sensors.csv"),
+                    col_types = cols(station_key = "c"))
+
+# Postcode boundaries (sf)
+download.file(paste0(base_url, "nsw_postcodes.gpkg"), "nsw_postcodes.gpkg", mode = "wb")
+postcodes <- sf::st_read("nsw_postcodes.gpkg")
+```
+
+The prices record **changes**, not daily prices. To get the price in effect at the end of each day, carry the last change forward:
+
+```r
+library(tidyr)
+fuel_daily <- prices |>
+  mutate(date = as_date(datetime)) |>
+  slice_max(datetime, n = 1, by = c(station_id, fuel_code, date), with_ties = FALSE) |>
+  select(station_id, fuel_code, date, price) |>
+  complete(nesting(station_id, fuel_code),
+           date = seq(as_date("2026-01-01"), as_date("2026-08-31"), by = "day")) |>
+  fill(price, .by = c(station_id, fuel_code))
+```
+
+This gives about 2.5 million station-fuel-days. Prices are missing (7%) before a station's first recorded change for that fuel.
+
+The [update script](https://github.com/numbats/numbats-quarto-website/blob/main/data/fuel-traffic/update_fuel_traffic.R) next to this page rebuilds all the files: add new monthly FuelCheck files, run it, and it downloads the latest traffic counts and geocodes any new stations.
+
+## Data dictionary
+
+### `fuel_prices.csv.gz`: one row per price change (879,762 rows)
+
+| variable | class | description |
+|----------|-------|-------------|
+| `station_id` | integer | Station ID; joins to `fuel_stations`. |
+| `datetime` | datetime | When the price changed, Sydney local time (read in as UTC, so use `force_tz()` as above). |
+| `fuel_code` | character | `U91` (unleaded 91), `E10`, `P95`, `P98` (premium unleaded), `DL` (diesel), `PDL` (premium diesel), `LPG`, `E85`, `B20`. |
+| `price` | numeric | Price in cents per litre. |
+| `brand` | character | Brand at the time of the change (65 brands; some stations changed brand). |
+
+### `fuel_stations.csv`: one row per station (2,457 rows)
+
+| variable | class | description |
+|----------|-------|-------------|
+| `station_id` | integer | Station ID. |
+| `name`, `brand` | character | Most recent station name and brand. |
+| `n_names` | integer | Number of names the station had (118 stations had more than one). |
+| `address`, `suburb`, `postcode` | character, character, integer | Station address. |
+| `latitude`, `longitude` | numeric | Station location (WGS84). |
+| `location` | character | How the location was found: `OSM service station` (matched to a mapped service station of the same brand, the most accurate), or `geocoded address`, `geocoded street` (somewhere on the street) or `geocoded suburb` (the suburb centre); `NA` if not found. |
+| `osm_id` | character | OpenStreetMap feature of the matched service station, e.g. `node/123456`. |
+| `in_postcode` | logical | Whether the location falls inside the station's postcode polygon. |
+| `check_location` | logical | `TRUE` where the location may be wrong: missing, only the suburb centre, or outside the station's postcode. |
+
+### `nsw_postcodes.gpkg`: postcode polygons (638 rows)
+
+ABS 2021 Postal Areas starting with 2 (NSW and ACT), simplified to about 100 m: `postcode`, `area_km2`, and `geom` in GDA2020 (EPSG:7844).
+
+### `traffic.csv.gz`: hourly counts, one row per sensor, day, direction and vehicle class (164,681 rows)
+
+| variable | class | description |
+|----------|-------|-------------|
+| `station_key` | character | Sensor ID; joins to `traffic_sensors` (read as character). |
+| `date`, `weekday` | Date, character | Date and day of the week. |
+| `direction` | character | `prescribed` (the direction the road is described in) or `counter-prescribed`. |
+| `cardinal` | character | Compass direction of travel: `north`, `east`, `south`, `west`. |
+| `vehicle` | character | `light`, `heavy` or `unclassified` (sensors that don't classify vehicles). |
+| `public_holiday`, `school_holiday` | logical | Holiday flags as supplied (unreliable, see below). |
+| `daily_total` | numeric | Sum of the hourly counts that are present. |
+| `n_hours` | integer | Number of hours with a count (24 for a complete day). |
+| `hour_00`, ..., `hour_23` | numeric | Vehicles counted in each hour, starting at midnight. |
+
+Use `pivot_longer(starts_with("hour_"), names_to = "hour", names_prefix = "hour_", names_transform = as.integer, values_to = "count")` to get one row per hour.
+
+### `traffic_sensors.csv`: sensor locations (102 rows)
+
+`station_key`, `station_id`, `name` (e.g. *Hart Drive, East of Mahony Road*), `road_name`, `road_type` (e.g. *Primary Road*), `lanes`, `suburb`, `lga`, `postcode`, `rms_region` (e.g. *Sydney*, *Hunter*), `device_type`, `permanent`, `latitude`, `longitude`.
+
+## Teaching ideas
+
+- **Where is fuel dearer?** Map the median price and its variability by postcode, and decide how to handle postcodes with only one or two stations.
+- **Price cycles:** Sydney unleaded prices rise and fall in regular cycles. Find the cycle length, whether all brands follow it, and whether regional stations do.
+- **Events:** look at prices around the start of the conflict that pushed up oil prices, and the fuel excise changes, and compare city and country stations.
+- **Did traffic change?** Compare traffic before and after price jumps, for light and heavy vehicles, on a commuter road and a freight route. Use weekday-matched baselines, and check the result against random "fake" event dates.
+- **Rush hour:** daily and weekly patterns in traffic by direction, e.g. inbound in the morning and outbound in the evening.
+- **Data quality:** audit the geocoding, the station name changes, suspicious prices, duplicated sensors and missing hours before analysing anything.
+- **Changes to daily data:** compare averaging the price changes with the carried-forward daily price, and discuss which answers which question.
+
+## Things to watch out for
+
+- **Prices are changes, not daily prices:** a station whose price didn't change has no rows. Averaging the rows over-weights stations that change prices often. Use the daily carry-forward above for most questions.
+- **Suspicious prices:** a few prices are far below normal (e.g. 53.9 c/L for E10, and diesel at 79.9 c/L), probably data-entry errors. LPG is normally much cheaper than petrol, so check by fuel.
+- **Conflicting updates:** 2 station-fuel-time combinations have two different prices.
+- **Time zone:** FuelCheck times are Sydney local time but `read_csv()` labels them UTC; use `force_tz(datetime, "Australia/Sydney")`. Daylight saving ended on 5 April 2026.
+- **Station identity:** stations are identified by address. 118 stations changed name or brand during the year, and `name` and `brand` in `fuel_stations` are the most recent.
+- **Location accuracy varies:** about 1,500 stations are matched to a mapped OpenStreetMap service station, and these are usually within tens of metres. The rest are geocoded from the address with OpenStreetMap's Nominatim, often only to the street (which can be hundreds of metres out on a long road) or the suburb, and about 50 couldn't be located. Check the `location` column, and use `check_location` to exclude doubtful ones for fine-scale questions such as distance to a traffic sensor.
+- **Rare fuels:** E85, B20 and LPG have few records, and many stations only report some fuels.
+- **Most traffic sensors can't be located:** only 102 of the 262 sensors have a location, as the rest are not in Transport for NSW's station reference file.
+- **Missing hours:** 29% of sensor-days have at least one hour missing, and `daily_total` adds up only the hours present, so it undercounts. Check `n_hours`.
+- **Holiday flags are unreliable:** on 9 dates the public holiday flag differs between sensors, on 45 dates the school holiday flag does, and the April 2026 school holidays aren't flagged at all. Make your own holiday list.
+- **Duplicate and broken sensors:** some sensors record the same road (e.g. two near-identical series at Gilgandra), and some days have unusually low counts from closures or faults. Sensors were recorded on 4 to 244 days.
+- **Sensors count one road, not a suburb:** traffic at a sensor is not total traffic in the area.
+
+## Used in
+
+- ETC5521 Exploratory Data Analysis, Monash University, 2026 group project: spatial and temporal analysis of fuel prices in assigned suburbs (part 1), then whether traffic changed around major price events and when roads are busiest (part 2).
+
+## References
+
+- NSW Government, FuelCheck price history. <https://www.fuelcheck.nsw.gov.au>; monthly files on [Data.NSW](https://data.nsw.gov.au/data/dataset/fuel-check).
+- Transport for NSW, NSW Roads Traffic Volume Counts API, including the station reference and [data documentation](https://opendata.transport.nsw.gov.au/data/dataset/ef2b0bd2-db1e-48f3-9ea1-2bb9e6bc6504/resource/13d061b1-1606-49b5-b182-d36ce0801f14/download/rms-dataset-documentation-nsw-traffic-volume-counts_0.pdf).
+- Australian Bureau of Statistics, Australian Statistical Geography Standard (ASGS) Edition 3, Postal Areas 2021.
+- Station locations © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence, via Nominatim and the Overpass API.
+- Cambon, J. et al. tidygeocoder: geocoding made easy. R package. <https://jessecambon.github.io/tidygeocoder/>

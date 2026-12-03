@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="TODO: one-sentence description.">
+<meta name="description" content="Ignitions of the 2019–2020 Victorian bushfires from satellite hotspots, with weather, vegetation, distance to roads and facilities, and predicted cause.">
 
 <title>Bushfires – Monash NUMBATs</title>
 <style>
@@ -179,8 +179,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a>
+  <ul class="collapse">
+  <li><a href="#historical-training-data" id="toc-historical-training-data" class="nav-link" data-scroll-target="#historical-training-data">Historical training data</a></li>
+  </ul></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#extra-columns-in-the-training-data" id="toc-extra-columns-in-the-training-data" class="nav-link" data-scroll-target="#extra-columns-in-the-training-data">Extra columns in the training data</a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -197,12 +203,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="quarto-categories">
     <div class="quarto-category">environment</div>
     <div class="quarto-category">spatial</div>
+    <div class="quarto-category">R package</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    TODO: one-sentence description.
+    Ignitions of the 2019–2020 Victorian bushfires from satellite hotspots, with weather, vegetation, distance to roads and facilities, and predicted cause.
   </div>
 </div>
 
@@ -239,39 +246,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Source</strong></td>
-<td>TODO</td>
+<td><code>bushfires</code> data in the <a href="https://dicook.github.io/mulgar/">mulgar</a> package, collated by Weihao (Patrick) Li for his Monash Honours thesis</td>
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>TODO</td>
+<td>R package (<code>install.packages("mulgar")</code>) for 2019–20; CSV download from this page for the historical training data</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>mulgar is MIT licensed; the underlying data come from JAXA, the Bureau of Meteorology, OpenStreetMap and Victorian government sources, each with their own terms</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>1 October 2019 to 28 March 2020 (the “Black Summer”), one row per ignition; historical training data 2000 to August 2019</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>Victoria</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Static</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td>2019–20: 1,021 rows, 60 columns, no missing values. Training: 17,018 rows, 66 columns (4.4 MB compressed)</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>No, but the <a href="https://tengmcing.github.io/spotoroo/">spotoroo</a> package can cluster new satellite hotspot data into ignitions for a later fire season</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>The 2019–20 fires had a huge impact on Victoria, and many students will remember the smoke</td>
 </tr>
 </tbody>
 </table>
@@ -279,15 +286,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>TODO</p>
+<p>Each row is a fire ignition, found by clustering hotspots detected by the Himawari-8 satellite over space and time with the <a href="https://tengmcing.github.io/spotoroo/">spotoroo</a> package. Each ignition has the weather on that day and averaged over earlier periods (rainfall, solar exposure, temperature, wind), the vegetation at the site, and its distance to the nearest road, CFA station and campsite. The <code>cause</code> of each ignition (lightning, accident, arson or planned burn) was <strong>predicted</strong> by a model trained on historical CFA fire origin records.</p>
+<p>The primary teaching use is classification: can the weather and distance to human activity explain the cause of a fire? It is a hard, imbalanced problem with many correlated predictors, which makes it good for discussing model choice, class imbalance, and the limits of what the data can tell us.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("mulgar")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mulgar)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(bushfires)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The sources are listed in the <a href="https://dicook.github.io/mulgar_book/A2-data.html">mulgar book data appendix</a>, and the code is in the <a href="https://github.com/TengMCing/bushfire-paper">bushfire-paper repository</a>.</p>
+<section id="historical-training-data" class="level3">
+<h3 class="anchored" data-anchor-id="historical-training-data">Historical training data</h3>
+<p>The model that predicted <code>cause</code> in the 2019–20 data was trained on 17,018 historical fire ignitions in Victoria (2000 to August 2019) with causes recorded by fire investigators, and the same weather, vegetation and distance variables. We keep a copy here:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>training <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"https://numbat.space/data/bushfires/bushfires_training.csv.gz"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first 60 columns have the same names and order as <code>mulgar::bushfires</code>, so a model fitted to <code>training</code> can be used directly to predict the 2019–20 ignitions. The file was made from <code>training.csv</code> in the <a href="https://github.com/TengMCing/bushfire-paper/tree/master/thesis/data">thesis repository</a> by <a href="https://github.com/numbats/numbats-quarto-website/blob/main/data/bushfires/prepare_training.R"><code>prepare_training.R</code></a>, which renames the date and cause columns and adds the log distances.</p>
+</section>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>variable</th>
@@ -297,35 +320,199 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>id</code></td>
+<td>numeric</td>
+<td>Ignition ID.</td>
+</tr>
+<tr class="even">
+<td><code>lon</code>, <code>lat</code></td>
+<td>numeric</td>
+<td>Location of the ignition.</td>
+</tr>
+<tr class="odd">
+<td><code>time</code></td>
+<td>Date</td>
+<td>Date of the ignition.</td>
+</tr>
+<tr class="even">
+<td><code>FOR_CODE</code></td>
+<td>numeric</td>
+<td>Forest type code.</td>
+</tr>
+<tr class="odd">
+<td><code>FOR_TYPE</code></td>
+<td>character</td>
+<td>Forest type (18 types), e.g.&nbsp;<code>Eucalypt Medium Woodland</code>.</td>
+</tr>
+<tr class="even">
+<td><code>FOR_CAT</code></td>
+<td>character</td>
+<td>Forest category: <code>Native forest</code>, <code>Non forest</code>, <code>Commercial plantation</code>, <code>Other forest</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>COVER</code>, <code>HEIGHT</code></td>
+<td>numeric</td>
+<td>Forest canopy cover and height classes, 1–6; 6 means not forest.</td>
+</tr>
+<tr class="even">
+<td><code>FOREST</code></td>
+<td>numeric</td>
+<td>1 if forest, 0 if not.</td>
+</tr>
+<tr class="odd">
+<td><code>rf</code></td>
+<td>numeric</td>
+<td>Rainfall on the day (mm).</td>
+</tr>
+<tr class="even">
+<td><code>arf7</code>, <code>arf14</code>, …, <code>arf720</code></td>
+<td>numeric</td>
+<td>Average daily rainfall over the previous 7, 14, 28, 60, 90, 180, 360 and 720 days.</td>
+</tr>
+<tr class="odd">
+<td><code>se</code>, <code>ase7</code>, …, <code>ase720</code></td>
+<td>numeric</td>
+<td>Solar exposure on the day, and averaged over the same periods.</td>
+</tr>
+<tr class="even">
+<td><code>maxt</code>, <code>amaxt7</code>, …, <code>amaxt720</code></td>
+<td>numeric</td>
+<td>Maximum temperature (°C) on the day, and averaged over the same periods.</td>
+</tr>
+<tr class="odd">
+<td><code>mint</code>, <code>amint7</code>, …, <code>amint720</code></td>
+<td>numeric</td>
+<td>Minimum temperature (°C) on the day, and averaged over the same periods.</td>
+</tr>
+<tr class="even">
+<td><code>ws</code></td>
+<td>numeric</td>
+<td>Average wind speed on the day.</td>
+</tr>
+<tr class="odd">
+<td><code>aws_m0</code>, <code>aws_m1</code>, …, <code>aws_m24</code></td>
+<td>numeric</td>
+<td>Average wind speed over the current month and the previous 1, 3, 6, 12 and 24 months.</td>
+</tr>
+<tr class="even">
+<td><code>dist_road</code>, <code>dist_cfa</code>, <code>dist_camp</code></td>
+<td>numeric</td>
+<td>Distance (m) to the nearest road, CFA station and recreation campsite.</td>
+</tr>
+<tr class="odd">
+<td><code>log_dist_road</code>, <code>log_dist_cfa</code>, <code>log_dist_camp</code></td>
+<td>numeric</td>
+<td>Natural log of the distances.</td>
+</tr>
+<tr class="even">
+<td><code>cause</code></td>
+<td>character</td>
+<td><strong>Predicted</strong> cause: <code>lightning</code> (837), <code>accident</code> (138), <code>arson</code> (37), <code>burning_off</code> (9).</td>
+</tr>
+</tbody>
+</table>
+<section id="extra-columns-in-the-training-data" class="level3">
+<h3 class="anchored" data-anchor-id="extra-columns-in-the-training-data">Extra columns in the training data</h3>
+<p>In the training data <code>time</code> is the date the fire started, and <code>cause</code> is the <strong>recorded</strong> cause, grouped from the fire investigators’ <code>CAUSE</code> into six classes. The data also has these columns:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>cause</code></td>
+<td>character</td>
+<td><code>accidental_human</code> (5,631: e.g.&nbsp;campfires, vehicles, machinery), <code>lightning</code> (4,512), <code>other</code> (2,997: unknown, power lines, trains, missing), <code>arson</code> (2,398), <code>burning_off_human</code> (1,343: e.g.&nbsp;stubble or windrow burns, prescribed burns, waste disposal), <code>relight</code> (137).</td>
+</tr>
+<tr class="even">
+<td><code>EVENTID</code></td>
+<td>numeric</td>
+<td>Fire event ID in the Victorian fire origins data.</td>
+</tr>
+<tr class="odd">
+<td><code>FIRE_NAME</code></td>
+<td>character</td>
+<td>Name of the fire, usually the place.</td>
+</tr>
+<tr class="even">
+<td><code>FIRE_DIST</code></td>
+<td>character</td>
+<td>Fire district.</td>
+</tr>
+<tr class="odd">
+<td><code>FIRE_STAT</code></td>
+<td>character</td>
+<td>Status of the fire, e.g.&nbsp;<code>SAFE</code>, <code>SAFE - FALSE ALARM</code> (45% missing).</td>
+</tr>
+<tr class="even">
+<td><code>FIRE_NUM</code></td>
+<td>numeric</td>
+<td>Fire number within the district.</td>
+</tr>
+<tr class="odd">
+<td><code>CAUSE</code></td>
+<td>character</td>
+<td>Detailed cause as recorded, e.g.&nbsp;<code>CAMPFIRE, BARBEQUE</code>, <code>DELIBERATE LIGHTING (MALICIOUS)</code> (447 missing).</td>
 </tr>
 </tbody>
 </table>
 </section>
+</section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Classification:</strong> predict <code>cause</code> from the weather and distance variables with LDA, trees, random forests or SVMs, and compare the models. The <a href="https://dicook.github.io/mulgar_book/">mulgar book</a> has exercises for each.</li>
+<li><strong>Train on history, predict 2019–20:</strong> fit models to the historical training data, then predict the causes of the 2019–20 ignitions and compare with the predicted <code>cause</code> in the mulgar data. Holding out the most recent years of the training data is a more realistic test than a random split, and the two data sets give a natural discussion of whether the past is a good guide to an extreme season.</li>
+<li><strong>Recoding classes:</strong> the training data has six cause groups but the 2019–20 data has four. Students have to decide how to match them (e.g.&nbsp;what to do with <code>other</code> and <code>relight</code>), and can regroup the detailed <code>CAUSE</code> themselves.</li>
+<li><strong>Class imbalance:</strong> 82% of ignitions are lightning and only 9 are planned burns. Compare overall accuracy with per-class error rates, and try resampling or class weights.</li>
+<li><strong>Is the problem even possible?</strong> Use a tour to look at whether the classes separate (e.g.&nbsp;lightning vs accident on <code>se</code>, <code>maxt</code>, <code>mint</code> and <code>log_dist_road</code>), before fitting any model.</li>
+<li><strong>Dimension reduction:</strong> the many lagged weather averages are highly correlated, so PCA is a natural step. How many components are needed?</li>
+<li><strong>Transformations:</strong> compare the raw and logged distances, and discuss why the log scale makes sense for “distance to human activity”.</li>
+<li><strong>Space and time:</strong> map the ignitions by cause and by date, and compare the timing with the December–January peak of the fire season (361 ignitions in December 2019).</li>
+<li><strong>Data provenance:</strong> trace how a satellite hotspot becomes a row in this table, and discuss what has been estimated along the way.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong><code>cause</code> is a model prediction, not an observed label.</strong> It was predicted from historical CFA fire origin data, so models fitted to it are learning the earlier model’s predictions. Any errors in that model are built into the “truth” here.</li>
+<li><strong>Ignitions are estimated:</strong> they come from clustering satellite hotspots, so the location and date of an ignition are approximate, and small or short fires may be missed.</li>
+<li><strong>Strong correlation between predictors:</strong> the lagged averages (e.g.&nbsp;<code>amaxt90</code>, <code>amaxt180</code>) are very similar to each other, so variable importance and coefficients are unstable.</li>
+<li><strong>Duplicate information:</strong> each distance appears both raw and logged, and <code>FOREST</code>, <code>COVER</code>, <code>HEIGHT</code> and <code>FOR_CAT</code> partly encode the same thing (all 309 non-forest sites have <code>COVER</code> and <code>HEIGHT</code> of 6). Choose one version before modelling, or the model will double count.</li>
+<li><strong>Coded variables:</strong> <code>FOR_CODE</code>, <code>COVER</code> and <code>HEIGHT</code> are numeric codes, not quantities, so treat them as categorical.</li>
+<li><strong>Very imbalanced classes:</strong> with only 9 <code>burning_off</code> cases, a model can be 82% accurate by predicting lightning every time.</li>
+<li><strong>Some weather units are not documented</strong> in the package (solar exposure is probably MJ/m², wind speed probably m/s).</li>
+<li><strong>One season only:</strong> results may not carry over to other years or regions.</li>
+<li><strong>Training data classes don’t match:</strong> <code>accidental_human</code> and <code>burning_off_human</code> correspond to <code>accident</code> and <code>burning_off</code> in the 2019–20 data, and <code>other</code> (including unknown causes) and <code>relight</code> have no match.</li>
+<li><strong>Missing values in the training data:</strong> about 8% of the wind variables, small amounts of the vegetation and solar exposure variables, 447 <code>CAUSE</code> values (grouped into <code>other</code>), and 45% of <code>FIRE_STAT</code>. <code>FIRE_STAT</code> includes 141 false alarms, which you may want to remove.</li>
+<li><strong>Training data is uneven over time:</strong> between 212 and 1,859 ignitions a year, so a random split mixes very different seasons.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
 <ul>
-<li>TODO</li>
+<li>Cook, D. and Laa, U. <em>Interactively exploring high-dimensional data and models in R</em>: exercises in the chapters on <a href="https://dicook.github.io/mulgar_book/4-pca.html">PCA</a>, <a href="https://dicook.github.io/mulgar_book/13-intro-class.html">introduction to classification</a>, <a href="https://dicook.github.io/mulgar_book/14-lda.html">LDA</a> (to show unequal variance-covariance matrices between causes), <a href="https://dicook.github.io/mulgar_book/15-forests.html">trees and forests</a> (imbalanced classification and the votes matrix) and <a href="https://dicook.github.io/mulgar_book/16-svm.html">SVMs</a>.</li>
+<li>Weihao Li’s Honours thesis, Monash University (<a href="https://github.com/TengMCing/bushfire-paper/tree/master/thesis">source on GitHub</a>).</li>
+<li><a href="https://ebsmonash.shinyapps.io/VICfire/">VICfire Shiny app</a> by Chang Liu (<a href="https://github.com/timtam3/Bushfire/tree/master/VICfire">code</a>), for visually exploring the bushfire ignition data. It is a good starting point for students to explore the data before modelling, or an example of how to present model results to fire agencies and the public.</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li>Cook, D. and Laa, U. (2026). mulgar: Functions for Pre-Processing Data for Multivariate Data Visualisation using Tours. R package version 1.0.8. <a href="https://dicook.github.io/mulgar/" class="uri">https://dicook.github.io/mulgar/</a></li>
+<li>Data description and sources: <a href="https://dicook.github.io/mulgar_book/A2-data.html">mulgar book, Appendix: Data</a></li>
+<li>Li, W. spotoroo: Spatiotemporal Clustering of Satellite Hot Spot Data. R package. <a href="https://tengmcing.github.io/spotoroo/" class="uri">https://tengmcing.github.io/spotoroo/</a></li>
+<li>Li, W. bushfire-paper: code and data for the thesis and paper, including the training data. <a href="https://github.com/TengMCing/bushfire-paper" class="uri">https://github.com/TengMCing/bushfire-paper</a></li>
+<li>The historical causes come from the Victorian Government’s <a href="https://discover.data.vic.gov.au/dataset/fire-origins-current-and-historical">Fire origins - current and historical</a> data. The weather is from the Bureau of Meteorology, wind from CSIRO and ASOS, forest type from ABARES Forests of Australia (2018), roads from OpenStreetMap, and CFA stations and recreation sites from DataVic. These sources should be acknowledged when the data are used.</li>
 </ul>
 
 

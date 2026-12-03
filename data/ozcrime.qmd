@@ -1,0 +1,114 @@
+---
+title: "Australian crime: offenders"
+description: "Offenders proceeded against by police, by offence, state, sex and age, 2008–09 to 2024–25, from the ABS."
+categories: [crime, time series, R package]
+access: "R package"
+image: images/ozcrime.png
+date-modified: 2026-12-03
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | [ozcrime](https://numbats.github.io/ozcrime/) R package, tidied from the ABS publication [*Recorded Crime – Offenders, 2024–25*](https://www.abs.gov.au/statistics/people/crime-and-justice/recorded-crime-offenders/2024-25), with ANZSOC offence codes |
+| **Access**          | R package, installed from GitHub |
+| **Licence**         | The package is MIT licensed; ABS data are released under CC BY 4.0 |
+| **Time coverage**   | Financial years 2008–09 to 2024–25 (annual) |
+| **Spatial coverage**| States and territories; Australia for the age tables |
+| **Update frequency**| The ABS releases a new year each year; the package is in development |
+| **Size**            | `offenders` 6,732 rows; `offenders_age` 714 rows; `offenders_age_offence` 448 rows; ANZSOC lookups about 230 rows each |
+| **Fresh?**          | Yes, when the package is updated for each new ABS release |
+| **Local?**          | Official Australian crime statistics, by state, which students can relate to news stories |
+
+:::
+
+## Overview
+
+ozcrime is a NUMBATs package that turns ABS spreadsheet tables into tidy data. Each row counts the **offenders** that police proceeded against in a year, not the number of crimes or victims. An offender is counted once per year in each state, under their most serious (principal) offence. Offences are grouped using the Australian and New Zealand Standard Offence Classification (ANZSOC).
+
+The data keep the ABS footnotes. Each offenders table is an `abs_table`: a tibble that also stores the table's title, source and footnotes, and records which rows and columns each footnote applies to. This makes it a good data set for teaching that official statistics come with caveats, and for practising reading and acting on them.
+
+## Getting the data
+
+```r
+# install.packages("pak")
+pak::pak("numbats/ozcrime")
+library(ozcrime)
+
+offenders
+show_notes(offenders)                     # footnotes as a tibble
+print(offenders_age, show_notes = TRUE)   # footnote markers alongside the data
+```
+
+ozcrime uses the S7 package. If it was updated while installing ozcrime, restart R before loading it.
+
+## Data dictionary
+
+### `offenders`: by principal offence, sex and state (6,732 rows)
+
+| variable | class | description |
+|----------|-------|-------------|
+| `year` | integer | First calendar year of the financial year, e.g. `2008` for 2008–09. |
+| `state` | factor | State or territory, in standard ABS order (New South Wales to Australian Capital Territory). |
+| `sex` | factor | `Males`, `Females` or `Persons`. `Persons` includes offenders of unknown sex. |
+| `division` | character | Two-digit ANZSOC division code, e.g. `"01"` (`NA` for `Fare evasion` and `Total`). |
+| `offence` | character | Principal offence: 15 ANZSOC divisions (e.g. `Homicide and related offences`, `Theft`, `Illicit drug offences`), plus `Fare evasion` and `Total`. |
+| `number` | integer | Number of offenders (`NA` where not published). |
+| `rate` | numeric | Offenders per 100,000 people aged 10 and over, of that sex, in that state (`NA` where not published). |
+
+### `offenders_age`: by age and sex, Australia (714 rows)
+
+| variable | class | description |
+|----------|-------|-------------|
+| `year` | integer | First year of the financial year. |
+| `sex` | factor | `Males`, `Females` or `Persons`. |
+| `age` | factor | Age group: `10-14`, `15-17`, `18-19`, then 5-year groups to `60-64`, `65+`, and `Total`. |
+| `number` | integer | Number of offenders. |
+| `rate` | numeric | Offenders per 100,000 people of that sex and age group. |
+
+### `offenders_age_offence`: by principal offence and age, Australia, 2023–24 and 2024–25 (448 rows)
+
+Columns `year`, `age`, `division`, `offence`, `number` and `rate`, defined as above.
+
+### `anzsoc_codes_2023` and `anzsoc_codes_2011`: offence classification lookups
+
+| variable | class | description |
+|----------|-------|-------------|
+| `code` | character | Four-digit offence group code, with leading zeros, e.g. `"0110"`. |
+| `division`, `subdivision`, `group` | character | Names of the division, subdivision and group, e.g. `Homicide`, `Murder`, `Murder`. |
+| `code_2011` / `code_2023` | character | Matching code in the other edition of ANZSOC. One row per match, so a group can appear more than once; `NA` where there's no match. |
+
+## Teaching ideas
+
+- **Reading the footnotes:** before any analysis, have students list the footnotes that affect their question (`show_notes()`), and decide what to do about each one. For example, NSW and Victoria may have counted some offenders under assault (division 02) that belong under harassment (division 05), and fare evasion moved out of theft in different years in different states.
+- **Counts versus rates:** compare states by `number` and by `rate`, and discuss why the rankings differ. Show that rates can't be added across states, but counts can.
+- **Time series:** trends in offending by offence type and state, including the effects of COVID-19 lockdowns in 2020–21 and changes in policing (e.g. drug offences).
+- **Age and sex:** how offending rates change with age (and how this differs by sex), and how the age profile has changed since 2008–09.
+- **Tidying data:** compare the tidy tables with the original ABS spreadsheets, and the [data-raw scripts](https://github.com/numbats/ozcrime/tree/main/data-raw) that convert them, as an example of turning presentation tables into tidy data.
+- **Classifications:** use the ANZSOC lookups to explain how offences are grouped, and what changed between the 2011 and 2023 editions.
+
+## Things to watch out for
+
+- **Offenders, not offences:** each person is counted once a year in each state, under their most serious offence. Less serious offences committed by the same person are not counted, and the counts are only of offenders police proceeded against, not all crime.
+- **`Persons` is not `Males + Females`:** it also includes offenders of unknown sex. The data record sex only as male or female, which is worth discussing given the site's [data philosophy](index.qmd).
+- **Totals rows are included:** `offence == "Total"`, `age == "Total"` and `sex == "Persons"` are all totals, so filter them out before summing, or you'll double count.
+- **Random adjustment:** the ABS randomly adjusts cells to protect confidentiality, so components may not add exactly to totals, and Australian totals differ slightly from the sum of the states.
+- **Breaks in series:** many footnotes record changes in how states count offenders. NSW 2024–25 data by sex may not be comparable to earlier years. Check `show_notes()` before comparing years or states.
+- **Excluded offences:** traffic offences (ANZSOC division 14), dangerous or negligent operation of a vehicle (041) and breach of bail (1523) are excluded, so division 14 doesn't appear.
+- **Not published:** 69 `number` and `rate` values are `NA` (marked "np" by the ABS), and fare evasion is shown only for NSW, Victoria, Queensland and South Australia.
+- **Offence names differ between tables:** `offenders` uses (abbreviated) names such as `Homicide and related offences`, while `anzsoc_codes_2023` uses `Homicide`. Join on the division code (the first two digits of `code`), not the name.
+- **`year` is the start of the financial year,** so `2024` means July 2024 to June 2025.
+- **`abs_table` objects:** the footnotes are kept by `filter()` and `mutate()`, but dropped by `summarise()` and `as.data.frame()`, so check the notes before aggregating.
+- **Sensitive topic:** crime statistics can reinforce stereotypes about places or groups. Encourage students to think about what the data measure (police activity as well as offending) before drawing conclusions.
+
+## Used in
+
+- Started from [OceaniaR 2026 issue #11](https://github.com/StatSocAus/oceaniar-2026/issues/11).
+
+## References
+
+- Goldie, J., Harrap, B., Hyndman, R., Kar, F., Lydeamore, M., Sidhu, J. and Tierney, N. ozcrime: Tidy Australian Crime Data. R package. <https://numbats.github.io/ozcrime/>
+- Australian Bureau of Statistics. *Recorded Crime – Offenders, 2024–25*. <https://www.abs.gov.au/statistics/people/crime-and-justice/recorded-crime-offenders/2024-25>
+- Australian Bureau of Statistics. Australian and New Zealand Standard Offence Classification (ANZSOC), 2023.
