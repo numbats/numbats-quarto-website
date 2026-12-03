@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-89a76d68e78f9b599bf4c7c172cd8b86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-90efff1ef6960aacfa8a6dfc3ba2f063.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -220,7 +223,7 @@ window.Quarto = {
   <li><a href="#data-sets" id="toc-data-sets" class="nav-link" data-scroll-target="#data-sets">Data sets</a></li>
   </ul>
 </nav>
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(12)</span></div><div class="category" data-category="QVBJ">API <span class="quarto-category-count">(3)</span></div><div class="category" data-category="YnklMjByZXF1ZXN0">by request <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3JpbWU=">crime <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZG93bmxvYWQ=">download <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWNvbG9neQ==">ecology <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWNvbm9taWNz">economics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZW52aXJvbm1lbnQ=">environment <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bXVzaWM=">music <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UiUyMHBhY2thZ2U=">R package <span class="quarto-category-count">(11)</span></div><div class="category" data-category="c3BhdGlhbA==">spatial <span class="quarto-category-count">(6)</span></div><div class="category" data-category="c3BvcnQ=">sport <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGltZSUyMHNlcmllcw==">time series <span class="quarto-category-count">(6)</span></div><div class="category" data-category="dG91cmlzbQ==">tourism <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dHJhbnNwb3J0">transport <span class="quarto-category-count">(3)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(12)</span></div><div class="category" data-category="QVBJ">API <span class="quarto-category-count">(3)</span></div><div class="category" data-category="YnklMjByZXF1ZXN0">by request <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Y3JpbWU=">crime <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZG93bmxvYWQ=">download <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWNvbG9neQ==">ecology <span class="quarto-category-count">(2)</span></div><div class="category" data-category="ZWNvbm9taWNz">economics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZW52aXJvbm1lbnQ=">environment <span class="quarto-category-count">(2)</span></div><div class="category" data-category="bXVzaWM=">music <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UiUyMHBhY2thZ2U=">R package <span class="quarto-category-count">(11)</span></div><div class="category" data-category="c3BhdGlhbA==">spatial <span class="quarto-category-count">(6)</span></div><div class="category" data-category="c3BvcnQ=">sport <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGltZSUyMHNlcmllcw==">time series <span class="quarto-category-count">(7)</span></div><div class="category" data-category="dG91cmlzbQ==">tourism <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dHJhbnNwb3J0">transport <span class="quarto-category-count">(3)</span></div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
@@ -302,7 +305,7 @@ Access
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="c3BvcnQlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796259689274" data-listing-reading-time-sort="12" data-listing-word-count-sort="2321" data-listing-title-sort="AFL/W statistics" data-listing-filename-sort="afl.qmd">
+<tr data-index="0" data-categories="c3BvcnQlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796332474438" data-listing-reading-time-sort="12" data-listing-word-count-sort="2321" data-listing-title-sort="AFL/W statistics" data-listing-filename-sort="afl.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/afl.png" style="height: 60px;"></span>
 </td>
@@ -321,7 +324,7 @@ Access
 
 </tr>
 
-<tr data-index="1" data-categories="ZW52aXJvbm1lbnQlMkNzcGF0aWFsJTJDdGltZSUyMHNlcmllcyUyQ1IlMjBwYWNrYWdlJTJDQVBJ" data-listing-file-modified-sort="1796259869912" data-listing-reading-time-sort="8" data-listing-word-count-sort="1494" data-listing-title-sort="Air quality" data-listing-filename-sort="air-quality.qmd">
+<tr data-index="1" data-categories="ZW52aXJvbm1lbnQlMkNzcGF0aWFsJTJDdGltZSUyMHNlcmllcyUyQ1IlMjBwYWNrYWdlJTJDQVBJ" data-listing-file-modified-sort="1796332474438" data-listing-reading-time-sort="8" data-listing-word-count-sort="1494" data-listing-title-sort="Air quality" data-listing-filename-sort="air-quality.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/air-quality.png" style="height: 60px;"></span>
 </td>
@@ -340,7 +343,7 @@ Access
 
 </tr>
 
-<tr data-index="2" data-categories="Y3JpbWUlMkN0aW1lJTIwc2VyaWVzJTJDUiUyMHBhY2thZ2U=" data-listing-file-modified-sort="1796272311012" data-listing-reading-time-sort="7" data-listing-word-count-sort="1301" data-listing-title-sort="Australian crime: offenders" data-listing-filename-sort="ozcrime.qmd">
+<tr data-index="2" data-categories="Y3JpbWUlMkN0aW1lJTIwc2VyaWVzJTJDUiUyMHBhY2thZ2U=" data-listing-file-modified-sort="1796332474810" data-listing-reading-time-sort="7" data-listing-word-count-sort="1301" data-listing-title-sort="Australian crime: offenders" data-listing-filename-sort="ozcrime.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/ozcrime.png" style="height: 60px;"></span>
 </td>
@@ -359,7 +362,7 @@ Access
 
 </tr>
 
-<tr data-index="3" data-categories="dHJhbnNwb3J0JTJDUiUyMHBhY2thZ2U=" data-listing-file-modified-sort="1796253711074" data-listing-reading-time-sort="2" data-listing-word-count-sort="230" data-listing-title-sort="Australian flights" data-listing-filename-sort="auflights.qmd">
+<tr data-index="3" data-categories="dHJhbnNwb3J0JTJDdGltZSUyMHNlcmllcyUyQ1IlMjBwYWNrYWdl" data-listing-file-modified-sort="1796333376927" data-listing-reading-time-sort="8" data-listing-word-count-sort="1466" data-listing-title-sort="Australian flights" data-listing-filename-sort="auflights.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/auflights.png" style="height: 60px;"></span>
 </td>
@@ -367,10 +370,10 @@ Access
 <a href="../data/auflights.html" class="title listing-title">Australian flights</a>
 </td>
 <td>
-<span class="listing-description">Information about airline travel in Australia.</span>
+<span class="listing-description">Monthly Australian domestic and international aviation data (2016–2025) for teaching and exploration. </span>
 </td>
 <td>
-<span class="listing-categories">transport, R package</span>
+<span class="listing-categories">transport, time series, R package</span>
 </td>
 <td>
 <span class="listing-access">R package</span>
@@ -378,7 +381,7 @@ Access
 
 </tr>
 
-<tr data-index="4" data-categories="dG91cmlzbSUyQ3RpbWUlMjBzZXJpZXMlMkNSJTIwcGFja2FnZSUyQ2J5JTIwcmVxdWVzdA==" data-listing-file-modified-sort="1796253711106" data-listing-reading-time-sort="4" data-listing-word-count-sort="633" data-listing-title-sort="Australian tourism" data-listing-filename-sort="tourism.qmd">
+<tr data-index="4" data-categories="dG91cmlzbSUyQ3RpbWUlMjBzZXJpZXMlMkNSJTIwcGFja2FnZSUyQ2J5JTIwcmVxdWVzdA==" data-listing-file-modified-sort="1796332474811" data-listing-reading-time-sort="4" data-listing-word-count-sort="633" data-listing-title-sort="Australian tourism" data-listing-filename-sort="tourism.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/tourism.png" style="height: 60px;"></span>
 </td>
@@ -397,7 +400,7 @@ Access
 
 </tr>
 
-<tr data-index="5" data-categories="ZW52aXJvbm1lbnQlMkNzcGF0aWFsJTJDUiUyMHBhY2thZ2U=" data-listing-file-modified-sort="1796261830187" data-listing-reading-time-sort="9" data-listing-word-count-sort="1742" data-listing-title-sort="Bushfires" data-listing-filename-sort="bushfires.qmd">
+<tr data-index="5" data-categories="ZW52aXJvbm1lbnQlMkNzcGF0aWFsJTJDUiUyMHBhY2thZ2U=" data-listing-file-modified-sort="1796332474439" data-listing-reading-time-sort="9" data-listing-word-count-sort="1742" data-listing-title-sort="Bushfires" data-listing-filename-sort="bushfires.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/bushfires.png" style="height: 60px;"></span>
 </td>
@@ -416,7 +419,7 @@ Access
 
 </tr>
 
-<tr data-index="6" data-categories="c3BvcnQlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796253711082" data-listing-reading-time-sort="2" data-listing-word-count-sort="241" data-listing-title-sort="Cricket (women and men)" data-listing-filename-sort="cricket.qmd">
+<tr data-index="6" data-categories="c3BvcnQlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796332474509" data-listing-reading-time-sort="2" data-listing-word-count-sort="241" data-listing-title-sort="Cricket (women and men)" data-listing-filename-sort="cricket.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/cricket.png" style="height: 60px;"></span>
 </td>
@@ -435,7 +438,7 @@ Access
 
 </tr>
 
-<tr data-index="7" data-categories="ZWNvbG9neSUyQ3RvdXJpc20lMkNzcGF0aWFsJTJDdGltZSUyMHNlcmllcyUyQ1IlMjBwYWNrYWdl" data-listing-file-modified-sort="1796263497349" data-listing-reading-time-sort="9" data-listing-word-count-sort="1654" data-listing-title-sort="Ecotourism" data-listing-filename-sort="ecotourism.qmd">
+<tr data-index="7" data-categories="ZWNvbG9neSUyQ3RvdXJpc20lMkNzcGF0aWFsJTJDdGltZSUyMHNlcmllcyUyQ1IlMjBwYWNrYWdl" data-listing-file-modified-sort="1796332474510" data-listing-reading-time-sort="9" data-listing-word-count-sort="1654" data-listing-title-sort="Ecotourism" data-listing-filename-sort="ecotourism.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/ecotourism.png" style="height: 60px;"></span>
 </td>
@@ -454,7 +457,7 @@ Access
 
 </tr>
 
-<tr data-index="8" data-categories="dHJhbnNwb3J0JTJDdGltZSUyMHNlcmllcyUyQ3NwYXRpYWwlMkNSJTIwcGFja2FnZSUyQ0FQSQ==" data-listing-file-modified-sort="1796253711098" data-listing-reading-time-sort="4" data-listing-word-count-sort="673" data-listing-title-sort="Melbourne pedestrian sensor data" data-listing-filename-sort="pedestrian.qmd">
+<tr data-index="8" data-categories="dHJhbnNwb3J0JTJDdGltZSUyMHNlcmllcyUyQ3NwYXRpYWwlMkNSJTIwcGFja2FnZSUyQ0FQSQ==" data-listing-file-modified-sort="1796332474810" data-listing-reading-time-sort="4" data-listing-word-count-sort="673" data-listing-title-sort="Melbourne pedestrian sensor data" data-listing-filename-sort="pedestrian.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/pedestrian.png" style="height: 60px;"></span>
 </td>
@@ -473,7 +476,7 @@ Access
 
 </tr>
 
-<tr data-index="9" data-categories="dHJhbnNwb3J0JTJDZWNvbm9taWNzJTJDc3BhdGlhbCUyQ3RpbWUlMjBzZXJpZXMlMkNkb3dubG9hZA==" data-listing-file-modified-sort="1796289179870" data-listing-reading-time-sort="9" data-listing-word-count-sort="1725" data-listing-title-sort="NSW fuel prices (FuelCheck) and traffic" data-listing-filename-sort="fuel-traffic.qmd">
+<tr data-index="9" data-categories="dHJhbnNwb3J0JTJDZWNvbm9taWNzJTJDc3BhdGlhbCUyQ3RpbWUlMjBzZXJpZXMlMkNkb3dubG9hZA==" data-listing-file-modified-sort="1796332474510" data-listing-reading-time-sort="9" data-listing-word-count-sort="1725" data-listing-title-sort="NSW fuel prices (FuelCheck) and traffic" data-listing-filename-sort="fuel-traffic.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/fuel-traffic.png" style="height: 60px;"></span>
 </td>
@@ -492,7 +495,7 @@ Access
 
 </tr>
 
-<tr data-index="10" data-categories="ZWNvbG9neSUyQ3NwYXRpYWwlMkNSJTIwcGFja2FnZSUyQ0FQSQ==" data-listing-file-modified-sort="1796253711065" data-listing-reading-time-sort="2" data-listing-word-count-sort="245" data-listing-title-sort="Occurrence data from Atlas of Living Australia" data-listing-filename-sort="ala-occurrence.qmd">
+<tr data-index="10" data-categories="ZWNvbG9neSUyQ3NwYXRpYWwlMkNSJTIwcGFja2FnZSUyQ0FQSQ==" data-listing-file-modified-sort="1796332474439" data-listing-reading-time-sort="2" data-listing-word-count-sort="245" data-listing-title-sort="Occurrence data from Atlas of Living Australia" data-listing-filename-sort="ala-occurrence.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/ala-occurrence.png" style="height: 60px;"></span>
 </td>
@@ -511,7 +514,7 @@ Access
 
 </tr>
 
-<tr data-index="11" data-categories="bXVzaWMlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796253711091" data-listing-reading-time-sort="2" data-listing-word-count-sort="238" data-listing-title-sort="Triple J's Hottest 100 Australian songs" data-listing-filename-sort="hottest100.qmd">
+<tr data-index="11" data-categories="bXVzaWMlMkNSJTIwcGFja2FnZQ==" data-listing-file-modified-sort="1796332474758" data-listing-reading-time-sort="2" data-listing-word-count-sort="238" data-listing-title-sort="Triple J's Hottest 100 Australian songs" data-listing-filename-sort="hottest100.qmd">
 <td>
 <span class="listing-image"><img loading="lazy" src="../data/images/hottest100.png" style="height: 60px;"></span>
 </td>

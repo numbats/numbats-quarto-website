@@ -2,21 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Information about airline travel in Australia.">
+<meta name="description" content="Monthly Australian domestic and international aviation data (2016–2025) for teaching and exploration.">
 
 <title>Australian flights – Monash NUMBATs</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-89a76d68e78f9b599bf4c7c172cd8b86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-90efff1ef6960aacfa8a6dfc3ba2f063.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -180,7 +183,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#au_dom_routes" id="toc-au_dom_routes" class="nav-link" data-scroll-target="#au_dom_routes"><code>au_dom_routes</code></a></li>
+  <li><a href="#au_int_airlines" id="toc-au_int_airlines" class="nav-link" data-scroll-target="#au_int_airlines"><code>au_int_airlines</code></a></li>
+  <li><a href="#au_int_citypairs" id="toc-au_int_citypairs" class="nav-link" data-scroll-target="#au_int_citypairs"><code>au_int_citypairs</code></a></li>
+  <li><a href="#au_int_routes" id="toc-au_int_routes" class="nav-link" data-scroll-target="#au_int_routes"><code>au_int_routes</code></a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -196,13 +205,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="title">Australian flights</h1>
   <div class="quarto-categories">
     <div class="quarto-category">transport</div>
+    <div class="quarto-category">time series</div>
     <div class="quarto-category">R package</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    Information about airline travel in Australia.
+    Monthly Australian domestic and international aviation data (2016–2025) for teaching and exploration.
   </div>
 </div>
 
@@ -239,39 +249,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Source</strong></td>
-<td><a href="https://tinarj.github.io/auflights/">auflights</a></td>
+<td><a href="https://www.bitre.gov.au/">Bureau of Infrastructure and Transport Research Economics (BITRE)</a></td>
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>R package</td>
+<td>R package <a href="https://github.com/numbats/auflights"><code>auflights</code></a>, installed from GitHub</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>Most BITRE data are licensed under Creative Commons Attribution (CC BY) licences, unless otherwise specified.</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>2016 to 2025, monthly</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>Domestic routes between Australian airports and international services to and from Australia</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Static data bundled with the package</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td>Four datasets; 8,595 domestic routes; 11,179 international airline records; 56,278 international flight-and-seat records; 18,850 international passenger-route records)</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>Not directly, but newer source workbooks are published by BITRE and can be used to update the data.</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>Yes. The data concern Australian airports, domestic travel and international connections to Australia.</td>
 </tr>
 </tbody>
 </table>
@@ -279,15 +289,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Information about airline travel in Australia. It is available in the R package <a href="https://tinarj.github.io/auflights/">auflights</a>.</p>
+<p>The <a href="https://github.com/numbats/auflights"><code>auflights</code></a> package provides four cleaned datasets based on aviation statistics published by the Australian Bureau of Infrastructure and Transport Research Economics (BITRE). It includes domestic city-pair traffic, international airline activity, international flight and seat capacity, and international city-pair passenger movements. Data are organised by month, making them useful for exploring seasonal patterns, differences between routes and carriers, and the disruption and recovery of aviation activity during and after the COVID-19 pandemic.</p>
+<p>The datasets are included in the R package and can be used without downloading data during class. The original source workbooks and cleaning scripts are retained in the <a href="https://github.com/numbats/auflights/tree/main/data-raw">package repository</a> for reproducibility.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(auflights)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Install <code>auflights</code> from GitHub once, and then load it as a regular R package.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"numbats/auflights"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(auflights)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Four datasets are included</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(au_dom_routes)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(au_int_airlines)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(au_int_citypairs)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(au_int_routes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For example, plot monthly passenger movements on domestic routes involving Sydney:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>au_dom_routes <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(origin_city <span class="sc">==</span> <span class="st">"Sydney"</span> <span class="sc">|</span> dest_city <span class="sc">==</span> <span class="st">"Sydney"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, month) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">passengers =</span> <span class="fu">sum</span>(n_passengers, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">date =</span> <span class="fu">as.Date</span>(<span class="fu">sprintf</span>(<span class="st">"%04d-%02d-01"</span>, year, month))) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(date, passengers)) <span class="sc">+</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reported passengers"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Passenger movements on selected Sydney domestic routes"</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<p>The dataset tables below describe the variables as documented in the package. Dates are represented by separate <code>year</code> and <code>month</code> columns. Counts may be recorded as numeric values and may include missing observations. Check <code>str()</code> for exact R storage classes in the installed version.</p>
+<section id="au_dom_routes" class="level3">
+<h3 class="anchored" data-anchor-id="au_dom_routes"><code>au_dom_routes</code></h3>
+<p>Monthly traffic on major Australian domestic routes. One observation represents a domestic city pair in a month; passenger movements are reported for the two directions combined (rather than independently for each direction).</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>variable</th>
@@ -297,35 +342,304 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>origin_airport</code></td>
+<td>character</td>
+<td>Three-letter airport code for the first airport in the route.</td>
+</tr>
+<tr class="even">
+<td><code>dest_airport</code></td>
+<td>character</td>
+<td>Three-letter airport code for the second airport in the route.</td>
+</tr>
+<tr class="odd">
+<td><code>origin_city</code></td>
+<td>character</td>
+<td>City associated with the first airport.</td>
+</tr>
+<tr class="even">
+<td><code>dest_city</code></td>
+<td>character</td>
+<td>City associated with the second airport.</td>
+</tr>
+<tr class="odd">
+<td><code>year</code></td>
+<td>numeric</td>
+<td>Calendar year.</td>
+</tr>
+<tr class="even">
+<td><code>month</code></td>
+<td>numeric</td>
+<td>Calendar month, 1–12.</td>
+</tr>
+<tr class="odd">
+<td><code>n_passengers</code></td>
+<td>numeric</td>
+<td>Revenue (paying) passengers on the route during the month, both directions combined.</td>
+</tr>
+<tr class="even">
+<td><code>n_flights</code></td>
+<td>numeric</td>
+<td>Number of aircraft flights on the route during the month.</td>
+</tr>
+<tr class="odd">
+<td><code>n_seats</code></td>
+<td>numeric</td>
+<td>Number of seats offered on the route during the month.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Size:</strong> 8,595 rows and 9 columns; January 2016–September 2025 in the package README.</p>
+</section>
+<section id="au_int_airlines" class="level3">
+<h3 class="anchored" data-anchor-id="au_int_airlines"><code>au_int_airlines</code></h3>
+<p>Monthly international airline activity, grouped by airline and country of service. Inbound and outbound measurements refer to the direction relative to Australia.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>airline</code></td>
+<td>character</td>
+<td>Name of the airline.</td>
+</tr>
+<tr class="even">
+<td><code>country</code></td>
+<td>character</td>
+<td>Country of service associated with the airline activity.</td>
+</tr>
+<tr class="odd">
+<td><code>n_flights_in</code></td>
+<td>numeric</td>
+<td>Flights inbound to Australia during the month.</td>
+</tr>
+<tr class="even">
+<td><code>n_passengers_in</code></td>
+<td>numeric</td>
+<td>Passengers arriving in Australia on those flights; may include transit passengers.</td>
+</tr>
+<tr class="odd">
+<td><code>n_seats_in</code></td>
+<td>numeric</td>
+<td>Seats available on inbound flights.</td>
+</tr>
+<tr class="even">
+<td><code>n_flights_out</code></td>
+<td>numeric</td>
+<td>Flights outbound from Australia during the month.</td>
+</tr>
+<tr class="odd">
+<td><code>n_passengers_out</code></td>
+<td>numeric</td>
+<td>Passengers departing Australia on those flights.</td>
+</tr>
+<tr class="even">
+<td><code>year</code></td>
+<td>numeric</td>
+<td>Calendar year.</td>
+</tr>
+<tr class="odd">
+<td><code>month</code></td>
+<td>numeric</td>
+<td>Calendar month, 1–12.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size:</strong> 11,179 rows and 9 columns.</p>
+</section>
+<section id="au_int_citypairs" class="level3">
+<h3 class="anchored" data-anchor-id="au_int_citypairs"><code>au_int_citypairs</code></h3>
+<p>Monthly scheduled international passenger flights and seat capacity by airline, route, Australian city, overseas city and direction. A route may pass through intermediate airports.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>australian</code></td>
+<td>character</td>
+<td>Australian city in the city pair.</td>
+</tr>
+<tr class="even">
+<td><code>international</code></td>
+<td>character</td>
+<td>Overseas city in the city pair.</td>
+</tr>
+<tr class="odd">
+<td><code>airline</code></td>
+<td>character</td>
+<td>Operating airline.</td>
+</tr>
+<tr class="even">
+<td><code>route</code></td>
+<td>character</td>
+<td>Full route description associated with the flight number.</td>
+</tr>
+<tr class="odd">
+<td><code>port_country</code></td>
+<td>character</td>
+<td>Country of the overseas port.</td>
+</tr>
+<tr class="even">
+<td><code>port_region</code></td>
+<td>character</td>
+<td>Geographic region of the overseas port.</td>
+</tr>
+<tr class="odd">
+<td><code>service_country</code></td>
+<td>character</td>
+<td>Country where the same-flight-number service originates or terminates.</td>
+</tr>
+<tr class="even">
+<td><code>service_region</code></td>
+<td>character</td>
+<td>Region associated with <code>service_country</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>stops</code></td>
+<td>numeric</td>
+<td>Number of intermediate stops; 0 means directly connected services.</td>
+</tr>
+<tr class="even">
+<td><code>all_flights</code></td>
+<td>numeric</td>
+<td>Flights available to the city pair under BITRE’s all-flights definition.</td>
+</tr>
+<tr class="odd">
+<td><code>max_seats</code></td>
+<td>numeric</td>
+<td>Maximum available seats associated with those flights.</td>
+</tr>
+<tr class="even">
+<td><code>in_out</code></td>
+<td>character</td>
+<td>Direction relative to Australia: <code>I</code> inbound, <code>O</code> outbound.</td>
+</tr>
+<tr class="odd">
+<td><code>year</code></td>
+<td>numeric</td>
+<td>Calendar year.</td>
+</tr>
+<tr class="even">
+<td><code>month</code></td>
+<td>numeric</td>
+<td>Calendar month, 1–12.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size:</strong> 56,278 rows and 14 columns.</p>
+</section>
+<section id="au_int_routes" class="level3">
+<h3 class="anchored" data-anchor-id="au_int_routes"><code>au_int_routes</code></h3>
+<p>Monthly international passenger movements between Australian and overseas cities, with separate inbound and outbound counts.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>origin_city</code></td>
+<td>character</td>
+<td>Australian city/airport in the route.</td>
+</tr>
+<tr class="even">
+<td><code>dest_city</code></td>
+<td>character</td>
+<td>Overseas city/airport in the route.</td>
+</tr>
+<tr class="odd">
+<td><code>dest_country</code></td>
+<td>character</td>
+<td>Country of the overseas airport.</td>
+</tr>
+<tr class="even">
+<td><code>n_passengers_in</code></td>
+<td>numeric</td>
+<td>Revenue passengers arriving in Australia on the route in that month.</td>
+</tr>
+<tr class="odd">
+<td><code>n_passengers_out</code></td>
+<td>numeric</td>
+<td>Revenue passengers departing Australia on the route in that month.</td>
+</tr>
+<tr class="even">
+<td><code>year</code></td>
+<td>numeric</td>
+<td>Calendar year.</td>
+</tr>
+<tr class="odd">
+<td><code>month</code></td>
+<td>numeric</td>
+<td>Calendar month, 1–12.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size:</strong> 18,850 rows and 7 columns.</p>
+</section>
 </section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Data wrangling:</strong> select particular routes, airlines or countries; summarise monthly passenger totals; and compare groups using <code>dplyr</code>.</li>
+<li><strong>Time series:</strong> make monthly line plots and investigate seasonality, changing trends and the sharp reduction in air travel during COVID-19.</li>
+<li><strong>Visualisation:</strong> compare the distributions of route traffic and air capacity, or show the busiest city pairs and airlines with bar charts and faceted plots.</li>
+<li><strong>Rates versus counts:</strong> calculate simple ratios, such as passengers per flight or passengers divided by available seats, while discussing when such ratios are meaningful.</li>
+<li><strong>Domestic versus international travel:</strong> compare relative changes from a shared baseline rather than comparing raw counts from datasets with different coverage and definitions.</li>
+<li><strong>Data quality:</strong> identify implicit and explicit missing observations, inspect suppression or non-release periods, and compare treating missing values as zero versus leaving them missing.</li>
+<li><strong>Modelling:</strong> investigate seasonal patterns or forecast a selected route after discussing structural breaks and uneven data coverage.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong>The package is not a complete census of all flights.</strong> In particular, <code>au_dom_routes</code> contains selected major routes. Summing the package’s routes does not necessarily recover all Australian domestic traffic.</li>
+<li><strong>Domestic route directions are combined.</strong> The <code>origin_city</code> and <code>dest_city</code> labels identify a route pair, but <code>n_passengers</code> is not a one-way departure count. Avoid adding the same route in both directions twice.</li>
+<li><strong>Missing does not mean zero.</strong> Some BITRE source cells indicate that data are unavailable or not released. COVID-related zero services and undisclosed/missing counts should not automatically be treated as equivalent.</li>
+<li><strong>Source definitions differ.</strong> Flight counts, passenger counts and seat capacity are different measures.</li>
+<li><strong>Country definitions differ.</strong> A country of service need not be the same as the country of the overseas port. Consult the source definitions when joining international datasets.</li>
+<li><strong>Inbound and outbound measurements differ.</strong> Domestic two-direction route totals cannot be directly compared with one-direction international counts without considering the definitions.</li>
+<li><strong>Airline, route and country coverage changes over time.</strong> A route or carrier may be absent in some months; time-series comparisons need to consider these changes and possible missing values.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
-<ul>
-<li>TODO</li>
-</ul>
+<p>Suitable for undergraduate and postgraduate statistics, data wrangling, data visualisation and time-series teaching.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li>Bureau of Infrastructure and Transport Research Economics (BITRE): <a href="https://www.bitre.gov.au/" class="uri">https://www.bitre.gov.au/</a></li>
+<li><a href="https://www.bitre.gov.au/resource/aviation/australian-domestic-aviation-activity-time-series">Australian domestic aviation activity—time series</a></li>
+<li><a href="https://www.bitre.gov.au/resource/aviation/international-airline-activity-time-series-data">International airline activity—time series data</a></li>
+<li><a href="https://github.com/numbats/auflights"><code>auflights</code> package source and documentation</a></li>
+<li><a href="https://numbat.space/data/">NUMBATs data collection</a></li>
 </ul>
 
 

@@ -935,56 +935,56 @@
     "href": "data/auflights.html",
     "title": "Australian flights",
     "section": "",
-    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nauflights\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nBureau of Infrastructure and Transport Research Economics (BITRE)\n\n\nAccess\nR package auflights, installed from GitHub\n\n\nLicence\nMost BITRE data are licensed under Creative Commons Attribution (CC BY) licences, unless otherwise specified.\n\n\nTime coverage\n2016 to 2025, monthly\n\n\nSpatial coverage\nDomestic routes between Australian airports and international services to and from Australia\n\n\nUpdate frequency\nStatic data bundled with the package\n\n\nSize\nFour datasets; 8,595 domestic routes; 11,179 international airline records; 56,278 international flight-and-seat records; 18,850 international passenger-route records)\n\n\nFresh?\nNot directly, but newer source workbooks are published by BITRE and can be used to update the data.\n\n\nLocal?\nYes. The data concern Australian airports, domestic travel and international connections to Australia."
   },
   {
     "objectID": "data/auflights.html#overview",
     "href": "data/auflights.html#overview",
     "title": "Australian flights",
     "section": "Overview",
-    "text": "Overview\nInformation about airline travel in Australia. It is available in the R package auflights."
+    "text": "Overview\nThe auflights package provides four cleaned datasets based on aviation statistics published by the Australian Bureau of Infrastructure and Transport Research Economics (BITRE). It includes domestic city-pair traffic, international airline activity, international flight and seat capacity, and international city-pair passenger movements. Data are organised by month, making them useful for exploring seasonal patterns, differences between routes and carriers, and the disruption and recovery of aviation activity during and after the COVID-19 pandemic.\nThe datasets are included in the R package and can be used without downloading data during class. The original source workbooks and cleaning scripts are retained in the package repository for reproducibility."
   },
   {
     "objectID": "data/auflights.html#getting-the-data",
     "href": "data/auflights.html#getting-the-data",
     "title": "Australian flights",
     "section": "Getting the data",
-    "text": "Getting the data\nlibrary(auflights)"
+    "text": "Getting the data\nInstall auflights from GitHub once, and then load it as a regular R package.\n# install.packages(\"remotes\")\nremotes::install_github(\"numbats/auflights\")\nlibrary(auflights)\n\n# Four datasets are included\nhead(au_dom_routes)\nhead(au_int_airlines)\nhead(au_int_citypairs)\nhead(au_int_routes)\nFor example, plot monthly passenger movements on domestic routes involving Sydney:\nlibrary(dplyr)\nlibrary(ggplot2)\n\nau_dom_routes |&gt;\n  filter(origin_city == \"Sydney\" | dest_city == \"Sydney\") |&gt;\n  group_by(year, month) |&gt;\n  summarise(passengers = sum(n_passengers, na.rm = TRUE), .groups = \"drop\") |&gt;\n  mutate(date = as.Date(sprintf(\"%04d-%02d-01\", year, month))) |&gt;\n  ggplot(aes(date, passengers)) +\n  geom_line() +\n  labs(\n    x = NULL,\n    y = \"Reported passengers\",\n    title = \"Passenger movements on selected Sydney domestic routes\"\n  )"
   },
   {
     "objectID": "data/auflights.html#data-dictionary",
     "href": "data/auflights.html#data-dictionary",
     "title": "Australian flights",
     "section": "Data dictionary",
-    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+    "text": "Data dictionary\nThe dataset tables below describe the variables as documented in the package. Dates are represented by separate year and month columns. Counts may be recorded as numeric values and may include missing observations. Check str() for exact R storage classes in the installed version.\n\nau_dom_routes\nMonthly traffic on major Australian domestic routes. One observation represents a domestic city pair in a month; passenger movements are reported for the two directions combined (rather than independently for each direction).\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\norigin_airport\ncharacter\nThree-letter airport code for the first airport in the route.\n\n\ndest_airport\ncharacter\nThree-letter airport code for the second airport in the route.\n\n\norigin_city\ncharacter\nCity associated with the first airport.\n\n\ndest_city\ncharacter\nCity associated with the second airport.\n\n\nyear\nnumeric\nCalendar year.\n\n\nmonth\nnumeric\nCalendar month, 1–12.\n\n\nn_passengers\nnumeric\nRevenue (paying) passengers on the route during the month, both directions combined.\n\n\nn_flights\nnumeric\nNumber of aircraft flights on the route during the month.\n\n\nn_seats\nnumeric\nNumber of seats offered on the route during the month.\n\n\n\nSize: 8,595 rows and 9 columns; January 2016–September 2025 in the package README.\n\n\nau_int_airlines\nMonthly international airline activity, grouped by airline and country of service. Inbound and outbound measurements refer to the direction relative to Australia.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nairline\ncharacter\nName of the airline.\n\n\ncountry\ncharacter\nCountry of service associated with the airline activity.\n\n\nn_flights_in\nnumeric\nFlights inbound to Australia during the month.\n\n\nn_passengers_in\nnumeric\nPassengers arriving in Australia on those flights; may include transit passengers.\n\n\nn_seats_in\nnumeric\nSeats available on inbound flights.\n\n\nn_flights_out\nnumeric\nFlights outbound from Australia during the month.\n\n\nn_passengers_out\nnumeric\nPassengers departing Australia on those flights.\n\n\nyear\nnumeric\nCalendar year.\n\n\nmonth\nnumeric\nCalendar month, 1–12.\n\n\n\nSize: 11,179 rows and 9 columns.\n\n\nau_int_citypairs\nMonthly scheduled international passenger flights and seat capacity by airline, route, Australian city, overseas city and direction. A route may pass through intermediate airports.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\naustralian\ncharacter\nAustralian city in the city pair.\n\n\ninternational\ncharacter\nOverseas city in the city pair.\n\n\nairline\ncharacter\nOperating airline.\n\n\nroute\ncharacter\nFull route description associated with the flight number.\n\n\nport_country\ncharacter\nCountry of the overseas port.\n\n\nport_region\ncharacter\nGeographic region of the overseas port.\n\n\nservice_country\ncharacter\nCountry where the same-flight-number service originates or terminates.\n\n\nservice_region\ncharacter\nRegion associated with service_country.\n\n\nstops\nnumeric\nNumber of intermediate stops; 0 means directly connected services.\n\n\nall_flights\nnumeric\nFlights available to the city pair under BITRE’s all-flights definition.\n\n\nmax_seats\nnumeric\nMaximum available seats associated with those flights.\n\n\nin_out\ncharacter\nDirection relative to Australia: I inbound, O outbound.\n\n\nyear\nnumeric\nCalendar year.\n\n\nmonth\nnumeric\nCalendar month, 1–12.\n\n\n\nSize: 56,278 rows and 14 columns.\n\n\nau_int_routes\nMonthly international passenger movements between Australian and overseas cities, with separate inbound and outbound counts.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\norigin_city\ncharacter\nAustralian city/airport in the route.\n\n\ndest_city\ncharacter\nOverseas city/airport in the route.\n\n\ndest_country\ncharacter\nCountry of the overseas airport.\n\n\nn_passengers_in\nnumeric\nRevenue passengers arriving in Australia on the route in that month.\n\n\nn_passengers_out\nnumeric\nRevenue passengers departing Australia on the route in that month.\n\n\nyear\nnumeric\nCalendar year.\n\n\nmonth\nnumeric\nCalendar month, 1–12.\n\n\n\nSize: 18,850 rows and 7 columns."
   },
   {
     "objectID": "data/auflights.html#teaching-ideas",
     "href": "data/auflights.html#teaching-ideas",
     "title": "Australian flights",
     "section": "Teaching ideas",
-    "text": "Teaching ideas\n\nTODO"
+    "text": "Teaching ideas\n\nData wrangling: select particular routes, airlines or countries; summarise monthly passenger totals; and compare groups using dplyr.\nTime series: make monthly line plots and investigate seasonality, changing trends and the sharp reduction in air travel during COVID-19.\nVisualisation: compare the distributions of route traffic and air capacity, or show the busiest city pairs and airlines with bar charts and faceted plots.\nRates versus counts: calculate simple ratios, such as passengers per flight or passengers divided by available seats, while discussing when such ratios are meaningful.\nDomestic versus international travel: compare relative changes from a shared baseline rather than comparing raw counts from datasets with different coverage and definitions.\nData quality: identify implicit and explicit missing observations, inspect suppression or non-release periods, and compare treating missing values as zero versus leaving them missing.\nModelling: investigate seasonal patterns or forecast a selected route after discussing structural breaks and uneven data coverage."
   },
   {
     "objectID": "data/auflights.html#things-to-watch-out-for",
     "href": "data/auflights.html#things-to-watch-out-for",
     "title": "Australian flights",
     "section": "Things to watch out for",
-    "text": "Things to watch out for\n\nTODO"
+    "text": "Things to watch out for\n\nThe package is not a complete census of all flights. In particular, au_dom_routes contains selected major routes. Summing the package’s routes does not necessarily recover all Australian domestic traffic.\nDomestic route directions are combined. The origin_city and dest_city labels identify a route pair, but n_passengers is not a one-way departure count. Avoid adding the same route in both directions twice.\nMissing does not mean zero. Some BITRE source cells indicate that data are unavailable or not released. COVID-related zero services and undisclosed/missing counts should not automatically be treated as equivalent.\nSource definitions differ. Flight counts, passenger counts and seat capacity are different measures.\nCountry definitions differ. A country of service need not be the same as the country of the overseas port. Consult the source definitions when joining international datasets.\nInbound and outbound measurements differ. Domestic two-direction route totals cannot be directly compared with one-direction international counts without considering the definitions.\nAirline, route and country coverage changes over time. A route or carrier may be absent in some months; time-series comparisons need to consider these changes and possible missing values."
   },
   {
     "objectID": "data/auflights.html#used-in",
     "href": "data/auflights.html#used-in",
     "title": "Australian flights",
     "section": "Used in",
-    "text": "Used in\n\nTODO"
+    "text": "Used in\nSuitable for undergraduate and postgraduate statistics, data wrangling, data visualisation and time-series teaching."
   },
   {
     "objectID": "data/auflights.html#references",
     "href": "data/auflights.html#references",
     "title": "Australian flights",
     "section": "References",
-    "text": "References\n\nTODO"
+    "text": "References\n\nBureau of Infrastructure and Transport Research Economics (BITRE): https://www.bitre.gov.au/\nAustralian domestic aviation activity—time series\nInternational airline activity—time series data\nauflights package source and documentation\nNUMBATs data collection"
   },
   {
     "objectID": "data/air-quality.html",
