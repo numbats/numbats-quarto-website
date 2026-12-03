@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Linked tables of wildlife occurrences, monthly domestic tourism trips by region, and daily weather, for practising joins.">
+
+<title>Ecotourism: – Monash NUMBATs</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-89a76d68e78f9b599bf4c7c172cd8b86.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Monash NUMBATs</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../people/index.html"> 
+<span class="menu-text">People</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../posts/index.html"> 
+<span class="menu-text">Posts</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../hacky-hour/index.html"> 
+<span class="menu-text">Hacky Hour</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../events.html"> 
+<span class="menu-text">Events</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../workshops/index.html"> 
+<span class="menu-text">Workshops</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../courses.html"> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data/index.html"> 
+<span class="menu-text">Data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#occurrences-glowworms-gouldian_finch-manta_rays-orchids" id="toc-occurrences-glowworms-gouldian_finch-manta_rays-orchids" class="nav-link" data-scroll-target="#occurrences-glowworms-gouldian_finch-manta_rays-orchids">Occurrences: <code>glowworms</code>, <code>gouldian_finch</code>, <code>manta_rays</code>, <code>orchids</code></a></li>
+  <li><a href="#tourism-tourism_activity-tourism_reason" id="toc-tourism-tourism_activity-tourism_reason" class="nav-link" data-scroll-target="#tourism-tourism_activity-tourism_reason">Tourism: <code>tourism_activity</code>, <code>tourism_reason</code></a></li>
+  <li><a href="#lookups-and-locations" id="toc-lookups-and-locations" class="nav-link" data-scroll-target="#lookups-and-locations">Lookups and locations</a></li>
+  <li><a href="#weather-weather" id="toc-weather-weather" class="nav-link" data-scroll-target="#weather-weather">Weather: <code>weather</code></a></li>
+  </ul></li>
+  <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
+  <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
+  <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Ecotourism:</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">ecology</div>
+    <div class="quarto-category">tourism</div>
+    <div class="quarto-category">spatial</div>
+    <div class="quarto-category">time series</div>
+    <div class="quarto-category">R package</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Linked tables of wildlife occurrences, monthly domestic tourism trips by region, and daily weather, for practising joins.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">3 December 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>At a glance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><strong>Source</strong></td>
+<td><a href="https://vahdatjavad.github.io/ecotourism/">ecotourism</a> R package, compiled from the <a href="https://www.ala.org.au">Atlas of Living Australia</a> (via galah), <a href="https://www.tra.gov.au">Tourism Research Australia</a>, NOAA GSOD weather (via <a href="https://docs.ropensci.org/GSODR/">GSODR</a>) and ABS SA2 boundaries</td>
+</tr>
+<tr class="even">
+<td><strong>Access</strong></td>
+<td>R package, installed from GitHub</td>
+</tr>
+<tr class="odd">
+<td><strong>Licence</strong></td>
+<td>The package is MIT licensed; the underlying data keep their original licences (e.g.&nbsp;ALA records are mostly CC BY)</td>
+</tr>
+<tr class="even">
+<td><strong>Time coverage</strong></td>
+<td>2014–2024: occurrences by date and time, tourism by month, weather by day</td>
+</tr>
+<tr class="odd">
+<td><strong>Spatial coverage</strong></td>
+<td>Australia; tourism by SA2 area (about 2,350 areas), weather at 12 stations</td>
+</tr>
+<tr class="even">
+<td><strong>Update frequency</strong></td>
+<td>Static snapshot (package version 0.1.0)</td>
+</tr>
+<tr class="odd">
+<td><strong>Size</strong></td>
+<td>13 tables; the largest is <code>tourism_activity</code> (320,188 rows), and the occurrence tables have 124 (glowworms) to 35,052 (orchids) rows</td>
+</tr>
+<tr class="even">
+<td><strong>Fresh?</strong></td>
+<td>Not directly, but the <code>data-raw/</code> scripts in the GitHub repository show how to rebuild each table, and students can download new occurrence records with <a href="../data/ala-occurrence.html">galah</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Local?</strong></td>
+<td>Australian wildlife, Australian tourism regions and Australian weather stations</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>The ecotourism package brings together three kinds of data that can be linked: sightings of four groups of organisms (glowworms, Gouldian finches, manta rays and orchids) from the Atlas of Living Australia, estimates of domestic overnight tourist trips from Tourism Research Australia’s National Visitor Survey, and daily weather. Each sighting has its nearest weather station (<code>ws_id</code>), and each tourism area (<code>sa2_code_tra</code>) has a location and nearest station. This means questions such as <em>“Do people see more manta rays on calm days?”</em> or <em>“Are nature-based trips more common in regions where orchids are flowering?”</em> need several joins, making it a good data set for teaching relational data. The four organisms are examples: students can use the same structure for any organism they download from the ALA.</p>
+</section>
+<section id="getting-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("pak")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"vahdatjavad/ecotourism"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ecotourism)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="at">package =</span> <span class="st">"ecotourism"</span>)   <span class="co"># list the tables</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(manta_rays, weather, top_stations)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>oz_sa2</code> is an <code>sf</code> object, so load the sf package before working with it.</p>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<p>The tables join on three keys: <code>ws_id</code> (weather station), <code>sa2_code_tra</code> (tourism area), and <code>stop_activity</code> / <code>stop_reason</code> (lookup codes). There is a diagram of how they link on the <a href="https://vahdatjavad.github.io/ecotourism/">package website</a>.</p>
+<section id="occurrences-glowworms-gouldian_finch-manta_rays-orchids" class="level3">
+<h3 class="anchored" data-anchor-id="occurrences-glowworms-gouldian_finch-manta_rays-orchids">Occurrences: <code>glowworms</code>, <code>gouldian_finch</code>, <code>manta_rays</code>, <code>orchids</code></h3>
+<p>One row per sighting. All four tables have the same 14 columns. Sizes: 124, 3,922, 953 and 35,052 rows (orchids covers 444 species).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>obs_lat</code>, <code>obs_lon</code></td>
+<td>numeric</td>
+<td>Location of the sighting (decimal degrees).</td>
+</tr>
+<tr class="even">
+<td><code>date</code></td>
+<td>Date</td>
+<td>Date of the sighting.</td>
+</tr>
+<tr class="odd">
+<td><code>time</code></td>
+<td>character</td>
+<td>Time of the sighting, <code>HH:MM:SS</code> (<code>00:00:00</code> often means unknown, see below).</td>
+</tr>
+<tr class="even">
+<td><code>year</code>, <code>month</code>, <code>day</code>, <code>hour</code>, <code>dayofyear</code></td>
+<td>numeric/integer</td>
+<td>Parts of the date and time.</td>
+</tr>
+<tr class="odd">
+<td><code>weekday</code></td>
+<td>ordered factor</td>
+<td>Day of the week, Monday first.</td>
+</tr>
+<tr class="even">
+<td><code>sci_name</code></td>
+<td>character</td>
+<td>Scientific name, e.g.&nbsp;<code>Mobula alfredi</code>, <code>Chloebia gouldiae</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>record_type</code></td>
+<td>character</td>
+<td>ALA basis of record, e.g.&nbsp;<code>HUMAN_OBSERVATION</code>, <code>MACHINE_OBSERVATION</code>, <code>PRESERVED_SPECIMEN</code>.</td>
+</tr>
+<tr class="even">
+<td><code>obs_state</code></td>
+<td>character</td>
+<td>State or territory of the sighting (<code>NA</code> for offshore sightings).</td>
+</tr>
+<tr class="odd">
+<td><code>ws_id</code></td>
+<td>character</td>
+<td>Nearest weather station, joins to <code>weather_stations</code> and <code>weather</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tourism-tourism_activity-tourism_reason" class="level3">
+<h3 class="anchored" data-anchor-id="tourism-tourism_activity-tourism_reason">Tourism: <code>tourism_activity</code>, <code>tourism_reason</code></h3>
+<p>Estimated domestic overnight trips, by month, SA2 area and the activity done (or reason for stopping) on the trip. Only non-zero estimates are included. 320,188 and 196,044 rows.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>year</code></td>
+<td>integer</td>
+<td>Year, 2014–2024.</td>
+</tr>
+<tr class="even">
+<td><code>month</code></td>
+<td>ordered factor</td>
+<td>Month the trip ended (<code>January</code> to <code>December</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>sa2_code_tra</code></td>
+<td>integer</td>
+<td>SA2 area code used by Tourism Research Australia; joins to <code>tourism_region</code> and <code>oz_sa2</code>.</td>
+</tr>
+<tr class="even">
+<td><code>stop_activity</code> / <code>stop_reason</code></td>
+<td>integer</td>
+<td>Activity or reason code; joins to <code>tourism_activity_name</code> / <code>tourism_reason_name</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>trips</code></td>
+<td>numeric</td>
+<td>Estimated number of overnight trips, <strong>in thousands</strong>.</td>
+</tr>
+<tr class="even">
+<td><code>n_sample</code></td>
+<td>integer</td>
+<td>Number of survey responses behind the estimate.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lookups-and-locations" class="level3">
+<h3 class="anchored" data-anchor-id="lookups-and-locations">Lookups and locations</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 26%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>table</th>
+<th>rows</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tourism_activity_name</code></td>
+<td>8</td>
+<td><code>stop_activity</code>, <code>name</code>: e.g.&nbsp;<em>Outdoor / nature</em>, <em>Active outdoor / sports</em>, <em>Arts / heritage</em>.</td>
+</tr>
+<tr class="even">
+<td><code>tourism_reason_name</code></td>
+<td>7</td>
+<td><code>stop_reason</code>, <code>name</code>: e.g.&nbsp;<em>Holiday</em>, <em>Visiting friends and relatives</em>, <em>Business</em>.</td>
+</tr>
+<tr class="odd">
+<td><code>tourism_region</code></td>
+<td>2,353</td>
+<td><code>state</code>, <code>region</code> (TRA tourism region), <code>sa2</code> (SA2 name), <code>lon</code>, <code>lat</code>, <code>ws_id</code> (nearest station), <code>sa2_code_tra</code> (<strong>character</strong>).</td>
+</tr>
+<tr class="even">
+<td><code>oz_sa2</code></td>
+<td>2,350</td>
+<td><code>sf</code> polygons of 2021 SA2 boundaries (GDA2020), with <code>sa2_code_tra</code> (integer) and a representative <code>lat</code>, <code>lon</code> inside each area.</td>
+</tr>
+<tr class="odd">
+<td><code>weather_stations</code></td>
+<td>732</td>
+<td><code>ws_id</code>, <code>stname</code>, <code>stn_lat</code>, <code>stn_lon</code>, <code>address</code>, <code>stn_city</code>, <code>stn_state</code>.</td>
+</tr>
+<tr class="even">
+<td><code>top_stations</code></td>
+<td>12</td>
+<td><code>organism</code>, <code>ws_id</code>: the 3 stations linked to the most sightings of each organism.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="weather-weather" class="level3">
+<h3 class="anchored" data-anchor-id="weather-weather">Weather: <code>weather</code></h3>
+<p>Daily weather from GSOD for the 12 stations in <code>top_stations</code>, 2014–2024. 46,390 rows.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ws_id</code>, <code>stn_lat</code>, <code>stn_lon</code></td>
+<td>character, numeric</td>
+<td>Station ID and location.</td>
+</tr>
+<tr class="even">
+<td><code>date</code>, <code>year</code>, <code>month</code>, <code>day</code>, <code>weekday</code>, <code>dayofyear</code></td>
+<td></td>
+<td>Date and its parts.</td>
+</tr>
+<tr class="odd">
+<td><code>temp</code>, <code>min</code>, <code>max</code></td>
+<td>numeric</td>
+<td>Mean, minimum and maximum temperature (°C).</td>
+</tr>
+<tr class="even">
+<td><code>dewp</code></td>
+<td>numeric</td>
+<td>Dew point (°C).</td>
+</tr>
+<tr class="odd">
+<td><code>rh</code></td>
+<td>numeric</td>
+<td>Relative humidity (%).</td>
+</tr>
+<tr class="even">
+<td><code>prcp</code></td>
+<td>numeric</td>
+<td>Precipitation (mm).</td>
+</tr>
+<tr class="odd">
+<td><code>rainy</code></td>
+<td>integer</td>
+<td>1 if <code>prcp</code> &gt; 5 mm, else 0 (see below).</td>
+</tr>
+<tr class="even">
+<td><code>wind_speed</code>, <code>max_speed</code></td>
+<td>numeric</td>
+<td>Mean and maximum sustained wind speed (m/s).</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="teaching-ideas" class="level2">
+<h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
+<ul>
+<li><strong>Joins:</strong> combine sightings with the weather on the day (<code>ws_id</code> and <code>date</code>), or tourism trips with region names and activity labels. Students have to work out the keys from the diagram, and deal with the type mismatch and the missing weather (see below).</li>
+<li><strong>Seasonality:</strong> compare when each organism is seen (by <code>month</code> or <code>dayofyear</code>) with when nature-based trips peak in nearby regions. Orchid sightings follow flowering seasons, and Gouldian finch sightings follow the dry season in the north.</li>
+<li><strong>Weather and sightings:</strong> are manta rays seen more often on calm days, or glowworms after rain? This needs the days with <em>no</em> sightings too, which leads to a discussion of presence-only data.</li>
+<li><strong>Maps:</strong> plot sightings over the <code>oz_sa2</code> polygons, and shade the SA2 areas by nature-based trips.</li>
+<li><strong>Time series:</strong> monthly tourism trips by activity, including the drop during COVID-19 lockdowns in 2020–21.</li>
+<li><strong>Survey uncertainty:</strong> use <code>n_sample</code> to discuss how reliable small-area survey estimates are.</li>
+<li><strong>One organism per student:</strong> give each student a different animal or plant, downloaded from the ALA with <a href="../data/ala-occurrence.html">galah</a> in the same format as the package’s occurrence tables, and have them answer the questions in <a href="#used-in">Used in</a> by joining it to the weather and tourism tables. Everyone uses the same methods but gets a different answer, which makes copying hard and makes it interesting to compare results in class.</li>
+</ul>
+</section>
+<section id="things-to-watch-out-for" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
+<ul>
+<li><strong>The <code>sa2_code_tra</code> type differs between tables:</strong> it is integer in <code>tourism_activity</code>, <code>tourism_reason</code> and <code>oz_sa2</code>, but character in <code>tourism_region</code> (which also has 3 rows where it is <code>NA</code>). Convert before joining, e.g.&nbsp;<code>mutate(sa2_code_tra = as.integer(sa2_code_tra))</code>.</li>
+<li><strong>Weather is only for 12 stations:</strong> most occurrence and tourism <code>ws_id</code> values have no match in <code>weather</code> (only 18% of orchid sightings and 54% of Gouldian finch sightings match). Either restrict to sightings near the <code>top_stations</code>, or download more stations with GSODR.</li>
+<li><strong>Missing weather values:</strong> 42% of <code>prcp</code> values are missing, and about 20% of temperature and humidity values. <code>rainy</code> is <code>0</code> (not <code>NA</code>) when <code>prcp</code> is missing, so it counts missing days as dry. Recompute it as <code>if_else(prcp &gt; 5, 1, 0)</code> to keep the <code>NA</code>s.</li>
+<li><strong>Unknown times:</strong> a time of <code>00:00:00</code> usually means no time was recorded (72% of manta ray records), so don’t use <code>hour</code> for these.</li>
+<li><strong>Presence-only data:</strong> sightings show where and when people looked, not where the organisms are absent. Sighting counts follow where tourists and naturalists go (and when they’re on holiday), which makes the link to tourism data interesting and confounded.</li>
+<li><strong>Odd records:</strong> a few Gouldian finch sightings are far outside the species’ northern range (one each in Victoria, South Australia and the ACT), and are probably aviary birds. Most manta ray records (675 of 953) are <code>MACHINE_OBSERVATION</code>s, i.e.&nbsp;automated detections rather than people’s sightings; check the ALA record source before treating them as tourist sightings.</li>
+<li><strong>Tourism estimates are survey-based:</strong> <code>trips</code> is in thousands, and 88% of <code>tourism_activity</code> rows are based on fewer than 5 survey responses. Zero estimates were removed, so missing combinations mean zero (or no data), not <code>NA</code>.</li>
+<li><strong>Don’t add up trips across activities or reasons:</strong> a trip can include several activities, so summing <code>trips</code> over <code>stop_activity</code> counts it more than once. Totals are fine for comparing changes over time (e.g.&nbsp;the 2020 drop), but not as the number of trips.</li>
+<li><strong>Domestic trips only:</strong> international visitors are not included.</li>
+</ul>
+</section>
+<section id="used-in" class="level2">
+<h2 class="anchored" data-anchor-id="used-in">Used in</h2>
+<ul>
+<li>Monash assignment (Di Cook): each student was given an organism from the ALA and asked to investigate it using the weather and tourism data, with questions like:
+<ul>
+<li>Is the animal or plant occurrence seasonal?</li>
+<li>Where in Australia are you most likely to see it?</li>
+<li>Are sightings related to the weather? Are there fewer sightings when it is wet?</li>
+<li>Is there evidence that tourists travel to see it?</li>
+</ul></li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Cook, D., Cook, L. and Vahdat Atashgah, J. ecotourism: Collection of Data on Wildlife Sightings, Tourism Counts, and Weather from Australia. R package version 0.1.0. <a href="https://github.com/vahdatjavad/ecotourism" class="uri">https://github.com/vahdatjavad/ecotourism</a></li>
+<li>Atlas of Living Australia: <a href="https://www.ala.org.au" class="uri">https://www.ala.org.au</a></li>
+<li>Tourism Research Australia, National Visitor Survey: <a href="https://www.tra.gov.au" class="uri">https://www.tra.gov.au</a></li>
+<li>Global Surface Summary of the Day (GSOD), accessed with the <a href="https://docs.ropensci.org/GSODR/">GSODR</a> package.</li>
+<li>Related resources: a <a href="https://github.com/vahdatjavad/GSoC2026-questions">question bank</a> of 45 shorter exercises on the package data, and <a href="https://vahdatjavad.github.io/ecosanctuary/">ecosanctuary</a> for turning them into Moodle quizzes.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><i class="fa-solid fa-dove" aria-label="dove"></i> Bluesky <a href="https://bsky.app/profile/numbats-rise-up.bsky.social">@numbats_rise_up</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p><i class="fa-solid fa-location-dot" aria-label="location-dot"></i> Monash University, Clayton Campus, Wellington Rd, Melbourne, 3800</p>
+</div>
+    <div class="nav-footer-right">
+<p><i class="fa-solid fa-compass" aria-label="compass"></i> Education Building, level 3, east side (<a href="https://www.openstreetmap.org/?mlat=-37.91414&amp;mlon=145.13434#map=17/-37.91413/145.13434">map</a>)</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
