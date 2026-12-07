@@ -6,6 +6,7 @@
   {
     "listing": "/posts/index.html",
     "items": [
+      "/posts/hackathon_2026/index.html",
       "/posts/quarto-slide-extension/index.html",
       "/posts/2025-activities/index.html",
       "/posts/hackathon_2024/index.html",
@@ -30,6 +31,24 @@
       "/posts/permutation_variable_importance/index.html",
       "/posts/bias_variance_flexibility/index.html",
       "/posts/hackathon_2020/index.html"
+    ]
+  },
+  {
+    "listing": "/data/index.html",
+    "items": [
+      "/data/afl.html",
+      "/data/air-quality.html",
+      "/data/ozcrime.html",
+      "/data/auflights.html",
+      "/data/tourism.html",
+      "/data/bushfires.html",
+      "/data/cricket.html",
+      "/data/ecotourism.html",
+      "/data/pedestrian.html",
+      "/data/fuel-traffic.html",
+      "/data/ala-occurrence.html",
+      "/data/pacificmapsR.html",
+      "/data/hottest100.html"
     ]
   },
   {
@@ -102,24 +121,6 @@
       "/people/alumni/laa-ursula/index.html",
       "/people/alumni/wang-xiaoqian/index.html",
       "/people/alumni/yang-yangzhuoran-fin/index.html"
-    ]
-  },
-  {
-    "listing": "/data/index.html",
-    "items": [
-      "/data/afl.html",
-      "/data/air-quality.html",
-      "/data/ozcrime.html",
-      "/data/auflights.html",
-      "/data/tourism.html",
-      "/data/bushfires.html",
-      "/data/cricket.html",
-      "/data/ecotourism.html",
-      "/data/pedestrian.html",
-      "/data/fuel-traffic.html",
-      "/data/ala-occurrence.html",
-      "/data/pacificmapsR.html",
-      "/data/hottest100.html"
     ]
   }
 ]

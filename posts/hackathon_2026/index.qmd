@@ -1,0 +1,30 @@
+---
+title: "NUMBAT Hackathon 2026"
+description: "Twenty-two projects, one showcase, and a lot of Quarto."
+author: "NUMBATs"
+date: "2026-12-07"
+categories: [hackathon, events, R, Quarto]
+image: themes.png
+---
+
+The NUMBATs hackathon is over for this year. The format borrows from rOpenSci events: people pitch ideas as GitHub issues, form small teams around the ones that catch their interest, and spend the hackathon building. This year's [issue tracker](https://github.com/numbats/numbathackathon/issues) filled up to 49 issues, and by the Friday showcase 22 projects had something to show.
+
+## What people built
+
+Roughly nine of the 22 projects were R tooling. Cynthia Huang and Hadley Wickham worked on data-diff, and Kylie and Claire turned "The Warehouse" into the `rwarehouse` package. Nick Tierney and Michael Lydeamore built `chunktime` to time each code chunk in a document, and Miles McBain and Bets Ruscoe made `prettytabs`, a colourful table browser for the R console. Mitchell O'Hara-Wild, Cynthia and Rob Hyndman sketched a grammar of model specification, and Thiyanga worked on `ecosanctuary`, which assembles quiz and exam questions into Moodle quizzes.
+
+![Showcase projects by theme (our own rough grouping).](themes.png){fig-alt="Horizontal bar chart: R tooling and packages 9, Quarto and publishing 5, data and spatial 5, AI and research tools 2, just for fun 1."}
+
+Quarto was the other big story. Rob Hyndman produced Monash certificate and thesis templates (the thesis one uses Typst), Elio and Maliny built a flexible poster format, and Krisanat and Mitch worked on `stylish` for talks. Mitch, Floyd and Bohan also prototyped a giscus-style open peer review system, with reviews living in GitHub and tied to changes in the paper.
+
+## Data, maps and a little mischief
+
+On the data side, Janith Wanniarachchi built a flood-aware route planner and "How green is my suburb?" (with Harriet Mason). The `ozcrime` team of Nuwani, Nick, Rob, Rachael and Fonti worked on Australian crime data, and Kate Saunders, Cynthia and Nick updated the Hottest 100 dataset. Di Cook's group refreshed the [data page](https://numbat.space/data/) on this site.
+
+AI turned up in a few places. Floyd and Shelly built Claudelaborate, and Vincent and Bohan demoed a knowledge base for researchers, an idea that began as issue #85. And Yves's BLUE test, a personality-style quiz for statisticians, was a hit for the least serious reason.
+
+One project was a long-running cause: Di, Maliny, Rachel, Michael and Jonathan Godfrey (joining virtually) took on getting **BrailleR** back onto CRAN, after it was archived.
+
+## Summary and future
+
+Everything is in the [numbathackathon repository](https://github.com/numbats/numbathackathon/issues), some as closed issues, containing links to the full project repos. Feel free to pick one up, or open your own for next year.
