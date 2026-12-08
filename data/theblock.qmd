@@ -1,0 +1,137 @@
+---
+title: "The Block"
+description: "Weekly room scores by judge, auction results and team details from Seasons 4 to 22 of the Australian renovation show The Block."
+categories: [entertainment, R package]
+access: "R package (GitHub)"
+image: images/theblock.png
+date-modified: 2026-12-07
+---
+
+::: {.callout-note appearance="minimal"}
+## At a glance
+
+|                     |                                              |
+|---------------------|----------------------------------------------|
+| **Source**          | The Wikipedia articles for each season of The Block (e.g. [Season 22](https://en.wikipedia.org/wiki/The_Block_season_22)), compiled in the [theblock](https://github.com/MikeLydeamore/theblock) R package ([website](http://www.michaellydeamore.com/theblock/)) |
+| **Access**          | R package, installed from GitHub (not on CRAN) |
+| **Licence**         | The data are derived from Wikipedia, so they are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit Wikipedia and share derived data under the same licence. The package code is MIT |
+| **Time coverage**   | Seasons 4 to 22 (to the 2026 season), week by week |
+| **Spatial coverage**| Not spatial; each team has its home state |
+| **Update frequency**| Once a year, after the season's auctions (usually late in the year); the package is updated by hand |
+| **Size**            | `room_results` 4,057 rows, `auction_results` 90 rows, `teams` 91 rows |
+| **Fresh?**          | Yes: the scraping scripts in `data-raw/` add each new season from Wikipedia, so students can redo an analysis with the latest season |
+| **Local?**          | A long-running Australian reality show about renovating houses and selling them at auction, with teams from every mainland state |
+
+:::
+
+## Overview
+
+On The Block, teams of two (couples, siblings, parents and children, best mates) renovate a house one room at a time. Each week the judges score the rooms out of 10, and the team with the highest total wins the week. At the end of the season every house is sold at auction, and the team who makes the most profit over the reserve wins an extra prize.
+
+The theblock package has three linked tables: the score each judge gave each team's room every week, the auction results, and the teams. They can be joined by `season` and `couple`. The package also has a `room_winners()` function that finds the winner of each room.
+
+It is a good data set for asking a question with a clear answer that students can relate to: *does winning rooms lead to winning the auction?* (Weakly, yes: see the package vignette.) Students who watch the show bring their own knowledge, and everyone else can follow it after a short explanation.
+
+## Getting the data
+
+```r
+# install.packages("pak")
+pak::pak("MikeLydeamore/theblock")
+library(theblock)
+
+room_results      # one row per judge's score for a team's room
+auction_results   # one row per team's auction
+teams             # one row per team per season
+
+# Who won each room? (Tied teams all get the win)
+room_winners()
+
+# Room wins against auction rank
+library(dplyr)
+room_winners() |>
+  count(season, couple, name = "room_wins") |>
+  right_join(auction_results, by = c("season", "couple")) |>
+  left_join(teams, by = c("season", "couple")) |>
+  select(season, team, room_wins, rank, profit)
+```
+
+The data sets are included in the package, so no internet connection is needed to use them. To add a new season, see the "Updating the data" section of the package README.
+
+## Data dictionary
+
+### `room_results`
+
+One row per score: each judge's score, plus the "Total", for each team's room each week (4,057 rows).
+
+| variable | class | description |
+|----------|-------|-------------|
+| `season` | integer | Season of the show (4--22). |
+| `week` | integer | Week of the season. |
+| `area` | character | The room(s) being judged, as described on Wikipedia, e.g. `Main Bedroom & WIR`. |
+| `room_type` | character | Standardised room type: `kitchen`, `living_dining`, `main_bedroom`, `guest_bedroom`, `kids_bedroom`, `ensuite`, `bathroom`, `rumpus_study`, `outdoor`, `laundry_hallway` or `other` (challenge rooms and whole-house scores). |
+| `judge` | character | The judge, e.g. `Darren`, `Shaynna`, `Marty`, `Neale`, or `Total` for the team's total score. In Season 4 it is `Design` or `Execution` instead (see below). |
+| `couple` | character | Key for the team, e.g. `steph_gian`. |
+| `score` | double | The score. Individual judges score out of 10, in half (and occasionally quarter) points. |
+
+### `auction_results`
+
+One row per team's auction (90 rows).
+
+| variable | class | description |
+|----------|-------|-------------|
+| `rank` | integer | Auction rank by profit; 1 won the auction. Tied teams share a rank. (Season 4 is an exception: see below.) |
+| `couple` | character | Key for the team. |
+| `reserve` | double | Reserve price (AUD). |
+| `auction_result` | double | Sale price at auction (AUD); `NA` if the house was passed in. |
+| `amount_sold_for_after_auction` | double | Sale price for houses sold after being passed in (AUD). |
+| `profit` | double | Sale price minus reserve: what the team took home (AUD). |
+| `total_profit` | double | Profit plus prize money, such as the auction winner's prize (AUD). |
+| `auction_order` | integer | Order the houses were auctioned in. |
+| `season` | integer | Season of the show. |
+| `bought_by` | character | The buyer, for a few notable sales; mostly `NA`. |
+
+### `teams`
+
+One row per team per season (91 rows).
+
+| variable | class | description |
+|----------|-------|-------------|
+| `season` | integer | Season of the show. |
+| `couple` | character | Key for the team. A returning team keeps the same key. |
+| `team` | character | Display name, e.g. `Steph & Gian`. |
+| `state` | character | Home state, e.g. `VIC`; `NA` where Wikipedia doesn't say. |
+| `relationship` | character | How the team members are related, as described on Wikipedia, e.g. `Best mates`, `Father & Daughter`. |
+| `previous_season` | integer | For returning teams, the most recent earlier season they were on (including Seasons 1--3, which aren't in the data); otherwise `NA`. |
+
+## Teaching ideas
+
+- **Joins:** combine room wins, auction results and team names using `season` and `couple`. Which teams are missing after an inner join, and why? (Season 20's Jesse & Paige left the show before the auction.)
+- **Tidying:** the raw CSVs in `data-raw/` have one column per team; pivoting them longer gives `room_results`.
+- **Correlation and modelling:** is the number of room wins related to auction rank? Compare a correlation across all seasons with a model that compares teams within each season. The answer has changed as seasons have been added: it wasn't statistically significant with Seasons 5 to 19, but is with Seasons 4 to 22.
+- **Ranks and ties:** what should happen when two teams tie for a room? `room_winners(ties = "all")` and `room_winners(ties = "none")` give different counts; does it change the conclusion?
+- **Text cleaning:** the 131 room descriptions (`Master Bedroom and WIR`, `Main Bedroom & Walk In Robe Week`, ...) were grouped into `room_type` with regular expressions. Students can write their own rules and compare.
+- **Visualisation:** have profits grown over the seasons, and by more than house prices? Do some judges score harder than others, or some room types?
+- **Scraping:** the scripts in `data-raw/` are a worked example of scraping Wikipedia tables, including the messy parts (footnotes, `8+1⁄2` scores, teams that left mid-season).
+
+## Things to watch out for
+
+- **Scoring changes between seasons:** the judging panel changes, there are guest judges, and some weeks have group judges (e.g. `Blockheads` or `Buyers`) or a fourth judge, so `Total` can be out of 30 or 40. Compare ranks or winners within a week rather than raw totals across seasons.
+- **Totals aren't always the sum of the judges:** bonus points and penalties are added to `Total` only.
+- **Dollars aren't comparable across seasons:** house prices and reserves have grown a lot, so compare ranks, or profit relative to the reserve.
+- **Profit vs total profit:** `total_profit` includes prize money (usually $100,000 for the auction winner); use `profit` for what the house itself made.
+- **Not every team is in every table:** teams that left mid-season have room scores but no auction result. Houses that were passed in have no `auction_result`, and some were sold afterwards (`amount_sold_for_after_auction`).
+- **Wikipedia is the source:** anyone can edit it, so there may be errors, and values can change if a season is scraped again. Scores for older seasons were corrected by hand after scraping.
+- **Seasons 1 to 3 are missing:** Wikipedia has no week-by-week scores for them.
+- **Season 4 is different:** rooms were scored on `Design` and `Execution` (out of 10 each) rather than by individual judges, so its totals are out of 20. Polly & Waz won the auction as the only team to sell on the day, even though two teams made more profit selling afterwards.
+- **Diversity:** the data has no gender variable. `relationship` uses the show's own descriptions (married couples, same-sex partners, siblings, parents and children, friends), and some combine several facts (e.g. `Married with children`), so recode them carefully before counting.
+- **Reality TV:** the show is edited for entertainment, and judging can reflect the story of the season, so be careful about treating scores as objective measures of renovation quality.
+
+## Used in
+
+- Not yet used in a unit; suggested for joins, modelling and scraping (e.g. ETC5512 or ETC5523).
+
+## References
+
+- [theblock on GitHub](https://github.com/MikeLydeamore/theblock) and [package website](http://www.michaellydeamore.com/theblock/)
+- [The Block on Wikipedia](https://en.wikipedia.org/wiki/The_Block_(Australian_TV_series)) and the season articles, e.g. [Season 22](https://en.wikipedia.org/wiki/The_Block_season_22)
+- Package author: Michael Lydeamore
