@@ -180,7 +180,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#career-batting-fetch_cricinfo...-batting" id="toc-career-batting-fetch_cricinfo...-batting" class="nav-link" data-scroll-target="#career-batting-fetch_cricinfo...-batting">Career batting: <code>fetch_cricinfo(..., "Batting")</code></a></li>
+  <li><a href="#ball-by-ball-fetch_cricsheetbbb-..." id="toc-ball-by-ball-fetch_cricsheetbbb-..." class="nav-link" data-scroll-target="#ball-by-ball-fetch_cricsheetbbb-...">Ball by ball: <code>fetch_cricsheet("bbb", ...)</code></a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -214,7 +218,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">3 December 2026</p>
+      <p class="date-modified">10 December 2026</p>
     </div>
   </div>
     
@@ -239,39 +243,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Source</strong></td>
-<td><a href="http://pkg.robjhyndman.com/cricketdata/">cricketdata</a></td>
+<td><a href="http://pkg.robjhyndman.com/cricketdata/">cricketdata</a>, which downloads from <a href="https://www.espncricinfo.com">ESPNcricinfo</a> (career and innings statistics) and <a href="https://cricsheet.org">Cricsheet</a> (ball-by-ball data)</td>
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>R package</td>
+<td>R package (<code>install.packages("cricketdata")</code>)</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>The package is GPL-3. Cricsheet data are released under the Open Data Commons Attribution License (ODC-By); ESPNcricinfo data are scraped from its website and subject to its terms of use, so use them for teaching and research, and don’t republish them</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>ESPNcricinfo: all international matches, from the first men’s Test in 1877 and women’s Test in 1934. Cricsheet: ball-by-ball data from the mid-2000s, more for men than women</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>All Test-playing and associate nations; Cricsheet also covers domestic leagues, including the BBL and WBBL, IPL, WPL and The Hundred</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Both sources are updated within days of each match</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td>Career tables have a few thousand rows (one per player); innings tables tens of thousands; ball-by-ball data about 250 rows per T20 match and several hundred thousand rows for a whole competition</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>Yes, every download includes the latest matches</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>Yes: Australia’s women’s team is the most successful in the world, and the BBL and WBBL are Australian competitions</td>
 </tr>
 </tbody>
 </table>
@@ -279,16 +283,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The <a href="http://pkg.robjhyndman.com/cricketdata/">cricketdata</a> package allows samples of player and team scores for different types of matches, for both women and men.</p>
+<p>The <a href="http://pkg.robjhyndman.com/cricketdata/">cricketdata</a> package downloads player and team scores for Tests, one-day internationals (ODIs) and Twenty20 (T20) matches, for both women and men. It has two main sources:</p>
+<ul>
+<li><strong>ESPNcricinfo</strong> statistics on batting, bowling and fielding, either one row per player (career totals) or one row per player per innings, with <code>fetch_cricinfo()</code> and <code>fetch_player_data()</code>.</li>
+<li><strong>Cricsheet</strong> ball-by-ball records, one row per ball bowled, with match and player information, with <code>fetch_cricsheet()</code>.</li>
+</ul>
+<p>Cricket is a good teaching data source because it has many statistics that students already understand (or can be taught quickly), women’s and men’s data in the same format, three formats of the game with different scoring rates, and data at three levels of detail (career, innings, ball). It also has some interesting statistical problems, such as how to treat “not out” innings.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cricketdata)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: e.g. fetch_cricinfo("T20", "Women", "Batting")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("cricketdata")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cricketdata)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Career batting statistics for women's T20 internationals</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>wt20 <span class="ot">&lt;-</span> <span class="fu">fetch_cricinfo</span>(<span class="st">"T20"</span>, <span class="st">"Women"</span>, <span class="st">"Batting"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># One row per innings, for Australian women's ODI bowlers</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>aus_bowl <span class="ot">&lt;-</span> <span class="fu">fetch_cricinfo</span>(<span class="st">"ODI"</span>, <span class="st">"Women"</span>, <span class="st">"Bowling"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                           <span class="at">type =</span> <span class="st">"innings"</span>, <span class="at">country =</span> <span class="st">"Australia"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># One player's innings, using their Cricinfo ID</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>id <span class="ot">&lt;-</span> <span class="fu">find_player_id</span>(<span class="st">"Ellyse Perry"</span>)<span class="sc">$</span>ID</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>perry <span class="ot">&lt;-</span> <span class="fu">fetch_player_data</span>(id, <span class="st">"ODI"</span>, <span class="at">activity =</span> <span class="st">"batting"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Ball-by-ball data for the Women's Big Bash League</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>wbbl <span class="ot">&lt;-</span> <span class="fu">fetch_cricsheet</span>(<span class="st">"bbb"</span>, <span class="st">"female"</span>, <span class="st">"wbbl"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notes:</p>
+<ul>
+<li>The arguments of <code>fetch_cricinfo()</code> are the match type (<code>"Test"</code>, <code>"ODI"</code>, <code>"T20"</code>), sex (<code>"Women"</code>, <code>"Men"</code>), activity (<code>"Batting"</code>, <code>"Bowling"</code>, <code>"Fielding"</code>), <code>type</code> (<code>"career"</code> or <code>"innings"</code>) and an optional <code>country</code>.</li>
+<li><code>fetch_cricsheet()</code> uses <code>"female"</code> and <code>"male"</code>, and <code>type</code> can be <code>"bbb"</code> (ball by ball), <code>"match"</code> (match details) or <code>"player"</code> (who played). See <code>?fetch_cricsheet</code> for the list of competitions.</li>
+<li>Downloads scrape many web pages, so innings data for men’s Tests can take several minutes. Save the result rather than downloading it every time you render.</li>
+</ul>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<section id="career-batting-fetch_cricinfo...-batting" class="level3">
+<h3 class="anchored" data-anchor-id="career-batting-fetch_cricinfo...-batting">Career batting: <code>fetch_cricinfo(..., "Batting")</code></h3>
+<p>One row per player. Bowling and fielding tables have similar columns for wickets, overs, economy, catches and stumpings.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>variable</th>
@@ -298,35 +335,175 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>Player</code></td>
+<td>character</td>
+<td>Player’s name.</td>
+</tr>
+<tr class="even">
+<td><code>Country</code></td>
+<td>character</td>
+<td>Team(s) played for.</td>
+</tr>
+<tr class="odd">
+<td><code>Start</code>, <code>End</code></td>
+<td>integer</td>
+<td>First and last year played.</td>
+</tr>
+<tr class="even">
+<td><code>Matches</code>, <code>Innings</code></td>
+<td>integer</td>
+<td>Number of matches and innings batted.</td>
+</tr>
+<tr class="odd">
+<td><code>NotOuts</code></td>
+<td>integer</td>
+<td>Innings in which the player was not out.</td>
+</tr>
+<tr class="even">
+<td><code>Runs</code></td>
+<td>integer</td>
+<td>Total runs scored.</td>
+</tr>
+<tr class="odd">
+<td><code>HighScore</code></td>
+<td>double</td>
+<td>Highest score.</td>
+</tr>
+<tr class="even">
+<td><code>HighScoreNotOut</code></td>
+<td>logical</td>
+<td>Whether the highest score was not out.</td>
+</tr>
+<tr class="odd">
+<td><code>Average</code></td>
+<td>double</td>
+<td>Batting average: runs divided by the number of times out (<code>NA</code> if never out).</td>
+</tr>
+<tr class="even">
+<td><code>BallsFaced</code></td>
+<td>integer</td>
+<td>Balls faced (missing for many older matches).</td>
+</tr>
+<tr class="odd">
+<td><code>StrikeRate</code></td>
+<td>double</td>
+<td>Runs per 100 balls faced.</td>
+</tr>
+<tr class="even">
+<td><code>Hundreds</code>, <code>Fifties</code>, <code>Ducks</code></td>
+<td>integer</td>
+<td>Scores of 100+, 50–99, and 0.</td>
+</tr>
+<tr class="odd">
+<td><code>Fours</code>, <code>Sixes</code></td>
+<td>integer</td>
+<td>Boundaries hit.</td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="ball-by-ball-fetch_cricsheetbbb-..." class="level3">
+<h3 class="anchored" data-anchor-id="ball-by-ball-fetch_cricsheetbbb-...">Ball by ball: <code>fetch_cricsheet("bbb", ...)</code></h3>
+<p>One row per ball bowled. Main columns:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>class</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>match_id</code></td>
+<td>character</td>
+<td>Cricsheet match ID; joins to the <code>"match"</code> and <code>"player"</code> tables.</td>
+</tr>
+<tr class="even">
+<td><code>season</code>, <code>start_date</code>, <code>venue</code></td>
+<td></td>
+<td>When and where the match was played.</td>
+</tr>
+<tr class="odd">
+<td><code>innings</code></td>
+<td>integer</td>
+<td>Innings number.</td>
+</tr>
+<tr class="even">
+<td><code>over</code>, <code>ball</code></td>
+<td></td>
+<td>Over and ball within the over.</td>
+</tr>
+<tr class="odd">
+<td><code>batting_team</code>, <code>bowling_team</code></td>
+<td>character</td>
+<td>Teams.</td>
+</tr>
+<tr class="even">
+<td><code>striker</code>, <code>non_striker</code>, <code>bowler</code></td>
+<td>character</td>
+<td>Players involved.</td>
+</tr>
+<tr class="odd">
+<td><code>runs_off_bat</code></td>
+<td>integer</td>
+<td>Runs scored by the batter off this ball.</td>
+</tr>
+<tr class="even">
+<td><code>extras</code>, <code>wides</code>, <code>noballs</code>, <code>byes</code>, <code>legbyes</code>, <code>penalty</code></td>
+<td>integer</td>
+<td>Extra runs and their type.</td>
+</tr>
+<tr class="odd">
+<td><code>wicket_type</code>, <code>player_dismissed</code></td>
+<td>character</td>
+<td>How and who, if a wicket fell (<code>NA</code> otherwise).</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Comparing women and men:</strong> compare distributions of batting averages and strike rates across the three formats. This works well with the same code applied to two data sets.</li>
+<li><strong>Visualisation:</strong> scatterplots of average against strike rate, highlighting players; career timelines from <code>Start</code> and <code>End</code>; worm plots (cumulative runs by over) for a match from ball-by-ball data.</li>
+<li><strong>Summary statistics and their problems:</strong> the batting average divides by the number of times out, not innings, so a player with many not-outs looks better. Why is the average undefined for some players, and how should players with few innings be compared?</li>
+<li><strong>Censored data:</strong> a not-out score is a censored observation (the player would have scored at least that many), which leads to survival analysis and Kaplan–Meier estimates of a batter’s “survival” in an innings.</li>
+<li><strong>Wrangling:</strong> ball-by-ball data need grouping and cumulative sums to get innings totals, partnerships or run rates by over, and joins to the match and player tables.</li>
+<li><strong>Modelling:</strong> does the run rate change through a T20 innings? Is there a home advantage? Does winning the toss matter?</li>
+<li><strong>Fresh data:</strong> download the latest WBBL or BBL season and update an analysis from a previous year.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Not outs and averages:</strong> <code>Average</code> is <code>NA</code> when a player has never been out, and very high for players with few innings and many not-outs. Filter on a minimum number of innings before ranking players.</li>
+<li><strong>Changes over time:</strong> older matches lack balls faced and other details, T20 internationals only began in 2004–05, and rules (e.g.&nbsp;fielding restrictions, the number of overs in ODIs) have changed, so compare eras with care.</li>
+<li><strong>Women’s data are smaller:</strong> there are far fewer women’s matches, especially Tests (only a handful a year), and Cricsheet’s ball-by-ball coverage of women’s cricket starts later.</li>
+<li><strong>Players for more than one team:</strong> <code>Country</code> can list several teams (e.g.&nbsp;a player who moved countries, or played for an ICC World XI), which can break joins and filters on country.</li>
+<li><strong>Different naming:</strong> Cricinfo uses <code>"Women"</code>/<code>"Men"</code> and Cricsheet <code>"female"</code>/<code>"male"</code>, and player names are spelled differently in the two sources, so joining them needs care.</li>
+<li><strong>Shortened matches:</strong> rain-affected matches (Duckworth–Lewis–Stern) have fewer overs, which affects totals and run rates.</li>
+<li><strong>Web scraping can break:</strong> if ESPNcricinfo changes its website, <code>fetch_cricinfo()</code> may fail until the package is updated; install the latest version from CRAN or GitHub.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
 <ul>
-<li>TODO</li>
+<li>TODO: units, assignments or workshops that use this data.</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li>Hyndman, R. J., Gray, C., Gupta, S., Wang, T., Chandramouli, H. et al.&nbsp;cricketdata: International Cricket Data. R package. <a href="http://pkg.robjhyndman.com/cricketdata/" class="uri">http://pkg.robjhyndman.com/cricketdata/</a>. Use <code>citation("cricketdata")</code> for the current version.</li>
+<li>Cricsheet (ball-by-ball data): <a href="https://cricsheet.org" class="uri">https://cricsheet.org</a>, licensed under ODC-By.</li>
+<li>ESPNcricinfo Statsguru: <a href="https://stats.espncricinfo.com" class="uri">https://stats.espncricinfo.com</a></li>
 </ul>
 
 

@@ -1229,56 +1229,56 @@
     "href": "data/cricket.html",
     "title": "Cricket (women and men)",
     "section": "",
-    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\ncricketdata\n\n\nAccess\nR package\n\n\nLicence\nTODO\n\n\nTime coverage\nTODO\n\n\nSpatial coverage\nTODO\n\n\nUpdate frequency\nTODO\n\n\nSize\nTODO\n\n\nFresh?\nTODO\n\n\nLocal?\nTODO"
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\ncricketdata, which downloads from ESPNcricinfo (career and innings statistics) and Cricsheet (ball-by-ball data)\n\n\nAccess\nR package (install.packages(\"cricketdata\"))\n\n\nLicence\nThe package is GPL-3. Cricsheet data are released under the Open Data Commons Attribution License (ODC-By); ESPNcricinfo data are scraped from its website and subject to its terms of use, so use them for teaching and research, and don’t republish them\n\n\nTime coverage\nESPNcricinfo: all international matches, from the first men’s Test in 1877 and women’s Test in 1934. Cricsheet: ball-by-ball data from the mid-2000s, more for men than women\n\n\nSpatial coverage\nAll Test-playing and associate nations; Cricsheet also covers domestic leagues, including the BBL and WBBL, IPL, WPL and The Hundred\n\n\nUpdate frequency\nBoth sources are updated within days of each match\n\n\nSize\nCareer tables have a few thousand rows (one per player); innings tables tens of thousands; ball-by-ball data about 250 rows per T20 match and several hundred thousand rows for a whole competition\n\n\nFresh?\nYes, every download includes the latest matches\n\n\nLocal?\nYes: Australia’s women’s team is the most successful in the world, and the BBL and WBBL are Australian competitions"
   },
   {
     "objectID": "data/cricket.html#overview",
     "href": "data/cricket.html#overview",
     "title": "Cricket (women and men)",
     "section": "Overview",
-    "text": "Overview\nThe cricketdata package allows samples of player and team scores for different types of matches, for both women and men."
+    "text": "Overview\nThe cricketdata package downloads player and team scores for Tests, one-day internationals (ODIs) and Twenty20 (T20) matches, for both women and men. It has two main sources:\n\nESPNcricinfo statistics on batting, bowling and fielding, either one row per player (career totals) or one row per player per innings, with fetch_cricinfo() and fetch_player_data().\nCricsheet ball-by-ball records, one row per ball bowled, with match and player information, with fetch_cricsheet().\n\nCricket is a good teaching data source because it has many statistics that students already understand (or can be taught quickly), women’s and men’s data in the same format, three formats of the game with different scoring rates, and data at three levels of detail (career, innings, ball). It also has some interesting statistical problems, such as how to treat “not out” innings."
   },
   {
     "objectID": "data/cricket.html#getting-the-data",
     "href": "data/cricket.html#getting-the-data",
     "title": "Cricket (women and men)",
     "section": "Getting the data",
-    "text": "Getting the data\nlibrary(cricketdata)\n# TODO: e.g. fetch_cricinfo(\"T20\", \"Women\", \"Batting\")"
+    "text": "Getting the data\n# install.packages(\"cricketdata\")\nlibrary(cricketdata)\n\n# Career batting statistics for women's T20 internationals\nwt20 &lt;- fetch_cricinfo(\"T20\", \"Women\", \"Batting\")\n\n# One row per innings, for Australian women's ODI bowlers\naus_bowl &lt;- fetch_cricinfo(\"ODI\", \"Women\", \"Bowling\",\n                           type = \"innings\", country = \"Australia\")\n\n# One player's innings, using their Cricinfo ID\nid &lt;- find_player_id(\"Ellyse Perry\")$ID\nperry &lt;- fetch_player_data(id, \"ODI\", activity = \"batting\")\n\n# Ball-by-ball data for the Women's Big Bash League\nwbbl &lt;- fetch_cricsheet(\"bbb\", \"female\", \"wbbl\")\nNotes:\n\nThe arguments of fetch_cricinfo() are the match type (\"Test\", \"ODI\", \"T20\"), sex (\"Women\", \"Men\"), activity (\"Batting\", \"Bowling\", \"Fielding\"), type (\"career\" or \"innings\") and an optional country.\nfetch_cricsheet() uses \"female\" and \"male\", and type can be \"bbb\" (ball by ball), \"match\" (match details) or \"player\" (who played). See ?fetch_cricsheet for the list of competitions.\nDownloads scrape many web pages, so innings data for men’s Tests can take several minutes. Save the result rather than downloading it every time you render."
   },
   {
     "objectID": "data/cricket.html#data-dictionary",
     "href": "data/cricket.html#data-dictionary",
     "title": "Cricket (women and men)",
     "section": "Data dictionary",
-    "text": "Data dictionary\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nTODO"
+    "text": "Data dictionary\n\nCareer batting: fetch_cricinfo(..., \"Batting\")\nOne row per player. Bowling and fielding tables have similar columns for wickets, overs, economy, catches and stumpings.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nPlayer\ncharacter\nPlayer’s name.\n\n\nCountry\ncharacter\nTeam(s) played for.\n\n\nStart, End\ninteger\nFirst and last year played.\n\n\nMatches, Innings\ninteger\nNumber of matches and innings batted.\n\n\nNotOuts\ninteger\nInnings in which the player was not out.\n\n\nRuns\ninteger\nTotal runs scored.\n\n\nHighScore\ndouble\nHighest score.\n\n\nHighScoreNotOut\nlogical\nWhether the highest score was not out.\n\n\nAverage\ndouble\nBatting average: runs divided by the number of times out (NA if never out).\n\n\nBallsFaced\ninteger\nBalls faced (missing for many older matches).\n\n\nStrikeRate\ndouble\nRuns per 100 balls faced.\n\n\nHundreds, Fifties, Ducks\ninteger\nScores of 100+, 50–99, and 0.\n\n\nFours, Sixes\ninteger\nBoundaries hit.\n\n\n\n\n\nBall by ball: fetch_cricsheet(\"bbb\", ...)\nOne row per ball bowled. Main columns:\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nmatch_id\ncharacter\nCricsheet match ID; joins to the \"match\" and \"player\" tables.\n\n\nseason, start_date, venue\n\nWhen and where the match was played.\n\n\ninnings\ninteger\nInnings number.\n\n\nover, ball\n\nOver and ball within the over.\n\n\nbatting_team, bowling_team\ncharacter\nTeams.\n\n\nstriker, non_striker, bowler\ncharacter\nPlayers involved.\n\n\nruns_off_bat\ninteger\nRuns scored by the batter off this ball.\n\n\nextras, wides, noballs, byes, legbyes, penalty\ninteger\nExtra runs and their type.\n\n\nwicket_type, player_dismissed\ncharacter\nHow and who, if a wicket fell (NA otherwise)."
   },
   {
     "objectID": "data/cricket.html#teaching-ideas",
     "href": "data/cricket.html#teaching-ideas",
     "title": "Cricket (women and men)",
     "section": "Teaching ideas",
-    "text": "Teaching ideas\n\nTODO"
+    "text": "Teaching ideas\n\nComparing women and men: compare distributions of batting averages and strike rates across the three formats. This works well with the same code applied to two data sets.\nVisualisation: scatterplots of average against strike rate, highlighting players; career timelines from Start and End; worm plots (cumulative runs by over) for a match from ball-by-ball data.\nSummary statistics and their problems: the batting average divides by the number of times out, not innings, so a player with many not-outs looks better. Why is the average undefined for some players, and how should players with few innings be compared?\nCensored data: a not-out score is a censored observation (the player would have scored at least that many), which leads to survival analysis and Kaplan–Meier estimates of a batter’s “survival” in an innings.\nWrangling: ball-by-ball data need grouping and cumulative sums to get innings totals, partnerships or run rates by over, and joins to the match and player tables.\nModelling: does the run rate change through a T20 innings? Is there a home advantage? Does winning the toss matter?\nFresh data: download the latest WBBL or BBL season and update an analysis from a previous year."
   },
   {
     "objectID": "data/cricket.html#things-to-watch-out-for",
     "href": "data/cricket.html#things-to-watch-out-for",
     "title": "Cricket (women and men)",
     "section": "Things to watch out for",
-    "text": "Things to watch out for\n\nTODO"
+    "text": "Things to watch out for\n\nNot outs and averages: Average is NA when a player has never been out, and very high for players with few innings and many not-outs. Filter on a minimum number of innings before ranking players.\nChanges over time: older matches lack balls faced and other details, T20 internationals only began in 2004–05, and rules (e.g. fielding restrictions, the number of overs in ODIs) have changed, so compare eras with care.\nWomen’s data are smaller: there are far fewer women’s matches, especially Tests (only a handful a year), and Cricsheet’s ball-by-ball coverage of women’s cricket starts later.\nPlayers for more than one team: Country can list several teams (e.g. a player who moved countries, or played for an ICC World XI), which can break joins and filters on country.\nDifferent naming: Cricinfo uses \"Women\"/\"Men\" and Cricsheet \"female\"/\"male\", and player names are spelled differently in the two sources, so joining them needs care.\nShortened matches: rain-affected matches (Duckworth–Lewis–Stern) have fewer overs, which affects totals and run rates.\nWeb scraping can break: if ESPNcricinfo changes its website, fetch_cricinfo() may fail until the package is updated; install the latest version from CRAN or GitHub."
   },
   {
     "objectID": "data/cricket.html#used-in",
     "href": "data/cricket.html#used-in",
     "title": "Cricket (women and men)",
     "section": "Used in",
-    "text": "Used in\n\nTODO"
+    "text": "Used in\n\nTODO: units, assignments or workshops that use this data."
   },
   {
     "objectID": "data/cricket.html#references",
     "href": "data/cricket.html#references",
     "title": "Cricket (women and men)",
     "section": "References",
-    "text": "References\n\nTODO"
+    "text": "References\n\nHyndman, R. J., Gray, C., Gupta, S., Wang, T., Chandramouli, H. et al. cricketdata: International Cricket Data. R package. http://pkg.robjhyndman.com/cricketdata/. Use citation(\"cricketdata\") for the current version.\nCricsheet (ball-by-ball data): https://cricsheet.org, licensed under ODC-By.\nESPNcricinfo Statsguru: https://stats.espncricinfo.com"
   },
   {
     "objectID": "data/fuel-traffic.html",

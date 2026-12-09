@@ -4,7 +4,7 @@ description: "Player and team scores from international and domestic cricket."
 categories: [sport, R package]
 access: "R package"
 image: images/cricket.png
-date-modified: 2026-12-03
+date-modified: 2026-12-10
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -12,48 +12,118 @@ date-modified: 2026-12-03
 
 |                     |                                              |
 |---------------------|----------------------------------------------|
-| **Source**          | [cricketdata](http://pkg.robjhyndman.com/cricketdata/) |
-| **Access**          | R package |
-| **Licence**         | TODO |
-| **Time coverage**   | TODO |
-| **Spatial coverage**| TODO |
-| **Update frequency**| TODO |
-| **Size**            | TODO |
-| **Fresh?**          | TODO |
-| **Local?**          | TODO |
+| **Source**          | [cricketdata](http://pkg.robjhyndman.com/cricketdata/), which downloads from [ESPNcricinfo](https://www.espncricinfo.com) (career and innings statistics) and [Cricsheet](https://cricsheet.org) (ball-by-ball data) |
+| **Access**          | R package (`install.packages("cricketdata")`) |
+| **Licence**         | The package is GPL-3. Cricsheet data are released under the Open Data Commons Attribution License (ODC-By); ESPNcricinfo data are scraped from its website and subject to its terms of use, so use them for teaching and research, and don't republish them |
+| **Time coverage**   | ESPNcricinfo: all international matches, from the first men's Test in 1877 and women's Test in 1934. Cricsheet: ball-by-ball data from the mid-2000s, more for men than women |
+| **Spatial coverage**| All Test-playing and associate nations; Cricsheet also covers domestic leagues, including the BBL and WBBL, IPL, WPL and The Hundred |
+| **Update frequency**| Both sources are updated within days of each match |
+| **Size**            | Career tables have a few thousand rows (one per player); innings tables tens of thousands; ball-by-ball data about 250 rows per T20 match and several hundred thousand rows for a whole competition |
+| **Fresh?**          | Yes, every download includes the latest matches |
+| **Local?**          | Yes: Australia's women's team is the most successful in the world, and the BBL and WBBL are Australian competitions |
 
 :::
 
 ## Overview
 
-The [cricketdata](http://pkg.robjhyndman.com/cricketdata/) package allows samples of player and team scores for different types of matches, for both women and men.
+The [cricketdata](http://pkg.robjhyndman.com/cricketdata/) package downloads player and team scores for Tests, one-day internationals (ODIs) and Twenty20 (T20) matches, for both women and men. It has two main sources:
+
+- **ESPNcricinfo** statistics on batting, bowling and fielding, either one row per player (career totals) or one row per player per innings, with `fetch_cricinfo()` and `fetch_player_data()`.
+- **Cricsheet** ball-by-ball records, one row per ball bowled, with match and player information, with `fetch_cricsheet()`.
+
+Cricket is a good teaching data source because it has many statistics that students already understand (or can be taught quickly), women's and men's data in the same format, three formats of the game with different scoring rates, and data at three levels of detail (career, innings, ball). It also has some interesting statistical problems, such as how to treat "not out" innings.
 
 ## Getting the data
 
 ```r
+# install.packages("cricketdata")
 library(cricketdata)
-# TODO: e.g. fetch_cricinfo("T20", "Women", "Batting")
+
+# Career batting statistics for women's T20 internationals
+wt20 <- fetch_cricinfo("T20", "Women", "Batting")
+
+# One row per innings, for Australian women's ODI bowlers
+aus_bowl <- fetch_cricinfo("ODI", "Women", "Bowling",
+                           type = "innings", country = "Australia")
+
+# One player's innings, using their Cricinfo ID
+id <- find_player_id("Ellyse Perry")$ID
+perry <- fetch_player_data(id, "ODI", activity = "batting")
+
+# Ball-by-ball data for the Women's Big Bash League
+wbbl <- fetch_cricsheet("bbb", "female", "wbbl")
 ```
+
+Notes:
+
+- The arguments of `fetch_cricinfo()` are the match type (`"Test"`, `"ODI"`, `"T20"`), sex (`"Women"`, `"Men"`), activity (`"Batting"`, `"Bowling"`, `"Fielding"`), `type` (`"career"` or `"innings"`) and an optional `country`.
+- `fetch_cricsheet()` uses `"female"` and `"male"`, and `type` can be `"bbb"` (ball by ball), `"match"` (match details) or `"player"` (who played). See `?fetch_cricsheet` for the list of competitions.
+- Downloads scrape many web pages, so innings data for men's Tests can take several minutes. Save the result rather than downloading it every time you render.
 
 ## Data dictionary
 
+### Career batting: `fetch_cricinfo(..., "Batting")`
+
+One row per player. Bowling and fielding tables have similar columns for wickets, overs, economy, catches and stumpings.
+
 | variable | class | description |
 |----------|-------|-------------|
-| TODO     |       |             |
+| `Player` | character | Player's name. |
+| `Country` | character | Team(s) played for. |
+| `Start`, `End` | integer | First and last year played. |
+| `Matches`, `Innings` | integer | Number of matches and innings batted. |
+| `NotOuts` | integer | Innings in which the player was not out. |
+| `Runs` | integer | Total runs scored. |
+| `HighScore` | double | Highest score. |
+| `HighScoreNotOut` | logical | Whether the highest score was not out. |
+| `Average` | double | Batting average: runs divided by the number of times out (`NA` if never out). |
+| `BallsFaced` | integer | Balls faced (missing for many older matches). |
+| `StrikeRate` | double | Runs per 100 balls faced. |
+| `Hundreds`, `Fifties`, `Ducks` | integer | Scores of 100+, 50–99, and 0. |
+| `Fours`, `Sixes` | integer | Boundaries hit. |
+
+### Ball by ball: `fetch_cricsheet("bbb", ...)`
+
+One row per ball bowled. Main columns:
+
+| variable | class | description |
+|----------|-------|-------------|
+| `match_id` | character | Cricsheet match ID; joins to the `"match"` and `"player"` tables. |
+| `season`, `start_date`, `venue` | | When and where the match was played. |
+| `innings` | integer | Innings number. |
+| `over`, `ball` | | Over and ball within the over. |
+| `batting_team`, `bowling_team` | character | Teams. |
+| `striker`, `non_striker`, `bowler` | character | Players involved. |
+| `runs_off_bat` | integer | Runs scored by the batter off this ball. |
+| `extras`, `wides`, `noballs`, `byes`, `legbyes`, `penalty` | integer | Extra runs and their type. |
+| `wicket_type`, `player_dismissed` | character | How and who, if a wicket fell (`NA` otherwise). |
 
 ## Teaching ideas
 
-- TODO
+- **Comparing women and men:** compare distributions of batting averages and strike rates across the three formats. This works well with the same code applied to two data sets.
+- **Visualisation:** scatterplots of average against strike rate, highlighting players; career timelines from `Start` and `End`; worm plots (cumulative runs by over) for a match from ball-by-ball data.
+- **Summary statistics and their problems:** the batting average divides by the number of times out, not innings, so a player with many not-outs looks better. Why is the average undefined for some players, and how should players with few innings be compared?
+- **Censored data:** a not-out score is a censored observation (the player would have scored at least that many), which leads to survival analysis and Kaplan–Meier estimates of a batter's "survival" in an innings.
+- **Wrangling:** ball-by-ball data need grouping and cumulative sums to get innings totals, partnerships or run rates by over, and joins to the match and player tables.
+- **Modelling:** does the run rate change through a T20 innings? Is there a home advantage? Does winning the toss matter?
+- **Fresh data:** download the latest WBBL or BBL season and update an analysis from a previous year.
 
 ## Things to watch out for
 
-- TODO
+- **Not outs and averages:** `Average` is `NA` when a player has never been out, and very high for players with few innings and many not-outs. Filter on a minimum number of innings before ranking players.
+- **Changes over time:** older matches lack balls faced and other details, T20 internationals only began in 2004–05, and rules (e.g. fielding restrictions, the number of overs in ODIs) have changed, so compare eras with care.
+- **Women's data are smaller:** there are far fewer women's matches, especially Tests (only a handful a year), and Cricsheet's ball-by-ball coverage of women's cricket starts later.
+- **Players for more than one team:** `Country` can list several teams (e.g. a player who moved countries, or played for an ICC World XI), which can break joins and filters on country.
+- **Different naming:** Cricinfo uses `"Women"`/`"Men"` and Cricsheet `"female"`/`"male"`, and player names are spelled differently in the two sources, so joining them needs care.
+- **Shortened matches:** rain-affected matches (Duckworth–Lewis–Stern) have fewer overs, which affects totals and run rates.
+- **Web scraping can break:** if ESPNcricinfo changes its website, `fetch_cricinfo()` may fail until the package is updated; install the latest version from CRAN or GitHub.
 
 ## Used in
 
-- TODO
+- TODO: units, assignments or workshops that use this data.
 
 ## References
 
-- TODO
-
+- Hyndman, R. J., Gray, C., Gupta, S., Wang, T., Chandramouli, H. et al. cricketdata: International Cricket Data. R package. <http://pkg.robjhyndman.com/cricketdata/>. Use `citation("cricketdata")` for the current version.
+- Cricsheet (ball-by-ball data): <https://cricsheet.org>, licensed under ODC-By.
+- ESPNcricinfo Statsguru: <https://stats.espncricinfo.com>
