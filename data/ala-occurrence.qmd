@@ -4,7 +4,7 @@ description: "Species occurrence records from the Atlas of Living Australia."
 categories: [ecology, spatial, R package, API]
 access: "R package / API"
 image: images/ala-occurrence.png
-date-modified: 2026-12-03
+date-modified: 2026-12-10
 ---
 
 ::: {.callout-note appearance="minimal"}
@@ -13,48 +13,117 @@ date-modified: 2026-12-03
 |                     |                                              |
 |---------------------|----------------------------------------------|
 | **Source**          | [Atlas of Living Australia](https://www.ala.org.au), via [galah](https://galah.ala.org.au) |
-| **Access**          | R package / API |
-| **Licence**         | TODO |
-| **Time coverage**   | TODO |
-| **Spatial coverage**| TODO |
-| **Update frequency**| TODO |
-| **Size**            | TODO |
-| **Fresh?**          | TODO |
-| **Local?**          | TODO |
+| **Access**          | R package `galah` (also a Python version), which queries the ALA API; free registration of an email address with the ALA is needed to download records |
+| **Licence**         | Set by each data provider, mostly CC BY 4.0, with some CC0 and CC BY-NC. The licence of each record is in the `license` field |
+| **Time coverage**   | From museum specimens collected in the 1800s to sightings made this week, but most records are from the last few decades |
+| **Spatial coverage**| Australia, including its external territories and marine areas, at the latitude and longitude of each record |
+| **Update frequency**| Continuous: new records are added as data providers (museums, herbaria, government surveys, and citizen science projects such as iNaturalist and eBird) upload them |
+| **Size**            | Well over 100 million records. A single species can be a few hundred rows (e.g. numbats) or millions (e.g. common birds), so check the size with `atlas_counts()` before downloading |
+| **Fresh?**          | Yes: each download gets the latest records, and every student can be given a different species |
+| **Local?**          | Australian plants, animals and fungi, including sightings made by the students themselves through apps like iNaturalist |
 
 :::
 
 ## Overview
 
-The [galah](https://galah.ala.org.au) package provides occurrence data from the [Atlas of Living Australia](https://www.ala.org.au).
+The Atlas of Living Australia (ALA) is Australia's national biodiversity database. It combines records of where and when an organism was seen or collected from hundreds of sources, including museum and herbarium collections, government surveys, research projects and citizen science apps. Each record is an *occurrence*: a species (or other taxon), a location, a date, and information about how it was recorded.
+
+The [galah](https://galah.ala.org.au) package lets you build a query with dplyr-like verbs (`identify()`, `filter()`, `select()`), check how many records match, and then download them as a tibble. Because any species, region and time period can be chosen, the ALA is an endless source of fresh data, and the questions students ask (where, when, how many, and has it changed?) are easy to explain but quickly lead to the hard problems of how the data were collected.
 
 ## Getting the data
 
 ```r
+# install.packages("galah")
 library(galah)
-galah_config(email = "your-email@example.com")
-# TODO: e.g. galah_call() |> identify("Myrmecobius fasciatus") |> atlas_occurrences()
+galah_config(email = "your-email@example.com")   # must be registered at ala.org.au
+
+# How many numbat records are there, by year?
+galah_call() |>
+  identify("Myrmecobius fasciatus") |>
+  filter(year >= 2000) |>
+  group_by(year) |>
+  atlas_counts()
+
+# Download them
+numbats <- galah_call() |>
+  identify("Myrmecobius fasciatus") |>
+  filter(year >= 2000) |>
+  apply_profile(ALA) |>                        # ALA's data quality filters
+  select(group = "basic", year, month, basisOfRecord,
+         stateProvince, coordinateUncertaintyInMeters) |>
+  atlas_occurrences()
 ```
+
+Notes:
+
+- Register the email address at [ala.org.au](https://www.ala.org.au) before calling `galah_config()`; downloads are refused otherwise. Students should each use their own email.
+- `atlas_occurrences()` sends a request that is queued on the ALA server, so a large download can take a few minutes. Use `atlas_counts()` first and narrow the query (by year, region or basis of record) if the count is large.
+- Use `search_taxa()` to check how a name will be matched, `show_all(fields)` or `search_all(fields, "state")` to find field names for `filter()` and `select()`, and `show_values()` to see the values a field can take.
+- Common names work in `identify()` (e.g. `identify("numbat")`), but scientific names are safer.
+- `atlas_species()` gives a list of species for a taxon or region, e.g. to pick a different species for each student.
+- Add `mint_doi = TRUE` to `atlas_occurrences()` to get a DOI for the download, and use `atlas_citation()` to cite it.
 
 ## Data dictionary
 
+### Default columns (`select(group = "basic")`)
+
 | variable | class | description |
 |----------|-------|-------------|
-| TODO     |       |             |
+| `recordID` | character | Unique ID of the record in the ALA. |
+| `scientificName` | character | Scientific name, as matched to the ALA taxonomy. Can be a subspecies or genus, not only a species. |
+| `taxonConceptID` | character | ID (a URL) of the matched taxon in the ALA taxonomy. |
+| `decimalLatitude`, `decimalLongitude` | double | Location of the record (decimal degrees, WGS84). |
+| `eventDate` | POSIXct | Date and time of the observation or collection, in UTC. |
+| `occurrenceStatus` | character | `PRESENT` or `ABSENT` (see below). |
+| `dataResourceName` | character | The data set the record came from, e.g. *iNaturalist Australia*, *eBird Australia*, a museum collection or a survey. |
+
+### Other useful fields
+
+These can be added with `select()`, and used in `filter()` and `group_by()`.
+
+| variable | description |
+|----------|-------------|
+| `year`, `month` | Year and month of the record. |
+| `basisOfRecord` | How the record was made, e.g. `HUMAN_OBSERVATION`, `PRESERVED_SPECIMEN`, `MACHINE_OBSERVATION`. |
+| `stateProvince`, `cl22` | State or territory (`cl22` is the ALA's spatial layer version). Other `cl` layers give regions such as LGAs and IBRA bioregions. |
+| `coordinateUncertaintyInMeters` | How precise the location is, in metres. Often missing. |
+| `vernacularName` | Common name. |
+| `species`, `genus`, `family`, `order`, `class` | The taxonomic hierarchy. |
+| `individualCount` | Number of individuals, when recorded. |
+| `license` | Licence of the record. |
+| `sensitive` | Whether the location has been generalised to protect the species. |
 
 ## Teaching ideas
 
-- TODO
+- **Fresh data for each student:** give each student a different species (e.g. from `atlas_species()` for a family or region) and the same set of questions, so everyone practises the same methods but gets different answers. The [ecotourism](ecotourism.qmd) data show how to link occurrences to weather and tourism data.
+- **Querying an API:** count first, then download; filter on the server rather than in R. A good introduction to working with data too large to download in full.
+- **Maps:** plot occurrences over a map of Australia (e.g. with ozmaps or sf), facet by decade, or count records by state or bioregion.
+- **Seasonality and trends:** sightings by month (migratory birds, flowering orchids) and by year. Is the species becoming rarer, or are there just more people looking (and using apps)? Compare with the counts of all records in the same region as a measure of effort.
+- **Data provenance:** compare `basisOfRecord` and `dataResourceName` over time, e.g. museum specimens in the 1900s versus phone photos on iNaturalist now, and discuss how this changes what the data can tell us.
+- **Data cleaning:** find records in the sea for a land animal, outside the known range, at 0,0, or with large coordinate uncertainty, and compare the data with and without `apply_profile(ALA)`.
+- **Contributing data:** students record a sighting with iNaturalist and later find it in the ALA, which makes clear where the data come from.
 
 ## Things to watch out for
 
-- TODO
+- **Presence-only data:** a record shows where someone saw the organism and reported it, not where it is absent. Counts of records reflect where and when people look (cities, roads, national parks, weekends and holidays), as much as where the organism lives. Comparing counts between species, places or years needs care.
+- **Recording effort has grown enormously:** the number of records has risen sharply since smartphone apps became popular, so an increase in sightings over time usually does not mean the species is more common.
+- **Absences:** some survey data sets include `ABSENT` records. Filter to `occurrenceStatus == "PRESENT"` (the ALA data quality profile does this) unless the absences are wanted.
+- **Data quality:** there are records with wrong or swapped coordinates, coordinates at the centre of a state or grid cell, captive or garden animals, and misidentifications. `apply_profile(ALA)` removes many, but not all.
+- **Sensitive species:** the locations of threatened or sensitive species are generalised (rounded to 1, 10 or more km) to protect them, so fine-scale maps are misleading for these species.
+- **Taxonomy changes:** names change, and `identify()` matches to the ALA's current taxonomy, which may include subspecies and synonyms. Check `scientificName` in the result, and what `search_taxa()` matched.
+- **Dates and times:** `eventDate` is in UTC, so convert to Australian time before looking at the time of day. Many records have no time (shown as midnight), and old specimens may only have a year.
+- **Duplicates:** the same observation can be uploaded by more than one provider.
+- **Results change:** a query run next month gives slightly different data, so record the date of the download (or mint a DOI) for reproducibility.
+- **Download limits:** very large queries are slow and can fail; narrow them first.
 
 ## Used in
 
-- TODO
+- The [ecotourism](ecotourism.qmd) package, whose occurrence tables were downloaded from the ALA with galah.
+- Monash assignments (Di Cook): (1) each student was given an organism from the ALA to investigate with the ecotourism weather and tourism data; (2) each student given a location for a new plane storage facility and asked to investigate effect on endangered species, and suitable weather conditions. 
 
 ## References
 
-- TODO
-
+- Westgate, M., Kellie, D., Stevenson, M. and Newman, P. galah: Biodiversity Data from the GBIF Node Network. R package. <https://galah.ala.org.au>
+- Atlas of Living Australia: <https://www.ala.org.au>. To cite a download, use `atlas_citation()` or a DOI minted with `mint_doi = TRUE`.
+- ALA terms of use and data licensing: <https://www.ala.org.au/terms-of-use/>
+- galah also works with other national nodes of the Global Biodiversity Information Facility ([GBIF](https://www.gbif.org)), via `galah_config(atlas = ...)`, for data from other countries.

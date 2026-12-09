@@ -180,7 +180,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#getting-the-data" id="toc-getting-the-data" class="nav-link" data-scroll-target="#getting-the-data">Getting the data</a></li>
-  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data dictionary</a>
+  <ul class="collapse">
+  <li><a href="#default-columns-selectgroup-basic" id="toc-default-columns-selectgroup-basic" class="nav-link" data-scroll-target="#default-columns-selectgroup-basic">Default columns (<code>select(group = "basic")</code>)</a></li>
+  <li><a href="#other-useful-fields" id="toc-other-useful-fields" class="nav-link" data-scroll-target="#other-useful-fields">Other useful fields</a></li>
+  </ul></li>
   <li><a href="#teaching-ideas" id="toc-teaching-ideas" class="nav-link" data-scroll-target="#teaching-ideas">Teaching ideas</a></li>
   <li><a href="#things-to-watch-out-for" id="toc-things-to-watch-out-for" class="nav-link" data-scroll-target="#things-to-watch-out-for">Things to watch out for</a></li>
   <li><a href="#used-in" id="toc-used-in" class="nav-link" data-scroll-target="#used-in">Used in</a></li>
@@ -216,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">3 December 2026</p>
+      <p class="date-modified">10 December 2026</p>
     </div>
   </div>
     
@@ -245,35 +249,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Access</strong></td>
-<td>R package / API</td>
+<td>R package <code>galah</code> (also a Python version), which queries the ALA API; free registration of an email address with the ALA is needed to download records</td>
 </tr>
 <tr class="odd">
 <td><strong>Licence</strong></td>
-<td>TODO</td>
+<td>Set by each data provider, mostly CC BY 4.0, with some CC0 and CC BY-NC. The licence of each record is in the <code>license</code> field</td>
 </tr>
 <tr class="even">
 <td><strong>Time coverage</strong></td>
-<td>TODO</td>
+<td>From museum specimens collected in the 1800s to sightings made this week, but most records are from the last few decades</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial coverage</strong></td>
-<td>TODO</td>
+<td>Australia, including its external territories and marine areas, at the latitude and longitude of each record</td>
 </tr>
 <tr class="even">
 <td><strong>Update frequency</strong></td>
-<td>TODO</td>
+<td>Continuous: new records are added as data providers (museums, herbaria, government surveys, and citizen science projects such as iNaturalist and eBird) upload them</td>
 </tr>
 <tr class="odd">
 <td><strong>Size</strong></td>
-<td>TODO</td>
+<td>Well over 100 million records. A single species can be a few hundred rows (e.g.&nbsp;numbats) or millions (e.g.&nbsp;common birds), so check the size with <code>atlas_counts()</code> before downloading</td>
 </tr>
 <tr class="even">
 <td><strong>Fresh?</strong></td>
-<td>TODO</td>
+<td>Yes: each download gets the latest records, and every student can be given a different species</td>
 </tr>
 <tr class="odd">
 <td><strong>Local?</strong></td>
-<td>TODO</td>
+<td>Australian plants, animals and fungi, including sightings made by the students themselves through apps like iNaturalist</td>
 </tr>
 </tbody>
 </table>
@@ -281,17 +285,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The <a href="https://galah.ala.org.au">galah</a> package provides occurrence data from the <a href="https://www.ala.org.au">Atlas of Living Australia</a>.</p>
+<p>The Atlas of Living Australia (ALA) is Australia’s national biodiversity database. It combines records of where and when an organism was seen or collected from hundreds of sources, including museum and herbarium collections, government surveys, research projects and citizen science apps. Each record is an <em>occurrence</em>: a species (or other taxon), a location, a date, and information about how it was recorded.</p>
+<p>The <a href="https://galah.ala.org.au">galah</a> package lets you build a query with dplyr-like verbs (<code>identify()</code>, <code>filter()</code>, <code>select()</code>), check how many records match, and then download them as a tibble. Because any species, region and time period can be chosen, the ALA is an endless source of fresh data, and the questions students ask (where, when, how many, and has it changed?) are easy to explain but quickly lead to the hard problems of how the data were collected.</p>
 </section>
 <section id="getting-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="getting-the-data">Getting the data</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(galah)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">galah_config</span>(<span class="at">email =</span> <span class="st">"your-email@example.com"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: e.g. galah_call() |&gt; identify("Myrmecobius fasciatus") |&gt; atlas_occurrences()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("galah")</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(galah)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">galah_config</span>(<span class="at">email =</span> <span class="st">"your-email@example.com"</span>)   <span class="co"># must be registered at ala.org.au</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># How many numbat records are there, by year?</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">galah_call</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identify</span>(<span class="st">"Myrmecobius fasciatus"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">2000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">atlas_counts</span>()</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Download them</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>numbats <span class="ot">&lt;-</span> <span class="fu">galah_call</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">identify</span>(<span class="st">"Myrmecobius fasciatus"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">2000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">apply_profile</span>(ALA) <span class="sc">|&gt;</span>                        <span class="co"># ALA's data quality filters</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">group =</span> <span class="st">"basic"</span>, year, month, basisOfRecord,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>         stateProvince, coordinateUncertaintyInMeters) <span class="sc">|&gt;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">atlas_occurrences</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Notes:</p>
+<ul>
+<li>Register the email address at <a href="https://www.ala.org.au">ala.org.au</a> before calling <code>galah_config()</code>; downloads are refused otherwise. Students should each use their own email.</li>
+<li><code>atlas_occurrences()</code> sends a request that is queued on the ALA server, so a large download can take a few minutes. Use <code>atlas_counts()</code> first and narrow the query (by year, region or basis of record) if the count is large.</li>
+<li>Use <code>search_taxa()</code> to check how a name will be matched, <code>show_all(fields)</code> or <code>search_all(fields, "state")</code> to find field names for <code>filter()</code> and <code>select()</code>, and <code>show_values()</code> to see the values a field can take.</li>
+<li>Common names work in <code>identify()</code> (e.g.&nbsp;<code>identify("numbat")</code>), but scientific names are safer.</li>
+<li><code>atlas_species()</code> gives a list of species for a taxon or region, e.g.&nbsp;to pick a different species for each student.</li>
+<li>Add <code>mint_doi = TRUE</code> to <code>atlas_occurrences()</code> to get a DOI for the download, and use <code>atlas_citation()</code> to cite it.</li>
+</ul>
 </section>
 <section id="data-dictionary" class="level2">
 <h2 class="anchored" data-anchor-id="data-dictionary">Data dictionary</h2>
+<section id="default-columns-selectgroup-basic" class="level3">
+<h3 class="anchored" data-anchor-id="default-columns-selectgroup-basic">Default columns (<code>select(group = "basic")</code>)</h3>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 43%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>variable</th>
@@ -301,35 +338,139 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>TODO</td>
-<td></td>
-<td></td>
+<td><code>recordID</code></td>
+<td>character</td>
+<td>Unique ID of the record in the ALA.</td>
+</tr>
+<tr class="even">
+<td><code>scientificName</code></td>
+<td>character</td>
+<td>Scientific name, as matched to the ALA taxonomy. Can be a subspecies or genus, not only a species.</td>
+</tr>
+<tr class="odd">
+<td><code>taxonConceptID</code></td>
+<td>character</td>
+<td>ID (a URL) of the matched taxon in the ALA taxonomy.</td>
+</tr>
+<tr class="even">
+<td><code>decimalLatitude</code>, <code>decimalLongitude</code></td>
+<td>double</td>
+<td>Location of the record (decimal degrees, WGS84).</td>
+</tr>
+<tr class="odd">
+<td><code>eventDate</code></td>
+<td>POSIXct</td>
+<td>Date and time of the observation or collection, in UTC.</td>
+</tr>
+<tr class="even">
+<td><code>occurrenceStatus</code></td>
+<td>character</td>
+<td><code>PRESENT</code> or <code>ABSENT</code> (see below).</td>
+</tr>
+<tr class="odd">
+<td><code>dataResourceName</code></td>
+<td>character</td>
+<td>The data set the record came from, e.g.&nbsp;<em>iNaturalist Australia</em>, <em>eBird Australia</em>, a museum collection or a survey.</td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="other-useful-fields" class="level3">
+<h3 class="anchored" data-anchor-id="other-useful-fields">Other useful fields</h3>
+<p>These can be added with <code>select()</code>, and used in <code>filter()</code> and <code>group_by()</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 43%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>variable</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>year</code>, <code>month</code></td>
+<td>Year and month of the record.</td>
+</tr>
+<tr class="even">
+<td><code>basisOfRecord</code></td>
+<td>How the record was made, e.g.&nbsp;<code>HUMAN_OBSERVATION</code>, <code>PRESERVED_SPECIMEN</code>, <code>MACHINE_OBSERVATION</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>stateProvince</code>, <code>cl22</code></td>
+<td>State or territory (<code>cl22</code> is the ALA’s spatial layer version). Other <code>cl</code> layers give regions such as LGAs and IBRA bioregions.</td>
+</tr>
+<tr class="even">
+<td><code>coordinateUncertaintyInMeters</code></td>
+<td>How precise the location is, in metres. Often missing.</td>
+</tr>
+<tr class="odd">
+<td><code>vernacularName</code></td>
+<td>Common name.</td>
+</tr>
+<tr class="even">
+<td><code>species</code>, <code>genus</code>, <code>family</code>, <code>order</code>, <code>class</code></td>
+<td>The taxonomic hierarchy.</td>
+</tr>
+<tr class="odd">
+<td><code>individualCount</code></td>
+<td>Number of individuals, when recorded.</td>
+</tr>
+<tr class="even">
+<td><code>license</code></td>
+<td>Licence of the record.</td>
+</tr>
+<tr class="odd">
+<td><code>sensitive</code></td>
+<td>Whether the location has been generalised to protect the species.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
 <section id="teaching-ideas" class="level2">
 <h2 class="anchored" data-anchor-id="teaching-ideas">Teaching ideas</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Fresh data for each student:</strong> give each student a different species (e.g.&nbsp;from <code>atlas_species()</code> for a family or region) and the same set of questions, so everyone practises the same methods but gets different answers. The <a href="../data/ecotourism.html">ecotourism</a> data show how to link occurrences to weather and tourism data.</li>
+<li><strong>Querying an API:</strong> count first, then download; filter on the server rather than in R. A good introduction to working with data too large to download in full.</li>
+<li><strong>Maps:</strong> plot occurrences over a map of Australia (e.g.&nbsp;with ozmaps or sf), facet by decade, or count records by state or bioregion.</li>
+<li><strong>Seasonality and trends:</strong> sightings by month (migratory birds, flowering orchids) and by year. Is the species becoming rarer, or are there just more people looking (and using apps)? Compare with the counts of all records in the same region as a measure of effort.</li>
+<li><strong>Data provenance:</strong> compare <code>basisOfRecord</code> and <code>dataResourceName</code> over time, e.g.&nbsp;museum specimens in the 1900s versus phone photos on iNaturalist now, and discuss how this changes what the data can tell us.</li>
+<li><strong>Data cleaning:</strong> find records in the sea for a land animal, outside the known range, at 0,0, or with large coordinate uncertainty, and compare the data with and without <code>apply_profile(ALA)</code>.</li>
+<li><strong>Contributing data:</strong> students record a sighting with iNaturalist and later find it in the ALA, which makes clear where the data come from.</li>
 </ul>
 </section>
 <section id="things-to-watch-out-for" class="level2">
 <h2 class="anchored" data-anchor-id="things-to-watch-out-for">Things to watch out for</h2>
 <ul>
-<li>TODO</li>
+<li><strong>Presence-only data:</strong> a record shows where someone saw the organism and reported it, not where it is absent. Counts of records reflect where and when people look (cities, roads, national parks, weekends and holidays), as much as where the organism lives. Comparing counts between species, places or years needs care.</li>
+<li><strong>Recording effort has grown enormously:</strong> the number of records has risen sharply since smartphone apps became popular, so an increase in sightings over time usually does not mean the species is more common.</li>
+<li><strong>Absences:</strong> some survey data sets include <code>ABSENT</code> records. Filter to <code>occurrenceStatus == "PRESENT"</code> (the ALA data quality profile does this) unless the absences are wanted.</li>
+<li><strong>Data quality:</strong> there are records with wrong or swapped coordinates, coordinates at the centre of a state or grid cell, captive or garden animals, and misidentifications. <code>apply_profile(ALA)</code> removes many, but not all.</li>
+<li><strong>Sensitive species:</strong> the locations of threatened or sensitive species are generalised (rounded to 1, 10 or more km) to protect them, so fine-scale maps are misleading for these species.</li>
+<li><strong>Taxonomy changes:</strong> names change, and <code>identify()</code> matches to the ALA’s current taxonomy, which may include subspecies and synonyms. Check <code>scientificName</code> in the result, and what <code>search_taxa()</code> matched.</li>
+<li><strong>Dates and times:</strong> <code>eventDate</code> is in UTC, so convert to Australian time before looking at the time of day. Many records have no time (shown as midnight), and old specimens may only have a year.</li>
+<li><strong>Duplicates:</strong> the same observation can be uploaded by more than one provider.</li>
+<li><strong>Results change:</strong> a query run next month gives slightly different data, so record the date of the download (or mint a DOI) for reproducibility.</li>
+<li><strong>Download limits:</strong> very large queries are slow and can fail; narrow them first.</li>
 </ul>
 </section>
 <section id="used-in" class="level2">
 <h2 class="anchored" data-anchor-id="used-in">Used in</h2>
 <ul>
-<li>TODO</li>
+<li>The <a href="../data/ecotourism.html">ecotourism</a> package, whose occurrence tables were downloaded from the ALA with galah.</li>
+<li>Monash assignments (Di Cook): (1) each student was given an organism from the ALA to investigate with the ecotourism weather and tourism data; (2) each student given a location for a new plane storage facility and asked to investigate effect on endangered species, and suitable weather conditions.</li>
 </ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
-<li>TODO</li>
+<li>Westgate, M., Kellie, D., Stevenson, M. and Newman, P. galah: Biodiversity Data from the GBIF Node Network. R package. <a href="https://galah.ala.org.au" class="uri">https://galah.ala.org.au</a></li>
+<li>Atlas of Living Australia: <a href="https://www.ala.org.au" class="uri">https://www.ala.org.au</a>. To cite a download, use <code>atlas_citation()</code> or a DOI minted with <code>mint_doi = TRUE</code>.</li>
+<li>ALA terms of use and data licensing: <a href="https://www.ala.org.au/terms-of-use/" class="uri">https://www.ala.org.au/terms-of-use/</a></li>
+<li>galah also works with other national nodes of the Global Biodiversity Information Facility (<a href="https://www.gbif.org">GBIF</a>), via <code>galah_config(atlas = ...)</code>, for data from other countries.</li>
 </ul>
 
 
