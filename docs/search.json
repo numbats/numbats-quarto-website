@@ -690,56 +690,56 @@
     "href": "data/pedestrian.html",
     "title": "Melbourne pedestrian sensor data",
     "section": "",
-    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nCity of Melbourne Pedestrian Counting System\n\n\nAccess\nR package rwalkr; sample in tsibble (tsibble::pedestrian)\n\n\nLicence\nTODO: check City of Melbourne open data licence\n\n\nTime coverage\nSome sensors since July 2009, hourly\n\n\nSpatial coverage\nMelbourne CBD, sensors at fixed locations\n\n\nUpdate frequency\nTODO\n\n\nSize\ntsibble::pedestrian: 66,037 rows, 4 sensors, 2015–2016\n\n\nFresh?\nYes, new counts are added continuously\n\n\nLocal?\nYes, Melbourne CBD"
+    "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nCity of Melbourne Pedestrian Counting System, published on the City of Melbourne open data portal\n\n\nAccess\nR package rwalkr (GitHub only); sample in tsibble (tsibble::pedestrian); CSV or API from the open data portal\n\n\nLicence\nCity of Melbourne open data is released under CC BY 4.0 (attribute the City of Melbourne)\n\n\nTime coverage\nHourly, from May 2009 for the first sensors to the present\n\n\nSpatial coverage\nMelbourne CBD and nearby areas (e.g. Docklands, Southbank, Carlton), 80+ sensors at fixed locations\n\n\nUpdate frequency\nNew counts are added daily\n\n\nSize\nAbout 8,760 rows per sensor per year, so roughly 700,000 rows a year for all sensors. tsibble::pedestrian: 66,037 rows, 4 sensors, 2015–2016\n\n\nFresh?\nYes, students can download the latest weeks of counts\n\n\nLocal?\nYes, Melbourne CBD: the streets, stations and markets that Monash students walk through"
   },
   {
     "objectID": "data/pedestrian.html#overview",
     "href": "data/pedestrian.html#overview",
     "title": "Melbourne pedestrian sensor data",
     "section": "Overview",
-    "text": "Overview\nThe Melbourne pedestrian sensor data provide hourly counts of pedestrians walking past sensors in downtown Melbourne. Some sensors have been installed since July 2009. This data is useful for studying temporal trends at multiple sites. Some locations have strong daily and weekday patterns, and some have none."
+    "text": "Overview\nThe City of Melbourne counts pedestrians with sensors mounted on awnings and poles at fixed locations around the city, and publishes the number of people walking past each sensor every hour. The first sensors were installed in 2009, and the network has grown to more than 80 locations. The council uses the data to plan events, transport and urban design, and to measure the city’s economic activity, for example its recovery after the COVID-19 lockdowns.\nFor teaching, the data are a rich set of many related time series. Some locations have strong daily and weekday patterns (commuter peaks at Flinders Street and Southern Cross stations), some are busiest at weekends or lunchtime (markets and shopping streets), and some have none. Public holidays, events (New Year’s Eve, Moomba, the AFL Grand Final parade), the weather, and lockdowns all leave visible marks."
   },
   {
     "objectID": "data/pedestrian.html#getting-the-data",
     "href": "data/pedestrian.html#getting-the-data",
     "title": "Melbourne pedestrian sensor data",
     "section": "Getting the data",
-    "text": "Getting the data\nA small sample ships with tsibble:\nlibrary(tsibble)\npedestrian\nFresh data can be downloaded with rwalkr:\n# remotes::install_github(\"earowang/rwalkr\")\nlibrary(rwalkr)\nwalk &lt;- melb_walk(from = as.Date(\"2025-01-01\"), to = as.Date(\"2025-01-31\"))"
+    "text": "Getting the data\nA small sample ships with tsibble:\nlibrary(tsibble)\npedestrian\nFresh data can be downloaded with rwalkr:\n# remotes::install_github(\"earowang/rwalkr\")\nlibrary(rwalkr)\nwalk &lt;- melb_walk(from = as.Date(\"2025-01-01\"), to = as.Date(\"2025-01-31\"))\n\nsensors &lt;- pull_sensor()   # sensor names, IDs and locations\nNotes:\n\nmelb_walk() downloads one day at a time, so a long period is slow; download a few weeks or months, and save the result.\nrwalkr was archived on CRAN, so install it from GitHub. If it stops working because the City changes its website, download the CSV files directly from the open data portal: search for Pedestrian Counting System (hourly counts) and Pedestrian Counting System - Sensor Locations.\nTo use the result as a tsibble: as_tsibble(walk, key = Sensor, index = Date_Time)."
   },
   {
     "objectID": "data/pedestrian.html#data-dictionary",
     "href": "data/pedestrian.html#data-dictionary",
     "title": "Melbourne pedestrian sensor data",
     "section": "Data dictionary",
-    "text": "Data dictionary\n\ntsibble::pedestrian\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nSensor\ncharacter\nSensor location name (key)\n\n\nDate_Time\nPOSIXct\nDate and time of the hourly count (index)\n\n\nDate\nDate\nDate of the count\n\n\nTime\ninteger\nHour of the day, 0–23\n\n\nCount\ninteger\nNumber of pedestrians counted in that hour"
+    "text": "Data dictionary\n\ntsibble::pedestrian and rwalkr::melb_walk()\nBoth have the same five columns. The sample has four sensors: Birrarung Marr, Bourke Street Mall (North), QV Market-Elizabeth St (West) and Southern Cross Station, from 1 January 2015 to 31 December 2016.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nSensor\ncharacter\nSensor location name (key)\n\n\nDate_Time\nPOSIXct\nDate and time of the hourly count, in Melbourne time (index)\n\n\nDate\nDate\nDate of the count\n\n\nTime\ninteger\nHour of the day, 0–23 (the hour the count starts)\n\n\nCount\ninteger\nNumber of pedestrians counted in that hour, in both directions\n\n\n\n\n\nrwalkr::pull_sensor()\nOne row per sensor, with its name, ID, status, installation date, and latitude and longitude, for joining counts to locations and mapping them."
   },
   {
     "objectID": "data/pedestrian.html#teaching-ideas",
     "href": "data/pedestrian.html#teaching-ideas",
     "title": "Melbourne pedestrian sensor data",
     "section": "Teaching ideas",
-    "text": "Teaching ideas\n\nSubset in time.\nMake plots of series at a sensor to study daily, weekly, or longer term trends.\nCompare patterns at different sensors using plots.\nExplore missing value patterns.\nExamine approaches to imputing missing values.\nForecast counts a few hours, days or months ahead.\nCombine with weather data to examine the relationship between pedestrian counts and temperature or precipitation."
+    "text": "Teaching ideas\n\nWrangling dates and times: subset in time, extract the weekday and hour, and mark public holidays (e.g. with the tsibble or timeDate packages).\nPlotting time series: make plots of a sensor to study daily, weekly or longer-term patterns. Calendar plots (sugrrants::frame_calendar()) show the daily pattern for every day of the year on one page.\nComparing locations: facet or overlay sensors, or cluster sensors by the shape of their daily pattern (commuter, shopping, nightlife, park).\nMissing values: explore when and where counts are missing, make the gaps explicit, and compare methods for imputing them.\nForecasting: forecast counts a few hours, days or months ahead, with multiple seasonality (daily and weekly).\nStructural breaks and events: find the COVID-19 lockdowns, New Year’s Eve, and major events in the data, and measure how quickly counts recovered.\nJoining with other data: add the weather (e.g. Bureau of Meteorology data for Melbourne Olympic Park) to examine the relationship with temperature and rain, or the sensor locations to make maps.\nFresh data each year: each cohort downloads the most recent period, so the answers change from year to year."
   },
   {
     "objectID": "data/pedestrian.html#things-to-watch-out-for",
     "href": "data/pedestrian.html#things-to-watch-out-for",
     "title": "Melbourne pedestrian sensor data",
     "section": "Things to watch out for",
-    "text": "Things to watch out for\n\nSensors have gaps (implicit missing values); use tsibble::has_gaps() and fill_gaps() to make them explicit.\nSensors are added, moved and removed over time, so the set of locations changes.\nCOVID-19 lockdowns (2020–2021) produce large structural breaks."
+    "text": "Things to watch out for\n\nGaps: sensors have gaps (implicit missing values) when they are faulty or being maintained, sometimes for weeks; use tsibble::has_gaps(), scan_gaps() and fill_gaps() to find them and make them explicit.\nZeros versus missing: a faulty sensor sometimes reports zero (or an implausibly constant count) instead of a missing value, so check runs of zeros at busy locations.\nSensors change: sensors are added, moved, renamed and removed, so the set of locations changes over time, and the same name can refer to slightly different places. Check pull_sensor() for installation dates.\nChanges in technology: sensors have been upgraded over the years, which can shift the level of the counts at a location.\nDaylight saving: in Melbourne time, the day daylight saving starts has 23 hours and the day it ends has 25, which shows up as a missing or duplicated hour.\nStructural breaks: COVID-19 lockdowns (2020–2021) produce large structural breaks, and counts at some sites have not returned to the levels before 2020.\nCounts are of people passing, not of different people: the same person can be counted by several sensors or several times, so counts can’t be added up to the number of visitors to the city.\nDirection: the counts used here combine both directions. The open data portal also has the count for each direction."
   },
   {
     "objectID": "data/pedestrian.html#used-in",
     "href": "data/pedestrian.html#used-in",
     "title": "Melbourne pedestrian sensor data",
     "section": "Used in",
-    "text": "Used in\n\nTODO: e.g. ETC5512, ETC5521, ETC5500"
+    "text": "Used in\n\nWang, E., Cook, D. and Hyndman, R. J. (2020), calendar-based graphics (the sugrrants package), and the tsibble paper (see References).\nMonash units on time series (ETC3550, ETF3231,ETF5231 ) and data visualisation (ETC1010/5510, ETC5521, ETC5512).\nA fun exercise is to have students choose between spots for a new coffee shop based on pedestrian traffic, and map out the type of products and open hours based on temporal patterns."
   },
   {
     "objectID": "data/pedestrian.html#references",
     "href": "data/pedestrian.html#references",
     "title": "Melbourne pedestrian sensor data",
     "section": "References",
-    "text": "References\n\nCity of Melbourne Pedestrian Counting System: https://www.pedestrian.melbourne.vic.gov.au/\nWang, E. rwalkr: https://github.com/earowang/rwalkr"
+    "text": "References\n\nCity of Melbourne Pedestrian Counting System: https://www.pedestrian.melbourne.vic.gov.au/\nCity of Melbourne open data portal: https://data.melbourne.vic.gov.au\nWang, E. rwalkr: API to Melbourne Pedestrian Data. R package. https://github.com/earowang/rwalkr\nWang, E., Cook, D. and Hyndman, R. J. (2020). Calendar-based graphics for visualizing people’s daily schedules. Journal of Computational and Graphical Statistics, 29(3), 490–502.\nWang, E., Cook, D. and Hyndman, R. J. (2020). A new tidy data structure to support exploration and modeling of temporal data. Journal of Computational and Graphical Statistics, 29(3), 466–478."
   },
   {
     "objectID": "data/ozcrime.html",
