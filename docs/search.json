@@ -688,56 +688,56 @@
   {
     "objectID": "data/pedestrian.html",
     "href": "data/pedestrian.html",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "",
     "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nCity of Melbourne Pedestrian Counting System, published on the City of Melbourne open data portal\n\n\nAccess\nR package rwalkr (GitHub only); sample in tsibble (tsibble::pedestrian); CSV or API from the open data portal\n\n\nLicence\nCity of Melbourne open data is released under CC BY 4.0 (attribute the City of Melbourne)\n\n\nTime coverage\nHourly, from May 2009 for the first sensors to the present\n\n\nSpatial coverage\nMelbourne CBD and nearby areas (e.g. Docklands, Southbank, Carlton), 80+ sensors at fixed locations\n\n\nUpdate frequency\nNew counts are added daily\n\n\nSize\nAbout 8,760 rows per sensor per year, so roughly 700,000 rows a year for all sensors. tsibble::pedestrian: 66,037 rows, 4 sensors, 2015–2016\n\n\nFresh?\nYes, students can download the latest weeks of counts\n\n\nLocal?\nYes, Melbourne CBD: the streets, stations and markets that Monash students walk through"
   },
   {
     "objectID": "data/pedestrian.html#overview",
     "href": "data/pedestrian.html#overview",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Overview",
     "text": "Overview\nThe City of Melbourne counts pedestrians with sensors mounted on awnings and poles at fixed locations around the city, and publishes the number of people walking past each sensor every hour. The first sensors were installed in 2009, and the network has grown to more than 80 locations. The council uses the data to plan events, transport and urban design, and to measure the city’s economic activity, for example its recovery after the COVID-19 lockdowns.\nFor teaching, the data are a rich set of many related time series. Some locations have strong daily and weekday patterns (commuter peaks at Flinders Street and Southern Cross stations), some are busiest at weekends or lunchtime (markets and shopping streets), and some have none. Public holidays, events (New Year’s Eve, Moomba, the AFL Grand Final parade), the weather, and lockdowns all leave visible marks."
   },
   {
     "objectID": "data/pedestrian.html#getting-the-data",
     "href": "data/pedestrian.html#getting-the-data",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Getting the data",
     "text": "Getting the data\nA small sample ships with tsibble:\nlibrary(tsibble)\npedestrian\nFresh data can be downloaded with rwalkr:\n# remotes::install_github(\"earowang/rwalkr\")\nlibrary(rwalkr)\nwalk &lt;- melb_walk(from = as.Date(\"2025-01-01\"), to = as.Date(\"2025-01-31\"))\n\nsensors &lt;- pull_sensor()   # sensor names, IDs and locations\nNotes:\n\nmelb_walk() downloads one day at a time, so a long period is slow; download a few weeks or months, and save the result.\nrwalkr was archived on CRAN, so install it from GitHub. If it stops working because the City changes its website, download the CSV files directly from the open data portal: search for Pedestrian Counting System (hourly counts) and Pedestrian Counting System - Sensor Locations.\nTo use the result as a tsibble: as_tsibble(walk, key = Sensor, index = Date_Time)."
   },
   {
     "objectID": "data/pedestrian.html#data-dictionary",
     "href": "data/pedestrian.html#data-dictionary",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Data dictionary",
     "text": "Data dictionary\n\ntsibble::pedestrian and rwalkr::melb_walk()\nBoth have the same five columns. The sample has four sensors: Birrarung Marr, Bourke Street Mall (North), QV Market-Elizabeth St (West) and Southern Cross Station, from 1 January 2015 to 31 December 2016.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nSensor\ncharacter\nSensor location name (key)\n\n\nDate_Time\nPOSIXct\nDate and time of the hourly count, in Melbourne time (index)\n\n\nDate\nDate\nDate of the count\n\n\nTime\ninteger\nHour of the day, 0–23 (the hour the count starts)\n\n\nCount\ninteger\nNumber of pedestrians counted in that hour, in both directions\n\n\n\n\n\nrwalkr::pull_sensor()\nOne row per sensor, with its name, ID, status, installation date, and latitude and longitude, for joining counts to locations and mapping them."
   },
   {
     "objectID": "data/pedestrian.html#teaching-ideas",
     "href": "data/pedestrian.html#teaching-ideas",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Teaching ideas",
     "text": "Teaching ideas\n\nWrangling dates and times: subset in time, extract the weekday and hour, and mark public holidays (e.g. with the tsibble or timeDate packages).\nPlotting time series: make plots of a sensor to study daily, weekly or longer-term patterns. Calendar plots (sugrrants::frame_calendar()) show the daily pattern for every day of the year on one page.\nComparing locations: facet or overlay sensors, or cluster sensors by the shape of their daily pattern (commuter, shopping, nightlife, park).\nMissing values: explore when and where counts are missing, make the gaps explicit, and compare methods for imputing them.\nForecasting: forecast counts a few hours, days or months ahead, with multiple seasonality (daily and weekly).\nStructural breaks and events: find the COVID-19 lockdowns, New Year’s Eve, and major events in the data, and measure how quickly counts recovered.\nJoining with other data: add the weather (e.g. Bureau of Meteorology data for Melbourne Olympic Park) to examine the relationship with temperature and rain, or the sensor locations to make maps.\nFresh data each year: each cohort downloads the most recent period, so the answers change from year to year."
   },
   {
     "objectID": "data/pedestrian.html#things-to-watch-out-for",
     "href": "data/pedestrian.html#things-to-watch-out-for",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Things to watch out for",
     "text": "Things to watch out for\n\nGaps: sensors have gaps (implicit missing values) when they are faulty or being maintained, sometimes for weeks; use tsibble::has_gaps(), scan_gaps() and fill_gaps() to find them and make them explicit.\nZeros versus missing: a faulty sensor sometimes reports zero (or an implausibly constant count) instead of a missing value, so check runs of zeros at busy locations.\nSensors change: sensors are added, moved, renamed and removed, so the set of locations changes over time, and the same name can refer to slightly different places. Check pull_sensor() for installation dates.\nChanges in technology: sensors have been upgraded over the years, which can shift the level of the counts at a location.\nDaylight saving: in Melbourne time, the day daylight saving starts has 23 hours and the day it ends has 25, which shows up as a missing or duplicated hour.\nStructural breaks: COVID-19 lockdowns (2020–2021) produce large structural breaks, and counts at some sites have not returned to the levels before 2020.\nCounts are of people passing, not of different people: the same person can be counted by several sensors or several times, so counts can’t be added up to the number of visitors to the city.\nDirection: the counts used here combine both directions. The open data portal also has the count for each direction."
   },
   {
     "objectID": "data/pedestrian.html#used-in",
     "href": "data/pedestrian.html#used-in",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "Used in",
     "text": "Used in\n\nWang, E., Cook, D. and Hyndman, R. J. (2020), calendar-based graphics (the sugrrants package), and the tsibble paper (see References).\nMonash units on time series (ETC3550, ETF3231,ETF5231 ) and data visualisation (ETC1010/5510, ETC5521, ETC5512).\nA fun exercise is to have students choose between spots for a new coffee shop based on pedestrian traffic, and map out the type of products and open hours based on temporal patterns."
   },
   {
     "objectID": "data/pedestrian.html#references",
     "href": "data/pedestrian.html#references",
-    "title": "Melbourne pedestrian sensor data",
+    "title": "Melbourne pedestrian sensors",
     "section": "References",
     "text": "References\n\nCity of Melbourne Pedestrian Counting System: https://www.pedestrian.melbourne.vic.gov.au/\nCity of Melbourne open data portal: https://data.melbourne.vic.gov.au\nWang, E. rwalkr: API to Melbourne Pedestrian Data. R package. https://github.com/earowang/rwalkr\nWang, E., Cook, D. and Hyndman, R. J. (2020). Calendar-based graphics for visualizing people’s daily schedules. Journal of Computational and Graphical Statistics, 29(3), 490–502.\nWang, E., Cook, D. and Hyndman, R. J. (2020). A new tidy data structure to support exploration and modeling of temporal data. Journal of Computational and Graphical Statistics, 29(3), 466–478."
   },
@@ -1227,112 +1227,112 @@
   {
     "objectID": "data/cricket.html",
     "href": "data/cricket.html",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "",
     "text": "NoteAt a glance\n\n\n\n\n\n\nSource\ncricketdata, which downloads from ESPNcricinfo (career and innings statistics) and Cricsheet (ball-by-ball data)\n\n\nAccess\nR package (install.packages(\"cricketdata\"))\n\n\nLicence\nThe package is GPL-3. Cricsheet data are released under the Open Data Commons Attribution License (ODC-By); ESPNcricinfo data are scraped from its website and subject to its terms of use, so use them for teaching and research, and don’t republish them\n\n\nTime coverage\nESPNcricinfo: all international matches, from the first men’s Test in 1877 and women’s Test in 1934. Cricsheet: ball-by-ball data from the mid-2000s, more for men than women\n\n\nSpatial coverage\nAll Test-playing and associate nations; Cricsheet also covers domestic leagues, including the BBL and WBBL, IPL, WPL and The Hundred\n\n\nUpdate frequency\nBoth sources are updated within days of each match\n\n\nSize\nCareer tables have a few thousand rows (one per player); innings tables tens of thousands; ball-by-ball data about 250 rows per T20 match and several hundred thousand rows for a whole competition\n\n\nFresh?\nYes, every download includes the latest matches\n\n\nLocal?\nYes: Australia’s women’s team is the most successful in the world, and the BBL and WBBL are Australian competitions"
   },
   {
     "objectID": "data/cricket.html#overview",
     "href": "data/cricket.html#overview",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Overview",
     "text": "Overview\nThe cricketdata package downloads player and team scores for Tests, one-day internationals (ODIs) and Twenty20 (T20) matches, for both women and men. It has two main sources:\n\nESPNcricinfo statistics on batting, bowling and fielding, either one row per player (career totals) or one row per player per innings, with fetch_cricinfo() and fetch_player_data().\nCricsheet ball-by-ball records, one row per ball bowled, with match and player information, with fetch_cricsheet().\n\nCricket is a good teaching data source because it has many statistics that students already understand (or can be taught quickly), women’s and men’s data in the same format, three formats of the game with different scoring rates, and data at three levels of detail (career, innings, ball). It also has some interesting statistical problems, such as how to treat “not out” innings."
   },
   {
     "objectID": "data/cricket.html#getting-the-data",
     "href": "data/cricket.html#getting-the-data",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Getting the data",
     "text": "Getting the data\n# install.packages(\"cricketdata\")\nlibrary(cricketdata)\n\n# Career batting statistics for women's T20 internationals\nwt20 &lt;- fetch_cricinfo(\"T20\", \"Women\", \"Batting\")\n\n# One row per innings, for Australian women's ODI bowlers\naus_bowl &lt;- fetch_cricinfo(\"ODI\", \"Women\", \"Bowling\",\n                           type = \"innings\", country = \"Australia\")\n\n# One player's innings, using their Cricinfo ID\nid &lt;- find_player_id(\"Ellyse Perry\")$ID\nperry &lt;- fetch_player_data(id, \"ODI\", activity = \"batting\")\n\n# Ball-by-ball data for the Women's Big Bash League\nwbbl &lt;- fetch_cricsheet(\"bbb\", \"female\", \"wbbl\")\nNotes:\n\nThe arguments of fetch_cricinfo() are the match type (\"Test\", \"ODI\", \"T20\"), sex (\"Women\", \"Men\"), activity (\"Batting\", \"Bowling\", \"Fielding\"), type (\"career\" or \"innings\") and an optional country.\nfetch_cricsheet() uses \"female\" and \"male\", and type can be \"bbb\" (ball by ball), \"match\" (match details) or \"player\" (who played). See ?fetch_cricsheet for the list of competitions.\nDownloads scrape many web pages, so innings data for men’s Tests can take several minutes. Save the result rather than downloading it every time you render."
   },
   {
     "objectID": "data/cricket.html#data-dictionary",
     "href": "data/cricket.html#data-dictionary",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Data dictionary",
     "text": "Data dictionary\n\nCareer batting: fetch_cricinfo(..., \"Batting\")\nOne row per player. Bowling and fielding tables have similar columns for wickets, overs, economy, catches and stumpings.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nPlayer\ncharacter\nPlayer’s name.\n\n\nCountry\ncharacter\nTeam(s) played for.\n\n\nStart, End\ninteger\nFirst and last year played.\n\n\nMatches, Innings\ninteger\nNumber of matches and innings batted.\n\n\nNotOuts\ninteger\nInnings in which the player was not out.\n\n\nRuns\ninteger\nTotal runs scored.\n\n\nHighScore\ndouble\nHighest score.\n\n\nHighScoreNotOut\nlogical\nWhether the highest score was not out.\n\n\nAverage\ndouble\nBatting average: runs divided by the number of times out (NA if never out).\n\n\nBallsFaced\ninteger\nBalls faced (missing for many older matches).\n\n\nStrikeRate\ndouble\nRuns per 100 balls faced.\n\n\nHundreds, Fifties, Ducks\ninteger\nScores of 100+, 50–99, and 0.\n\n\nFours, Sixes\ninteger\nBoundaries hit.\n\n\n\n\n\nBall by ball: fetch_cricsheet(\"bbb\", ...)\nOne row per ball bowled. Main columns:\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nmatch_id\ncharacter\nCricsheet match ID; joins to the \"match\" and \"player\" tables.\n\n\nseason, start_date, venue\n\nWhen and where the match was played.\n\n\ninnings\ninteger\nInnings number.\n\n\nover, ball\n\nOver and ball within the over.\n\n\nbatting_team, bowling_team\ncharacter\nTeams.\n\n\nstriker, non_striker, bowler\ncharacter\nPlayers involved.\n\n\nruns_off_bat\ninteger\nRuns scored by the batter off this ball.\n\n\nextras, wides, noballs, byes, legbyes, penalty\ninteger\nExtra runs and their type.\n\n\nwicket_type, player_dismissed\ncharacter\nHow and who, if a wicket fell (NA otherwise)."
   },
   {
     "objectID": "data/cricket.html#teaching-ideas",
     "href": "data/cricket.html#teaching-ideas",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Teaching ideas",
     "text": "Teaching ideas\n\nComparing women and men: compare distributions of batting averages and strike rates across the three formats. This works well with the same code applied to two data sets.\nVisualisation: scatterplots of average against strike rate, highlighting players; career timelines from Start and End; worm plots (cumulative runs by over) for a match from ball-by-ball data.\nSummary statistics and their problems: the batting average divides by the number of times out, not innings, so a player with many not-outs looks better. Why is the average undefined for some players, and how should players with few innings be compared?\nCensored data: a not-out score is a censored observation (the player would have scored at least that many), which leads to survival analysis and Kaplan–Meier estimates of a batter’s “survival” in an innings.\nWrangling: ball-by-ball data need grouping and cumulative sums to get innings totals, partnerships or run rates by over, and joins to the match and player tables.\nModelling: does the run rate change through a T20 innings? Is there a home advantage? Does winning the toss matter?\nFresh data: download the latest WBBL or BBL season and update an analysis from a previous year."
   },
   {
     "objectID": "data/cricket.html#things-to-watch-out-for",
     "href": "data/cricket.html#things-to-watch-out-for",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Things to watch out for",
     "text": "Things to watch out for\n\nNot outs and averages: Average is NA when a player has never been out, and very high for players with few innings and many not-outs. Filter on a minimum number of innings before ranking players.\nChanges over time: older matches lack balls faced and other details, T20 internationals only began in 2004–05, and rules (e.g. fielding restrictions, the number of overs in ODIs) have changed, so compare eras with care.\nWomen’s data are smaller: there are far fewer women’s matches, especially Tests (only a handful a year), and Cricsheet’s ball-by-ball coverage of women’s cricket starts later.\nPlayers for more than one team: Country can list several teams (e.g. a player who moved countries, or played for an ICC World XI), which can break joins and filters on country.\nDifferent naming: Cricinfo uses \"Women\"/\"Men\" and Cricsheet \"female\"/\"male\", and player names are spelled differently in the two sources, so joining them needs care.\nShortened matches: rain-affected matches (Duckworth–Lewis–Stern) have fewer overs, which affects totals and run rates.\nWeb scraping can break: if ESPNcricinfo changes its website, fetch_cricinfo() may fail until the package is updated; install the latest version from CRAN or GitHub."
   },
   {
     "objectID": "data/cricket.html#used-in",
     "href": "data/cricket.html#used-in",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "Used in",
     "text": "Used in\n\nTODO: units, assignments or workshops that use this data."
   },
   {
     "objectID": "data/cricket.html#references",
     "href": "data/cricket.html#references",
-    "title": "Cricket (women and men)",
+    "title": "Cricket statistics",
     "section": "References",
     "text": "References\n\nHyndman, R. J., Gray, C., Gupta, S., Wang, T., Chandramouli, H. et al. cricketdata: International Cricket Data. R package. http://pkg.robjhyndman.com/cricketdata/. Use citation(\"cricketdata\") for the current version.\nCricsheet (ball-by-ball data): https://cricsheet.org, licensed under ODC-By.\nESPNcricinfo Statsguru: https://stats.espncricinfo.com"
   },
   {
     "objectID": "data/fuel-traffic.html",
     "href": "data/fuel-traffic.html",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "",
     "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nNSW FuelCheck price history, Transport for NSW traffic counts, ABS 2021 Postal Areas; station locations from OpenStreetMap; tidied by NUMBATs\n\n\nAccess\nCSV and GeoPackage downloads from this page\n\n\nLicence\nFuel, traffic and postcode data are CC BY 4.0 (NSW Government, ABS); station coordinates are © OpenStreetMap contributors, ODbL\n\n\nTime coverage\n1 January to 31 August 2026; fuel prices to the second, traffic by hour\n\n\nSpatial coverage\nNew South Wales: 2,457 service stations, 638 NSW and ACT postcodes, 262 traffic sensors (102 with locations)\n\n\nUpdate frequency\nStatic snapshot; FuelCheck and Transport for NSW publish new data monthly\n\n\nSize\n879,762 price changes (5.6 MB); 164,681 sensor-days of traffic (6 MB)\n\n\nFresh?\nYes: new months of FuelCheck price history and traffic counts can be downloaded and processed with the update script\n\n\nLocal?\nEveryone buys fuel; 2026 saw large price changes from conflict-related supply pressure and fuel excise changes"
   },
   {
     "objectID": "data/fuel-traffic.html#overview",
     "href": "data/fuel-traffic.html#overview",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Overview",
     "text": "Overview\nNSW requires every service station to report each change in its fuel prices to FuelCheck, which publishes them monthly. These files combine eight months of the price history for 2026, a year with large price changes. Each station has been geocoded, and postcode boundaries are included for maps. Hourly traffic counts from Transport for NSW sensors over the same period make it possible to ask whether driving changed when prices did.\nThe data were prepared for the 2026 ETC5521 project, where groups chose a set of suburbs and asked where prices are higher or more volatile, whether traffic changed around major price events, and when roads are busiest."
   },
   {
     "objectID": "data/fuel-traffic.html#getting-the-data",
     "href": "data/fuel-traffic.html#getting-the-data",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Getting the data",
     "text": "Getting the data\nlibrary(readr)\nlibrary(dplyr)\nlibrary(lubridate)\nbase_url &lt;- \"https://numbat.space/data/fuel-traffic/\"\n\nprices &lt;- read_csv(paste0(base_url, \"fuel_prices.csv.gz\")) |&gt;\n  mutate(datetime = force_tz(datetime, \"Australia/Sydney\"))\nstations &lt;- read_csv(paste0(base_url, \"fuel_stations.csv\"))\ntraffic &lt;- read_csv(paste0(base_url, \"traffic.csv.gz\"),\n                    col_types = cols(station_key = \"c\"))\nsensors &lt;- read_csv(paste0(base_url, \"traffic_sensors.csv\"),\n                    col_types = cols(station_key = \"c\"))\n\n# Postcode boundaries (sf)\ndownload.file(paste0(base_url, \"nsw_postcodes.gpkg\"), \"nsw_postcodes.gpkg\", mode = \"wb\")\npostcodes &lt;- sf::st_read(\"nsw_postcodes.gpkg\")\nThe prices record changes, not daily prices. To get the price in effect at the end of each day, carry the last change forward:\nlibrary(tidyr)\nfuel_daily &lt;- prices |&gt;\n  mutate(date = as_date(datetime)) |&gt;\n  slice_max(datetime, n = 1, by = c(station_id, fuel_code, date), with_ties = FALSE) |&gt;\n  select(station_id, fuel_code, date, price) |&gt;\n  complete(nesting(station_id, fuel_code),\n           date = seq(as_date(\"2026-01-01\"), as_date(\"2026-08-31\"), by = \"day\")) |&gt;\n  fill(price, .by = c(station_id, fuel_code))\nThis gives about 2.5 million station-fuel-days. Prices are missing (7%) before a station’s first recorded change for that fuel.\nThe update script next to this page rebuilds all the files: add new monthly FuelCheck files, run it, and it downloads the latest traffic counts and geocodes any new stations."
   },
   {
     "objectID": "data/fuel-traffic.html#data-dictionary",
     "href": "data/fuel-traffic.html#data-dictionary",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Data dictionary",
     "text": "Data dictionary\n\nfuel_prices.csv.gz: one row per price change (879,762 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_id\ninteger\nStation ID; joins to fuel_stations.\n\n\ndatetime\ndatetime\nWhen the price changed, Sydney local time (read in as UTC, so use force_tz() as above).\n\n\nfuel_code\ncharacter\nU91 (unleaded 91), E10, P95, P98 (premium unleaded), DL (diesel), PDL (premium diesel), LPG, E85, B20.\n\n\nprice\nnumeric\nPrice in cents per litre.\n\n\nbrand\ncharacter\nBrand at the time of the change (65 brands; some stations changed brand).\n\n\n\n\n\nfuel_stations.csv: one row per station (2,457 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_id\ninteger\nStation ID.\n\n\nname, brand\ncharacter\nMost recent station name and brand.\n\n\nn_names\ninteger\nNumber of names the station had (118 stations had more than one).\n\n\naddress, suburb, postcode\ncharacter, character, integer\nStation address.\n\n\nlatitude, longitude\nnumeric\nStation location (WGS84).\n\n\nlocation\ncharacter\nHow the location was found: OSM service station (matched to a mapped service station of the same brand, the most accurate), or geocoded address, geocoded street (somewhere on the street) or geocoded suburb (the suburb centre); NA if not found.\n\n\nosm_id\ncharacter\nOpenStreetMap feature of the matched service station, e.g. node/123456.\n\n\nin_postcode\nlogical\nWhether the location falls inside the station’s postcode polygon.\n\n\ncheck_location\nlogical\nTRUE where the location may be wrong: missing, only the suburb centre, or outside the station’s postcode.\n\n\n\n\n\nnsw_postcodes.gpkg: postcode polygons (638 rows)\nABS 2021 Postal Areas starting with 2 (NSW and ACT), simplified to about 100 m: postcode, area_km2, and geom in GDA2020 (EPSG:7844).\n\n\ntraffic.csv.gz: hourly counts, one row per sensor, day, direction and vehicle class (164,681 rows)\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nstation_key\ncharacter\nSensor ID; joins to traffic_sensors (read as character).\n\n\ndate, weekday\nDate, character\nDate and day of the week.\n\n\ndirection\ncharacter\nprescribed (the direction the road is described in) or counter-prescribed.\n\n\ncardinal\ncharacter\nCompass direction of travel: north, east, south, west.\n\n\nvehicle\ncharacter\nlight, heavy or unclassified (sensors that don’t classify vehicles).\n\n\npublic_holiday, school_holiday\nlogical\nHoliday flags as supplied (unreliable, see below).\n\n\ndaily_total\nnumeric\nSum of the hourly counts that are present.\n\n\nn_hours\ninteger\nNumber of hours with a count (24 for a complete day).\n\n\nhour_00, …, hour_23\nnumeric\nVehicles counted in each hour, starting at midnight.\n\n\n\nUse pivot_longer(starts_with(\"hour_\"), names_to = \"hour\", names_prefix = \"hour_\", names_transform = as.integer, values_to = \"count\") to get one row per hour.\n\n\ntraffic_sensors.csv: sensor locations (102 rows)\nstation_key, station_id, name (e.g. Hart Drive, East of Mahony Road), road_name, road_type (e.g. Primary Road), lanes, suburb, lga, postcode, rms_region (e.g. Sydney, Hunter), device_type, permanent, latitude, longitude."
   },
   {
     "objectID": "data/fuel-traffic.html#teaching-ideas",
     "href": "data/fuel-traffic.html#teaching-ideas",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Teaching ideas",
     "text": "Teaching ideas\n\nWhere is fuel dearer? Map the median price and its variability by postcode, and decide how to handle postcodes with only one or two stations.\nPrice cycles: Sydney unleaded prices rise and fall in regular cycles. Find the cycle length, whether all brands follow it, and whether regional stations do.\nEvents: look at prices around the start of the conflict that pushed up oil prices, and the fuel excise changes, and compare city and country stations.\nDid traffic change? Compare traffic before and after price jumps, for light and heavy vehicles, on a commuter road and a freight route. Use weekday-matched baselines, and check the result against random “fake” event dates.\nRush hour: daily and weekly patterns in traffic by direction, e.g. inbound in the morning and outbound in the evening.\nData quality: audit the geocoding, the station name changes, suspicious prices, duplicated sensors and missing hours before analysing anything.\nChanges to daily data: compare averaging the price changes with the carried-forward daily price, and discuss which answers which question."
   },
   {
     "objectID": "data/fuel-traffic.html#things-to-watch-out-for",
     "href": "data/fuel-traffic.html#things-to-watch-out-for",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Things to watch out for",
     "text": "Things to watch out for\n\nPrices are changes, not daily prices: a station whose price didn’t change has no rows. Averaging the rows over-weights stations that change prices often. Use the daily carry-forward above for most questions.\nSuspicious prices: a few prices are far below normal (e.g. 53.9 c/L for E10, and diesel at 79.9 c/L), probably data-entry errors. LPG is normally much cheaper than petrol, so check by fuel.\nConflicting updates: 2 station-fuel-time combinations have two different prices.\nTime zone: FuelCheck times are Sydney local time but read_csv() labels them UTC; use force_tz(datetime, \"Australia/Sydney\"). Daylight saving ended on 5 April 2026.\nStation identity: stations are identified by address. 118 stations changed name or brand during the year, and name and brand in fuel_stations are the most recent.\nLocation accuracy varies: about 1,500 stations are matched to a mapped OpenStreetMap service station, and these are usually within tens of metres. The rest are geocoded from the address with OpenStreetMap’s Nominatim, often only to the street (which can be hundreds of metres out on a long road) or the suburb, and about 50 couldn’t be located. Check the location column, and use check_location to exclude doubtful ones for fine-scale questions such as distance to a traffic sensor.\nRare fuels: E85, B20 and LPG have few records, and many stations only report some fuels.\nMost traffic sensors can’t be located: only 102 of the 262 sensors have a location, as the rest are not in Transport for NSW’s station reference file.\nMissing hours: 29% of sensor-days have at least one hour missing, and daily_total adds up only the hours present, so it undercounts. Check n_hours.\nHoliday flags are unreliable: on 9 dates the public holiday flag differs between sensors, on 45 dates the school holiday flag does, and the April 2026 school holidays aren’t flagged at all. Make your own holiday list.\nDuplicate and broken sensors: some sensors record the same road (e.g. two near-identical series at Gilgandra), and some days have unusually low counts from closures or faults. Sensors were recorded on 4 to 244 days.\nSensors count one road, not a suburb: traffic at a sensor is not total traffic in the area."
   },
   {
     "objectID": "data/fuel-traffic.html#used-in",
     "href": "data/fuel-traffic.html#used-in",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "Used in",
     "text": "Used in\n\nETC5521 Exploratory Data Analysis, Monash University, 2026 group project: spatial and temporal analysis of fuel prices in assigned suburbs (part 1), then whether traffic changed around major price events and when roads are busiest (part 2)."
   },
   {
     "objectID": "data/fuel-traffic.html#references",
     "href": "data/fuel-traffic.html#references",
-    "title": "NSW fuel prices (FuelCheck) and traffic",
+    "title": "NSW fuel prices and traffic",
     "section": "References",
     "text": "References\n\nNSW Government, FuelCheck price history. https://www.fuelcheck.nsw.gov.au; monthly files on Data.NSW.\nTransport for NSW, NSW Roads Traffic Volume Counts API, including the station reference and data documentation.\nAustralian Bureau of Statistics, Australian Statistical Geography Standard (ASGS) Edition 3, Postal Areas 2021.\nStation locations © OpenStreetMap contributors, available under the Open Database Licence, via Nominatim and the Overpass API.\nCambon, J. et al. tidygeocoder: geocoding made easy. R package. https://jessecambon.github.io/tidygeocoder/"
   },
@@ -1360,56 +1360,56 @@
   {
     "objectID": "data/pacificmapsR.html",
     "href": "data/pacificmapsR.html",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "",
     "text": "NoteAt a glance\n\n\n\n\n\n\nSource\nPacific Data Hub admin boundaries, via the pacificmapsR R package (website)\n\n\nAccess\nR package, installed from GitHub (not on CRAN yet); boundaries are downloaded on demand from the Pacific Data Hub CKAN API\n\n\nLicence\nThe package is MIT licensed; check the Pacific Data Hub licence for each boundary data set you download\n\n\nTime coverage\nBoundary years vary by country (e.g. Kiribati 2010 and 2018); pac_admin_resources() lists what exists\n\n\nSpatial coverage\nPacific island countries; the built-in data sets cover 14 countries (323 admin units)\n\n\nUpdate frequency\nBoundaries change with each census or enumeration; the built-in data sets are static snapshots\n\n\nSize\nBuilt-in: pacific_hex 323 rows, pacific_countries and pacific_hex_country 14 rows each. Downloads range from small to several hundred units (Kiribati enumeration areas: 391)\n\n\nFresh?\nYes: pac_download_admin() fetches the latest year available from the Pacific Data Hub, and data-raw/pacific_hex.R in the repository rebuilds the built-in data sets\n\n\nLocal?\nPacific rather than Australian, but our near neighbours, and a good case for thinking about whose geography standard map tools were built for"
   },
   {
     "objectID": "data/pacificmapsR.html#overview",
     "href": "data/pacificmapsR.html#overview",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Overview",
     "text": "Overview\nMaking a map of a country is usually easy, but in the wider Pacific it is not. Countries such as Fiji, Kiribati, Tuvalu, Samoa and Tonga straddle the 180° meridian, so most map tools split them in two, mislabel the axes, or stretch them across the whole plot. Their territory is also scattered over many small islands, so a standard choropleth makes the small units invisible.\npacificmapsR collects the best-practice fixes for these problems. It finds and downloads administrative boundaries from the Pacific Data Hub, thins the geometry so it plots quickly, shifts objects across the dateline, reprojects them, and offers alternatives to the conventional map: one panel per island, and hexagon tile maps where every admin unit gets the same visual size. Good for teaching spatial data, projections, and the ethics of how places are represented."
   },
   {
     "objectID": "data/pacificmapsR.html#getting-the-data",
     "href": "data/pacificmapsR.html#getting-the-data",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Getting the data",
     "text": "Getting the data\n# install.packages(\"pak\")\npak::pak(\"JayaniLakshika/pacificmapsR\")\nlibrary(pacificmapsR)\n\n# Built-in data sets\ndata(pacific_hex, pacific_countries, pacific_hex_country)\npac_plot_hex(country = c(\"Samoa\", \"Tonga\"))\n\n# Find and download boundaries from the Pacific Data Hub (needs internet)\npac_admin_resources(\"Kiribati\")                       # what is available?\nkir &lt;- pac_download_admin(\"Kiribati\", admin = \"eaid\") # latest year, thinned sf object\n\nkir |&gt; read_ejson() |&gt; plot_ejson_map()               # fix the dateline and reproject\nLoad the sf package before working with the objects. pac_download_admin() caches downloaded files in dest, and keep sets the proportion of vertices retained when thinning (keep = 1 skips thinning)."
   },
   {
     "objectID": "data/pacificmapsR.html#data-dictionary",
     "href": "data/pacificmapsR.html#data-dictionary",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Data dictionary",
     "text": "Data dictionary\n\npacific_hex\nOne hexagon per admin unit for 14 Pacific countries (323 rows, an sf data frame). Longitudes are on a 0–360 scale so countries either side of the dateline are contiguous.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\nid\ncharacter\nUnique unit identifier: iso3c and unit_id joined by _.\n\n\niso3c\ncharacter\nISO 3166-1 alpha-3 country code.\n\n\nunit_id\ncharacter\nUnit code from the source file.\n\n\nunit_name\ncharacter\nUnit name from the source file.\n\n\nadmin\ncharacter\nAdmin level code used in the Pacific Data Hub file names.\n\n\nyear\ninteger\nYear of the source boundaries.\n\n\nhex_long, hex_lat\nnumeric\nCentre of the hexagon in degrees (longitude 0–360).\n\n\ngeometry\nsfc_POLYGON\nHexagon polygon, EPSG:4326 with longitude 0–360.\n\n\n\n\n\npacific_countries and pacific_hex_country\n14 rows each, covering the same countries. pacific_countries has one thinned outline per country (iso3c, country, geometry). pacific_hex_country has one larger hexagon per country that need not adjoin its neighbours (iso3c, country, hex_long, hex_lat, geometry).\n\n\nDownloaded boundaries: pac_admin_resources() and pac_download_admin()\npac_admin_resources() returns a tibble with one row per downloadable file.\n\n\n\n\n\n\n\n\nvariable\nclass\ndescription\n\n\n\n\ndataset\ncharacter\nPacific Data Hub data set name, e.g. 2018_kir_hhl_admin_boundaries.\n\n\nyear\ninteger\nYear of the boundaries.\n\n\niso3c\ncharacter\nCountry code.\n\n\nadmin\ncharacter\nAdmin level code parsed from the file name, e.g. eaid (enumeration areas), vid (villages), iid (islands).\n\n\nepsg\ninteger\nCoordinate reference system of the file.\n\n\nformat\ncharacter\nGeoJSON or GPKG.\n\n\nurl\ncharacter\nDownload link.\n\n\n\npac_download_admin() returns an sf object in EPSG:4326 with the columns from the source file plus iso3c, year and admin. The other columns depend on the country and level."
   },
   {
     "objectID": "data/pacificmapsR.html#teaching-ideas",
     "href": "data/pacificmapsR.html#teaching-ideas",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Teaching ideas",
     "text": "Teaching ideas\n\nWhy maps break: plot Kiribati or Fiji with sf and ggplot2 directly, then with read_ejson(), and discuss longitude conventions (−180 to 180 vs 0 to 360) and why the dateline causes trouble.\nProjections: compare coordinate reference systems for Samoa and Tonga (see the package’s projections article), and discuss what each distorts.\nChoropleth vs tile map: fill pacific_hex and a conventional map by the same variable, and ask which units are visible, and which are easy to overlook.\nJoining your own data: join census or survey counts onto pacific_hex by id or unit_name and plot with pac_plot_hex(data, fill = \"...\"). This practises joins and the problem of mismatched names.\nScale and islands: use pac_islands() and pac_plot_islands() to find islands geometrically, then discuss why every panel has its own scale.\nAPI use: browse pac_admin_resources() to see how a CKAN API is turned into a tidy table."
   },
   {
     "objectID": "data/pacificmapsR.html#things-to-watch-out-for",
     "href": "data/pacificmapsR.html#things-to-watch-out-for",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Things to watch out for",
     "text": "Things to watch out for\n\nEarly version: the package is on GitHub only (version 0.1.0), so functions and data may change. Pin a commit if you use it in a unit.\nNeeds internet: pac_admin_resources() and pac_download_admin() query the Pacific Data Hub, which may be slow or unavailable.\nHexagons are approximate: positions are only roughly geographic, so don’t measure distances or areas from them. pac_plot_hex() omits axes for that reason.\nMid-level units only: admin level codes are not comparable across countries, so pacific_hex uses a province, district, island or municipality level chosen for each country. Check admin and year before comparing countries.\nDifferent years per country: each country uses its most recent boundaries available for the chosen level.\nThinned geometry: downloaded boundaries are simplified (5% of vertices by default in the examples), so they suit small-scale maps, not measurement. Set keep higher for detail.\nIsland panels aren’t comparable: pac_plot_islands() gives each island its own extent, and tiny islands can be dropped by min_area.\nLicences vary: check the terms of each Pacific Data Hub data set before redistributing."
   },
   {
     "objectID": "data/pacificmapsR.html#used-in",
     "href": "data/pacificmapsR.html#used-in",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "Used in",
     "text": "Used in\n\nNot yet used in a unit; suggested for spatial data and visualisation exercises (e.g. ETC5523 or ETC5512)."
   },
   {
     "objectID": "data/pacificmapsR.html#references",
     "href": "data/pacificmapsR.html#references",
-    "title": "Pacific maps (pacificmapsR)",
+    "title": "Pacific maps",
     "section": "References",
     "text": "References\n\npacificmapsR on GitHub and package website\nPacific Data Hub, the source of the boundaries\nPackage authors: Mark Padgham, Elle Saber, Anna Rafferty and Jayani P. Gamage (maintainer)"
   },

@@ -1,5 +1,5 @@
 ---
-title: "Pacific maps (pacificmapsR)"
+title: "Pacific maps"
 description: "Administrative boundaries for Pacific countries from the Pacific Data Hub, plus hexagon tile maps that handle the dateline."
 categories: [spatial, environment, R package, API]
 access: "R package (GitHub)"

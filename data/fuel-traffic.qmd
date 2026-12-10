@@ -1,5 +1,5 @@
 ---
-title: "NSW fuel prices (FuelCheck) and traffic"
+title: "NSW fuel prices and traffic"
 description: "Every fuel price change at NSW service stations, January–August 2026, with geocoded stations, postcode boundaries, and hourly traffic counts."
 categories: [transport, economics, spatial, time series, download]
 access: "download"

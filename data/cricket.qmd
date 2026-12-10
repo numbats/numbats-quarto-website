@@ -1,6 +1,6 @@
 ---
-title: "Cricket (women and men)"
-description: "Player and team scores from international and domestic cricket."
+title: "Cricket statistics"
+description: "Player and team scores (women and men) from international and domestic cricket."
 categories: [sport, R package]
 access: "R package"
 image: images/cricket.png

@@ -1,5 +1,5 @@
 ---
-title: "Melbourne pedestrian sensor data"
+title: "Melbourne pedestrian sensors"
 description: "Hourly counts of pedestrians walking past sensors in the City of Melbourne."
 categories: [transport, time series, spatial, R package, API]
 access: "R package / API"
